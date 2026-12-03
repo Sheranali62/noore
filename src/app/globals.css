@@ -1338,9 +1338,12 @@ html.dark .noore-sage-theme select {
     background-image: var(--noore-mobile-hero-image, var(--noore-home-hero-desktop)) !important;
     background-position: center center;
   }
-  .noore-global-design #main-content > main > section:first-of-type > div:first-child > div:first-child {
+  .noore-global-design #main-content > main > section:first-of-type > div:first-child {
     background-color: var(--noore-mobile-bg) !important;
     color: var(--noore-mobile-text) !important;
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design #main-content > main > section:first-of-type > div:first-child > div:first-child > div:nth-child(2) {
     text-align: var(--noore-mobile-text-align);
   }
   .noore-global-design #main-content > main > section:first-of-type h1,
