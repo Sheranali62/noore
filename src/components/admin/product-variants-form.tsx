@@ -38,13 +38,15 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
     if (!normalized) return []
     return Array.from(new Set(value.filter(variant => variant.color.trim().toLowerCase() === normalized).flatMap(variant => variant.images)))
   }
-  const updateColorImages = (index: number, images: string[]) => {
-    const normalized = value[index]?.color.trim().toLowerCase()
+  const removeColorImage = (index: number, color: string, image: string) => {
+    const normalized = color.trim().toLowerCase()
     if (!normalized) {
-      update(index, { images })
+      update(index, { images: value[index].images.filter(item => item !== image) })
       return
     }
-    onChange(value.map(variant => variant.color.trim().toLowerCase() === normalized ? { ...variant, images } : variant))
+    onChange(value.map(variant => variant.color.trim().toLowerCase() === normalized
+      ? { ...variant, images: variant.images.filter(item => item !== image) }
+      : variant))
   }
   const add = () => onChange([...value, { color: "", size: "", sku: "", price: "", stock: "", images: [] }])
   const remove = (index: number) => onChange(value.filter((_, i) => i !== index))
@@ -66,7 +68,7 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
       })
 
       const urls = await Promise.all(valid.map(fileToDataUrl))
-      updateColorImages(index, Array.from(new Set([...imagesForColor(value[index].color), ...urls])))
+      update(index, { images: Array.from(new Set([...value[index].images, ...urls])) })
     } catch (error) {
       alert(error instanceof Error ? error.message : "Unable to upload variant images")
     } finally {
@@ -88,7 +90,7 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
       {!value.length && <div className="rounded-lg border border-dashed border-cream p-6 text-sm text-secondary">No variants yet. Add variants for products with different sizes or colors.</div>}
 
       <div className="space-y-4">
-        {value.map((variant, index) => (
+        {value.map((variant, index) => {\n          const galleryImages = imagesForColor(variant.color)\n          return (
           <div key={variant.id || index} className="rounded-lg border border-cream bg-cream/20 p-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
               <Field label="Color *" value={variant.color} onChange={v => update(index, { color: v })} required placeholder="Black" />
@@ -118,7 +120,7 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
                 {variant.images.map((image, imageIndex) => (
                   <div key={`${imageIndex}-${image.slice(0, 15)}`} className="relative overflow-hidden rounded border border-cream bg-white">
                     <img src={image} alt={`Variant ${index + 1} image ${imageIndex + 1}`} className="aspect-square w-full object-cover" />
-                    <button type="button" onClick={() => updateColorImages(index, imagesForColor(variant.color).filter((_, i) => i !== imageIndex))} className="absolute inset-x-1 bottom-1 rounded bg-white/95 px-1 py-1 text-[10px] font-medium text-red-700">Remove</button>
+                    <button type="button" onClick={() => removeColorImage(index, variant.color, image)} className="absolute inset-x-1 bottom-1 rounded bg-white/95 px-1 py-1 text-[10px] font-medium text-red-700">Remove</button>
                   </div>
                 ))}
               </div>
