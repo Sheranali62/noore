@@ -90,7 +90,9 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
       {!value.length && <div className="rounded-lg border border-dashed border-cream p-6 text-sm text-secondary">No variants yet. Add variants for products with different sizes or colors.</div>}
 
       <div className="space-y-4">
-        {value.map((variant, index) => {\n          const galleryImages = imagesForColor(variant.color)\n          return (
+        {value.map((variant, index) => {
+          const galleryImages = imagesForColor(variant.color)
+          return (
           <div key={variant.id || index} className="rounded-lg border border-cream bg-cream/20 p-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
               <Field label="Color *" value={variant.color} onChange={v => update(index, { color: v })} required placeholder="Black" />
