@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { DEFAULT_HOMEPAGE_DESIGN, type HomepageDesign } from "@/lib/homepage-design"
 import StudioBuilder from "@/components/studio/studio-builder"
+import ImageUploadField from "@/components/admin/image-upload-field"
 
 type StudioTab = "design" | "mobile" | "content" | "pages" | "seo" | "history"
 type Field = { key: keyof HomepageDesign; label: string; group: string; multiline?: boolean }
@@ -280,7 +281,7 @@ export default function NooreWebStudio() {
             <div><p className="mb-3 text-xs font-semibold text-white/75">Mobile color palette</p><div className="grid grid-cols-2 gap-2">
               {(["backgroundColor","textColor","accentColor","buttonColor","buttonTextColor","headerColor","headerTextColor","footerColor","footerTextColor"] as const).map(key=><label key={key} className="flex items-center gap-2 rounded-xl border border-white/10 p-2.5"><input type="color" value={design.mobileDesign[key]} onChange={event=>updateMobile(key,event.target.value)} className="h-8 w-8 cursor-pointer rounded-md border-0 bg-transparent"/><span className="min-w-0 truncate text-[10px] text-white/65">{key.replace("Color","").replace(/([A-Z])/g," $1")}</span></label>)}
             </div></div>
-            <label className="block text-xs font-semibold text-white/70">Mobile hero / banner image<input value={design.mobileDesign.heroImage} onChange={event=>updateMobile("heroImage",event.target.value)} placeholder="HTTPS image URL or /uploads/... path" className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-xs text-white outline-none focus:border-[#d6ae72]/60"/><span className="mt-1 block text-[10px] font-normal text-white/35">Portrait image recommended (4:5 or 3:4).</span></label>
+            <div><p className="mb-2 text-xs font-semibold text-white/70">Mobile hero / banner image</p><ImageUploadField label="Mobile hero image" value={design.mobileDesign.heroImage} onChange={value=>updateMobile("heroImage",value)}/><p className="mt-1 text-[10px] text-white/35">Portrait image recommended (4:5 or 3:4).</p></div>
             {design.mobileDesign.heroImage && <div className="overflow-hidden rounded-xl border border-white/10"><img src={design.mobileDesign.heroImage} alt="Mobile hero preview" className="max-h-56 w-full object-cover"/></div>}
           </div>}
           {!loading && tab === "content" && <div className="space-y-4">
