@@ -193,6 +193,7 @@ export default function NooreWebStudio() {
     backgroundColor: previewColors.backgroundColor,
     color: previewColors.textColor,
     fontFamily: previewColors.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif",
+    textAlign: previewMobile ? design.mobileDesign.textAlign : "left",
   }
 
   if (tab === "pages") return (
