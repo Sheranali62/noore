@@ -23,11 +23,24 @@ type Props = { product: Product; relatedProducts: any[] }
 
 const money = (value: number) => `PKR ${value.toLocaleString()}`
 
+const colorSwatches: Record<string, string> = {
+  black: "#171717", white: "#FFFFFF", ivory: "#F5F0E5", cream: "#F2E8D5",
+  beige: "#D8C3A5", brown: "#795548", chocolate: "#4E342E", navy: "#172554",
+  blue: "#2563EB", sky: "#7DD3FC", red: "#B91C1C", maroon: "#7F1D1D",
+  green: "#166534", sage: "#A3B18A", "sage green": "#A3B18A", olive: "#68734B",
+  pink: "#E9A8B5", blush: "#E8B4B8", rose: "#BE7185", purple: "#7E22CE",
+  lavender: "#C4B5FD", grey: "#9CA3AF", gray: "#9CA3AF", charcoal: "#374151",
+  mustard: "#C49A24", yellow: "#EAB308", gold: "#C6A15B", teal: "#0F766E",
+}
+
+const getColorSwatch = (color: string) => colorSwatches[color.trim().toLowerCase()] || "#D6D3D1"
+
 export function ProductDetail({ product, relatedProducts }: Props) {
   const { addItem } = useCart()
   const [selectedImage, setSelectedImage] = useState(0)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
+  const [loadedGalleryImage, setLoadedGalleryImage] = useState("")
   const [quantity, setQuantity] = useState(1)
   const initialVariant = product.variants.find(v => v.stock > 0) || product.variants[0]
   const [selectedColor, setSelectedColor] = useState(initialVariant?.color || "")
@@ -54,10 +67,15 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   const discount = isOnSale && saleBase ? Math.round(((product.price - (selectedVariant?.price ?? product.salePrice!)) / product.price) * 100) : 0
   const inStock = selectedVariant ? selectedVariant.stock > 0 : product.stock > 0
   const availableStock = selectedVariant?.stock ?? product.stock
-  const images = selectedVariant?.images?.length ? selectedVariant.images : product.images
+  // Images uploaded to any size variant are shared across every size of the selected color.
+  const colorImages = selectedColor
+    ? product.variants.filter(v => v.color === selectedColor).flatMap(v => v.images)
+    : []
+  const images = colorImages.length ? Array.from(new Set(colorImages)) : product.images
   const reviewCount = product.reviews.length
   const averageRating = reviewCount ? product.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount : 0
   const displayImages = images.length ? images : ["/placeholder.jpg"]
+  const activeImageKey = `${selectedColor}:${displayImages[selectedImage] || ""}`
   const imageSource = (src: string) => failedImages[src] ? "/placeholder.jpg" : src
   const markImageFailed = (src: string) => setFailedImages(current => ({ ...current, [src]: true }))
 
@@ -194,13 +212,14 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             <div className="group relative overflow-hidden bg-[#F7F6F2]">
               <div className="relative aspect-[4/5] w-full touch-pan-y sm:aspect-[3/4]" onTouchStart={event => setTouchStartX(event.touches[0].clientX)} onTouchEnd={handleGalleryTouchEnd} onTouchCancel={() => setTouchStartX(null)}>
                 <img
-                  key={displayImages[selectedImage]}
+                  key={activeImageKey}
                   src={imageSource(displayImages[selectedImage])}
                   alt={`${product.name} — product view ${selectedImage + 1}`}
                   fetchPriority="high"
                   decoding="async"
+                  onLoad={() => setLoadedGalleryImage(activeImageKey)}
                   onError={() => markImageFailed(displayImages[selectedImage])}
-                  className="h-full w-full object-cover transition-opacity duration-300"
+                  className={`h-full w-full object-cover transition-opacity duration-300 ease-out ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
                 />
                 {isOnSale && <span className="absolute left-4 top-4 bg-[#535F4C] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Sale · {discount}%</span>}
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
@@ -246,7 +265,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
           {product.variants.length > 0 && <div className="mt-7 space-y-7">
             <div>
               <div className="mb-3 flex items-center justify-between"><label className="text-xs font-semibold uppercase tracking-[0.16em]">Color <span className="font-normal normal-case tracking-normal text-secondary">— {selectedColor}</span></label></div>
-              <div className="flex flex-wrap gap-2">{colors.map(color => { const unavailable = !availableColors.has(color); return <button key={color} type="button" disabled={unavailable} aria-pressed={selectedColor === color} onClick={() => chooseColor(color)} className={`min-w-20 border px-4 py-2.5 text-xs transition ${selectedColor === color ? "border-[#D4A07D] bg-[#D4A07D] text-[#F7F6F2]" : "border-border hover:border-charcoal hover:bg-white"} ${unavailable ? "cursor-not-allowed opacity-35 line-through" : ""}`}>{color}</button> })}</div>
+              <div className="flex flex-wrap gap-2">{colors.map(color => { const unavailable = !availableColors.has(color); return <button key={color} type="button" disabled={unavailable} aria-label={`Select ${color} color`} title={color} aria-pressed={selectedColor === color} onClick={() => chooseColor(color)} className={`inline-flex min-h-11 items-center gap-2.5 border px-3 py-2 text-xs transition ${selectedColor === color ? "border-[#D4A07D] bg-[#D4A07D]/10 ring-1 ring-[#D4A07D]" : "border-border hover:border-charcoal hover:bg-white"} ${unavailable ? "cursor-not-allowed opacity-35 line-through" : ""}`}><span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-full border border-black/15 shadow-inner" style={{ backgroundColor: getColorSwatch(color) }} />{color}</button> })}</div>
             </div>
             <div>
               <div className="mb-3 flex items-center justify-between"><label className="text-xs font-semibold uppercase tracking-[0.16em]">Size <span className="font-normal normal-case tracking-normal text-secondary">— {selectedSize}</span></label><button type="button" onClick={() => setSizeGuideOpen(true)} className="flex items-center gap-1 text-[10px] uppercase tracking-[0.12em] underline underline-offset-4"><Ruler className="h-3.5 w-3.5" /> Size Guide</button></div>
