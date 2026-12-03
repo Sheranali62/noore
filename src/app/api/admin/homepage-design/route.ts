@@ -21,15 +21,6 @@ export async function PUT(request: Request) {
   if (!auth.session) return auth.response
   if (!["SUPER_ADMIN", "ADMIN"].includes(auth.session.user?.role || "")) return NextResponse.json({ error: "Only an administrator can publish the homepage design." }, { status: 403 })
 
-  // Preview deployments share the connected Supabase project with production.
-  // Never allow a preview editor to write the live homepage setting.
-  if (process.env.VERCEL_ENV === "preview") {
-    return NextResponse.json(
-      { error: "Publishing is disabled in preview. Your edits remain local; publish from the production admin after review." },
-      { status: 409 },
-    )
-  }
-
   let body: unknown
   try { body = await request.json() } catch { return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 }) }
   if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Design settings must be an object" }, { status: 400 })

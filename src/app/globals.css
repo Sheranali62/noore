@@ -1193,3 +1193,172 @@ html.dark .noore-sage-theme select {
 @media (min-width:1600px) {
   .noore-department-container { max-width:94vw !important; }
 }
+
+
+/* =========================================================
+   NOORÉ — refined storefront presentation
+   Visual-only improvements: preserves routes, product data,
+   cart, wishlist, checkout and admin functionality.
+   ========================================================= */
+.noore-sage-theme {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.noore-sage-theme main h1,
+.noore-sage-theme main h2,
+.noore-sage-theme main h3 {
+  text-wrap: balance;
+}
+
+.noore-sage-theme main a:focus-visible,
+.noore-sage-theme main button:focus-visible {
+  outline-color: #8b987f;
+  outline-offset: 4px;
+}
+
+/* Product cards feel like a considered fashion editorial. */
+.noore-sage-theme article.group {
+  min-width: 0;
+}
+
+.noore-sage-theme article.group > div:first-child {
+  isolation: isolate;
+  border: 1px solid rgba(83, 95, 76, .10);
+  background: linear-gradient(145deg, #eeeae1, #e5e0d5);
+  box-shadow: 0 5px 18px rgba(42, 47, 37, .035);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.noore-sage-theme article.group:hover > div:first-child {
+  border-color: rgba(83, 95, 76, .28);
+  box-shadow: 0 16px 34px rgba(42, 47, 37, .11);
+}
+
+.noore-sage-theme article.group > div:first-child > a > img {
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1), opacity .45s ease;
+}
+
+.noore-sage-theme article.group:hover > div:first-child > a > img {
+  transform: scale(1.045);
+}
+
+.noore-sage-theme article.group h3 {
+  letter-spacing: .015em;
+  line-height: 1.55;
+}
+
+.noore-sage-theme article.group .text-\[\#241d16\] {
+  color: #465340;
+  font-variant-numeric: tabular-nums;
+}
+
+.noore-sage-theme article.group > div:first-child button {
+  box-shadow: 0 5px 18px rgba(24, 27, 21, .12);
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.noore-sage-theme article.group > div:first-child button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* Subtle editorial rhythm across campaign and category imagery. */
+.noore-sage-theme main section a.group {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.noore-sage-theme main section a.group > div:first-child,
+.noore-sage-theme main section a.group > div.aspect-\[0\.78\] {
+  backface-visibility: hidden;
+}
+
+.noore-sage-theme .noore-global-announcement {
+  letter-spacing: .015em;
+}
+
+.noore-sage-theme footer a,
+.noore-sage-theme header a,
+.noore-sage-theme header button {
+  transition-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (min-width: 1024px) {
+  .noore-sage-theme article.group > div:first-child {
+    border-radius: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .noore-sage-theme article.group > div:first-child button {
+    min-height: 38px;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+
+  .noore-sage-theme article.group h3 {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noore-sage-theme article.group > div:first-child,
+  .noore-sage-theme article.group > div:first-child > a > img,
+  .noore-sage-theme article.group > div:first-child button {
+    transition: none !important;
+  }
+}
+
+/* NOORE Web Studio: independent phone layout overrides */
+@media (max-width: 767px) {
+  .noore-global-design {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+  }
+  .noore-global-design #main-content > main {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header) !important;
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design .noore-global-announcement {
+    background-color: var(--noore-mobile-accent) !important;
+    color: var(--noore-mobile-text) !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background-color: var(--noore-mobile-footer) !important;
+    color: var(--noore-mobile-footer-text) !important;
+  }
+  .noore-global-design .noore-home-hero-image {
+    background-image: var(--noore-mobile-hero-image, var(--noore-home-hero-desktop)) !important;
+    background-position: center center;
+  }
+  .noore-global-design #main-content > main > section:first-of-type > div:first-child {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design #main-content > main > section:first-of-type > div:first-child > div:first-child > div:nth-child(2) {
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design #main-content > main > section:first-of-type h1,
+  .noore-global-design #main-content > main > section:first-of-type h2,
+  .noore-global-design #main-content > main > section:first-of-type h3 {
+    color: var(--noore-mobile-text);
+    font-family: var(--noore-mobile-heading-font) !important;
+    font-size: var(--noore-mobile-heading-size);
+  }
+  .noore-global-design #main-content > main > section:first-of-type a[class*="bg-"] {
+    background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+  .noore-global-design #main-content > main > section:first-of-type a[class*="border-white"] {
+    border-color: var(--noore-mobile-accent) !important;
+  }
+}

@@ -10,7 +10,6 @@ import {
 
 export const dynamic = "force-dynamic"
 const ROLES = ["SUPER_ADMIN", "ADMIN", "CONTENT_MANAGER"]
-const blocked = () => process.env.VERCEL_ENV === "preview"
 
 async function audit(actorId: string | undefined, action: string, entityId: string | null, details: Record<string, unknown>) {
   try {
@@ -28,7 +27,6 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireAdmin(ROLES)
   if (!auth.session) return auth.response
-  if (blocked()) return NextResponse.json({ error: "Studio publishing and saving are disabled in Preview because it shares production data. Use Preview to inspect the workspace only." }, { status: 409 })
   const origin = request.headers.get("origin")
   if ((origin && new URL(origin).origin !== new URL(request.url).origin) || request.headers.get("sec-fetch-site") === "cross-site") {
     return NextResponse.json({ error: "Cross-site Studio requests are not allowed." }, { status: 403 })
