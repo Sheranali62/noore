@@ -115,6 +115,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
     const matchingSize = product.variants.find(v => v.color === color && v.size === selectedSize && v.stock > 0)
     const firstAvailable = product.variants.find(v => v.color === color && v.stock > 0)
     setSelectedColor(color)
+    setSelectedImage(0)
     if (!matchingSize && firstAvailable) setSelectedSize(firstAvailable.size)
   }
 
@@ -219,7 +220,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
                   decoding="async"
                   onLoad={() => setLoadedGalleryImage(activeImageKey)}
                   onError={() => markImageFailed(displayImages[selectedImage])}
-                  className={`h-full w-full object-cover transition-opacity duration-300 ease-out ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
+                  className={`h-full w-full object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
                 />
                 {isOnSale && <span className="absolute left-4 top-4 bg-[#535F4C] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Sale · {discount}%</span>}
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
