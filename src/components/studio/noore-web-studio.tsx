@@ -10,7 +10,7 @@ import {
 import { DEFAULT_HOMEPAGE_DESIGN, type HomepageDesign } from "@/lib/homepage-design"
 import StudioBuilder from "@/components/studio/studio-builder"
 
-type StudioTab = "design" | "content" | "pages" | "seo" | "history"
+type StudioTab = "design" | "mobile" | "content" | "pages" | "seo" | "history"
 type Field = { key: keyof HomepageDesign; label: string; group: string; multiline?: boolean }
 
 const fields: Field[] = [
@@ -68,7 +68,8 @@ const colors: { key: keyof HomepageDesign; label: string }[] = [
 ]
 
 const tabItems: { id: StudioTab; label: string; icon: typeof Palette; description: string }[] = [
-  { id: "design", label: "Design", icon: Palette, description: "Colors, typography and visual identity" },
+  { id: "design", label: "Desktop", icon: Monitor, description: "Desktop colors, typography and visual identity" },
+  { id: "mobile", label: "Mobile layout", icon: Smartphone, description: "Independent phone colors, fonts and imagery" },
   { id: "content", label: "Content", icon: Type, description: "Edit homepage copy and calls to action" },
   { id: "pages", label: "Builder", icon: LayoutTemplate, description: "Build custom pages, menus and content" },
   { id: "seo", label: "SEO", icon: Globe2, description: "Search appearance and discoverability" },
@@ -144,13 +145,15 @@ export default function NooreWebStudio() {
     }
   }
 
-  const changed = useMemo(
-    () => (Object.keys(design) as (keyof HomepageDesign)[]).some(key => design[key] !== saved[key]),
-    [design, saved],
-  )
+  const changed = useMemo(() => JSON.stringify(design) !== JSON.stringify(saved), [design, saved])
   const groups = useMemo(() => Array.from(new Set(fields.map(field => field.group))), [])
   const update = (key: keyof HomepageDesign, value: string) => {
     setDesign(current => ({ ...current, [key]: value }))
+    setNotice("")
+    setError("")
+  }
+  const updateMobile = (key: keyof HomepageDesign["mobileDesign"], value: string) => {
+    setDesign(current => ({ ...current, mobileDesign: { ...current.mobileDesign, [key]: value } }))
     setNotice("")
     setError("")
   }
@@ -183,10 +186,12 @@ export default function NooreWebStudio() {
     setNotice("Unsaved changes were discarded.")
   }
 
+  const previewMobile = device === "mobile"
+  const previewColors = previewMobile ? design.mobileDesign : design
   const heroStyle = {
-    backgroundColor: design.backgroundColor,
-    color: design.textColor,
-    fontFamily: design.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif",
+    backgroundColor: previewColors.backgroundColor,
+    color: previewColors.textColor,
+    fontFamily: previewColors.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif",
   }
 
   if (tab === "pages") return (
@@ -264,6 +269,20 @@ export default function NooreWebStudio() {
             <div><label className="mb-3 block text-xs font-semibold text-white/75">Brand color palette</label><div className="grid grid-cols-2 gap-2">{colors.map(color => <label key={color.key} className="flex items-center gap-2 rounded-xl border border-white/10 p-2.5"><input type="color" value={String(design[color.key])} onChange={event => update(color.key, event.target.value)} className="h-8 w-8 cursor-pointer rounded-md border-0 bg-transparent" /><span className="min-w-0"><span className="block truncate text-[10px] text-white/65">{color.label}</span><span className="text-[9px] uppercase text-white/35">{String(design[color.key])}</span></span></label>)}</div></div>
           </div>}
 
+          {!loading && tab === "mobile" && <div className="space-y-5">
+            <div className="rounded-xl border border-[#d6ae72]/20 bg-[#d6ae72]/[.06] p-4"><p className="text-xs font-semibold text-[#e8c98e]">Independent mobile styling</p><p className="mt-2 text-[11px] leading-5 text-white/50">These settings apply only on phone-sized screens. Desktop design remains unchanged.</p></div>
+            <div><p className="mb-2 text-xs font-semibold text-white/75">Mobile typography</p><div className="grid grid-cols-2 gap-2">
+              <label className="rounded-xl border border-white/10 p-3 text-[10px] text-white/60">Heading font<select value={design.mobileDesign.headingFont} onChange={event=>updateMobile("headingFont",event.target.value)} className="mt-2 w-full bg-transparent text-xs text-white"><option value="editorial">Editorial</option><option value="serif">Serif</option><option value="sans">Sans</option></select></label>
+              <label className="rounded-xl border border-white/10 p-3 text-[10px] text-white/60">Body font<select value={design.mobileDesign.bodyFont} onChange={event=>updateMobile("bodyFont",event.target.value)} className="mt-2 w-full bg-transparent text-xs text-white"><option value="sans">Sans</option><option value="serif">Serif</option></select></label>
+              <label className="rounded-xl border border-white/10 p-3 text-[10px] text-white/60">Heading size<select value={design.mobileDesign.headingSize} onChange={event=>updateMobile("headingSize",event.target.value)} className="mt-2 w-full bg-transparent text-xs text-white"><option value="compact">Compact</option><option value="balanced">Balanced</option><option value="large">Large</option></select></label>
+              <label className="rounded-xl border border-white/10 p-3 text-[10px] text-white/60">Text alignment<select value={design.mobileDesign.textAlign} onChange={event=>updateMobile("textAlign",event.target.value)} className="mt-2 w-full bg-transparent text-xs text-white"><option value="left">Left</option><option value="center">Center</option></select></label>
+            </div></div>
+            <div><p className="mb-3 text-xs font-semibold text-white/75">Mobile color palette</p><div className="grid grid-cols-2 gap-2">
+              {(["backgroundColor","textColor","accentColor","buttonColor","buttonTextColor","headerColor","headerTextColor","footerColor","footerTextColor"] as const).map(key=><label key={key} className="flex items-center gap-2 rounded-xl border border-white/10 p-2.5"><input type="color" value={design.mobileDesign[key]} onChange={event=>updateMobile(key,event.target.value)} className="h-8 w-8 cursor-pointer rounded-md border-0 bg-transparent"/><span className="min-w-0 truncate text-[10px] text-white/65">{key.replace("Color","").replace(/([A-Z])/g," $1")}</span></label>)}
+            </div></div>
+            <label className="block text-xs font-semibold text-white/70">Mobile hero / banner image<input value={design.mobileDesign.heroImage} onChange={event=>updateMobile("heroImage",event.target.value)} placeholder="HTTPS image URL or /uploads/... path" className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-xs text-white outline-none focus:border-[#d6ae72]/60"/><span className="mt-1 block text-[10px] font-normal text-white/35">Portrait image recommended (4:5 or 3:4).</span></label>
+            {design.mobileDesign.heroImage && <div className="overflow-hidden rounded-xl border border-white/10"><img src={design.mobileDesign.heroImage} alt="Mobile hero preview" className="max-h-56 w-full object-cover"/></div>}
+          </div>}
           {!loading && tab === "content" && <div className="space-y-4">
             <label className="block text-xs font-semibold text-white/70">Section to edit<select value={group} onChange={event => setGroup(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60">{groups.map(item => <option key={item}>{item}</option>)}</select></label>
             {fields.filter(field => field.group === group).map(field => <label key={field.key} className="block text-xs font-medium text-white/65">{field.label}{field.multiline ? <textarea rows={3} value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm leading-5 text-white outline-none focus:border-[#d6ae72]/60" /> : <input value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60" />}</label>)}
@@ -301,12 +320,12 @@ export default function NooreWebStudio() {
           </div>
           <div className={`mx-auto overflow-hidden rounded-xl border border-white/15 bg-white shadow-2xl transition-all ${device === "mobile" ? "max-w-[390px]" : "max-w-[1100px]"}`}>
             <div className="flex h-8 items-center gap-1.5 border-b border-black/10 bg-[#f4f3ef] px-3"><span className="h-2 w-2 rounded-full bg-[#d7a29b]" /><span className="h-2 w-2 rounded-full bg-[#e5c989]" /><span className="h-2 w-2 rounded-full bg-[#9cb89b]" /><span className="ml-2 truncate text-[9px] text-black/40">noore — homepage preview · unsaved changes</span></div>
-            <div style={{ backgroundColor: design.announcementColor, color: design.announcementTextColor }} className="px-3 py-2 text-center text-[9px] font-semibold tracking-[.13em]">{design.announcementMessage}</div>
-            <div style={{ backgroundColor: design.headerColor, color: design.headerTextColor }} className="flex items-center justify-between border-b px-5 py-4" ><span className="text-[10px] tracking-[.25em]">MENU</span><span className="font-serif text-xl tracking-[.2em]">NOORÉ</span><span className="text-[10px]">BAG · 0</span></div>
+            <div style={{ backgroundColor: previewMobile ? design.mobileDesign.accentColor : design.announcementColor, color: previewMobile ? design.mobileDesign.textColor : design.announcementTextColor }} className="px-3 py-2 text-center text-[9px] font-semibold tracking-[.13em]">{design.announcementMessage}</div>
+            <div style={{ backgroundColor: previewMobile ? design.mobileDesign.headerColor : design.headerColor, color: previewMobile ? design.mobileDesign.headerTextColor : design.headerTextColor }} className="flex items-center justify-between border-b px-5 py-4" ><span className="text-[10px] tracking-[.25em]">MENU</span><span className="font-serif text-xl tracking-[.2em]">NOORÉ</span><span className="text-[10px]">BAG · 0</span></div>
             <div style={heroStyle} className={`px-6 py-12 sm:px-12 sm:py-20 ${device === "mobile" ? "text-center" : "text-left"}`}>
               <p style={{ color: design.accentColor }} className="text-[9px] font-bold uppercase tracking-[.28em]">{design.heroEyebrow}</p>
               <p className="mt-4 font-serif text-sm italic opacity-65">{design.heroKicker}</p>
-              <h3 style={{ fontFamily: design.headingFont === "sans" ? "Arial, sans-serif" : "Georgia, serif" }} className={`mt-3 max-w-2xl text-4xl leading-[1.12] tracking-tight sm:text-6xl ${device === "mobile" ? "mx-auto" : ""}`}>{design.heroHeading}</h3>
+              <h3 style={{ fontFamily: (previewMobile ? design.mobileDesign.headingFont : design.headingFont) === "sans" ? "Arial, sans-serif" : "Georgia, serif", fontSize: previewMobile ? ({compact:"1.85rem",balanced:"2.25rem",large:"2.7rem"} as Record<string,string>)[design.mobileDesign.headingSize] : undefined }} className={`mt-3 max-w-2xl text-4xl leading-[1.12] tracking-tight sm:text-6xl ${device === "mobile" ? "mx-auto" : ""}`}>{design.heroHeading}</h3>
               <p className={`mt-5 max-w-lg text-xs leading-6 opacity-65 ${device === "mobile" ? "mx-auto" : ""}`}>{design.heroDescription}</p>
               <div className={`mt-7 flex flex-wrap gap-3 ${device === "mobile" ? "justify-center" : ""}`}>
                 <span style={{ backgroundColor: design.buttonColor, color: design.buttonTextColor }} className="px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]">{design.primaryButtonText}</span>
@@ -314,7 +333,7 @@ export default function NooreWebStudio() {
               </div>
               <div className="mt-12 grid grid-cols-3 gap-2 opacity-70"><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /></div>
             </div>
-            <div style={{ backgroundColor: design.footerColor, color: design.footerTextColor }} className="px-6 py-8 text-center"><p className="font-serif text-lg tracking-[.2em]">NOORÉ</p><p className="mx-auto mt-3 max-w-md text-[9px] leading-5 opacity-65">{design.footerDescription}</p></div>
+            <div style={{ backgroundColor: previewMobile ? design.mobileDesign.footerColor : design.footerColor, color: previewMobile ? design.mobileDesign.footerTextColor : design.footerTextColor }} className="px-6 py-8 text-center"><p className="font-serif text-lg tracking-[.2em]">NOORÉ</p><p className="mx-auto mt-3 max-w-md text-[9px] leading-5 opacity-65">{design.footerDescription}</p></div>
           </div>
           <div className="mt-4 flex items-center justify-between text-[10px] text-white/35"><span className="flex items-center gap-1.5"><Eye className="h-3 w-3" /> Local canvas preview · not the published storefront</span><span>{device === "desktop" ? "Desktop" : "Mobile"}</span></div>
         </section>
