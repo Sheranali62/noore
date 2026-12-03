@@ -1308,3 +1308,54 @@ html.dark .noore-sage-theme select {
     transition: none !important;
   }
 }
+
+/* NOORE Web Studio: independent phone layout overrides */
+@media (max-width: 767px) {
+  .noore-global-design {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+  }
+  .noore-global-design #main-content > main {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header) !important;
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design .noore-global-announcement {
+    background-color: var(--noore-mobile-accent) !important;
+    color: var(--noore-mobile-text) !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background-color: var(--noore-mobile-footer) !important;
+    color: var(--noore-mobile-footer-text) !important;
+  }
+  .noore-global-design .noore-home-hero-image {
+    background-image: var(--noore-mobile-hero-image, var(--noore-home-hero-desktop)) !important;
+    background-position: center center;
+  }
+  .noore-global-design #main-content > main > section:first-of-type > div:first-child > div:first-child {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    text-align: var(--noore-mobile-text-align);
+  }
+  .noore-global-design #main-content > main > section:first-of-type h1,
+  .noore-global-design #main-content > main > section:first-of-type h2,
+  .noore-global-design #main-content > main > section:first-of-type h3 {
+    color: var(--noore-mobile-text);
+    font-family: var(--noore-mobile-heading-font) !important;
+    font-size: var(--noore-mobile-heading-size);
+  }
+  .noore-global-design #main-content > main > section:first-of-type a[class*="bg-"] {
+    background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+  .noore-global-design #main-content > main > section:first-of-type a[class*="border-white"] {
+    border-color: var(--noore-mobile-accent) !important;
+  }
+}
