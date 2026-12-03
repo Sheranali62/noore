@@ -35,7 +35,7 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
   const update = (index: number, patch: Partial<Variant>) => onChange(value.map((variant, i) => i === index ? { ...variant, ...patch } : variant))
   const imagesForColor = (color: string) => {
     const normalized = color.trim().toLowerCase()
-    if (!normalized) return value.find((variant, index) => index === -1)?.images || []
+    if (!normalized) return []
     return Array.from(new Set(value.filter(variant => variant.color.trim().toLowerCase() === normalized).flatMap(variant => variant.images)))
   }
   const updateColorImages = (index: number, images: string[]) => {
