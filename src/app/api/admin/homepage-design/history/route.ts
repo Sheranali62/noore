@@ -16,10 +16,6 @@ async function readJsonSetting<T>(key: string, fallback: T): Promise<T> {
   try { return row?.value ? JSON.parse(row.value) as T : fallback } catch { return fallback }
 }
 
-function previewBlocked() {
-  return process.env.VERCEL_ENV === "preview"
-}
-
 export async function GET() {
   const auth = await requireAdmin(ROLES)
   if (!auth.session) return auth.response
@@ -31,10 +27,6 @@ export async function POST(request: Request) {
   const auth = await requireAdmin(ROLES)
   if (!auth.session) return auth.response
   if (!["SUPER_ADMIN", "ADMIN"].includes(auth.session.user?.role || "")) return NextResponse.json({ error: "Only an administrator can restore or publish homepage versions." }, { status: 403 })
-  if (previewBlocked()) {
-    return NextResponse.json({ error: "Restoring versions is disabled in preview because it shares production data." }, { status: 409 })
-  }
-
   let body: { versionId?: string }
   try { body = await request.json() } catch { return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 }) }
   if (!body.versionId || typeof body.versionId !== "string" || body.versionId.length > 80) {
