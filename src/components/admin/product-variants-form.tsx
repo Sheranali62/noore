@@ -115,9 +115,9 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
               <button type="button" onClick={() => remove(index)} className="rounded bg-red-100 px-4 py-2 text-sm text-red-700">Remove Variant</button>
             </div>
 
-            {variant.images.length > 0 && (
+            {galleryImages.length > 0 && (
               <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
-                {variant.images.map((image, imageIndex) => (
+                {galleryImages.map((image, imageIndex) => (
                   <div key={`${imageIndex}-${image.slice(0, 15)}`} className="relative overflow-hidden rounded border border-cream bg-white">
                     <img src={image} alt={`Variant ${index + 1} image ${imageIndex + 1}`} className="aspect-square w-full object-cover" />
                     <button type="button" onClick={() => removeColorImage(index, variant.color, image)} className="absolute inset-x-1 bottom-1 rounded bg-white/95 px-1 py-1 text-[10px] font-medium text-red-700">Remove</button>
@@ -126,7 +126,8 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
               </div>
             )}
           </div>
-        ))}
+          )
+        })}
       </div>
 
       <button type="button" onClick={add} className="mt-4 rounded border border-charcoal px-4 py-2 text-sm hover:bg-cream">+ Add Variant</button>
