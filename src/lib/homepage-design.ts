@@ -1,4 +1,22 @@
+export type MobileHomepageDesign = {
+  backgroundColor: string
+  textColor: string
+  accentColor: string
+  buttonColor: string
+  buttonTextColor: string
+  headerColor: string
+  headerTextColor: string
+  footerColor: string
+  footerTextColor: string
+  headingFont: "editorial" | "serif" | "sans"
+  bodyFont: "sans" | "serif"
+  headingSize: "compact" | "balanced" | "large"
+  textAlign: "left" | "center"
+  heroImage: string
+}
+
 export type HomepageDesign = {
+  mobileDesign: MobileHomepageDesign
   backgroundColor: string
   textColor: string
   accentColor: string
@@ -59,7 +77,25 @@ export type HomepageDesign = {
   newsletterButtonText: string
   newsletterButtonUrl: string
 }
+export const DEFAULT_MOBILE_HOMEPAGE_DESIGN: MobileHomepageDesign = {
+  backgroundColor: "#535F4C",
+  textColor: "#F5F0E7",
+  accentColor: "#D4A07D",
+  buttonColor: "#D4A07D",
+  buttonTextColor: "#535F4C",
+  headerColor: "#535F4C",
+  headerTextColor: "#F5F0E7",
+  footerColor: "#535F4C",
+  footerTextColor: "#F7F6F2",
+  headingFont: "editorial",
+  bodyFont: "sans",
+  headingSize: "balanced",
+  textAlign: "left",
+  heroImage: "",
+}
+
 export const DEFAULT_HOMEPAGE_DESIGN: HomepageDesign = {
+  mobileDesign: DEFAULT_MOBILE_HOMEPAGE_DESIGN,
   backgroundColor: "#F7F6F2",
   textColor: "#30352E",
   accentColor: "#535F4C",
@@ -123,8 +159,21 @@ export const DEFAULT_HOMEPAGE_DESIGN: HomepageDesign = {
 const hex = /^#[0-9a-fA-F]{6}$/
 export function normalizeHomepageDesign(input: unknown): HomepageDesign {
   const value = input && typeof input === "object" ? input as Record<string, unknown> : {}
-  const result = { ...DEFAULT_HOMEPAGE_DESIGN }
-  for (const key of Object.keys(result) as (keyof HomepageDesign)[]) {
+  const result = { ...DEFAULT_HOMEPAGE_DESIGN, mobileDesign: { ...DEFAULT_MOBILE_HOMEPAGE_DESIGN } }
+  const mobile = value.mobileDesign && typeof value.mobileDesign === "object" && !Array.isArray(value.mobileDesign)
+    ? value.mobileDesign as Record<string, unknown> : {}
+  for (const key of Object.keys(DEFAULT_MOBILE_HOMEPAGE_DESIGN) as (keyof MobileHomepageDesign)[]) {
+    const candidate = mobile[key]
+    if (typeof candidate !== "string") continue
+    if (["backgroundColor", "textColor", "accentColor", "buttonColor", "buttonTextColor", "headerColor", "headerTextColor", "footerColor", "footerTextColor"].includes(key)) {
+      if (hex.test(candidate)) result.mobileDesign[key] = candidate as never
+    } else if (key === "headingFont" && ["editorial", "serif", "sans"].includes(candidate)) result.mobileDesign.headingFont = candidate as MobileHomepageDesign["headingFont"]
+    else if (key === "bodyFont" && ["sans", "serif"].includes(candidate)) result.mobileDesign.bodyFont = candidate as MobileHomepageDesign["bodyFont"]
+    else if (key === "headingSize" && ["compact", "balanced", "large"].includes(candidate)) result.mobileDesign.headingSize = candidate as MobileHomepageDesign["headingSize"]
+    else if (key === "textAlign" && ["left", "center"].includes(candidate)) result.mobileDesign.textAlign = candidate as MobileHomepageDesign["textAlign"]
+    else if (key === "heroImage" && candidate.length <= 1000 && (!candidate || (candidate.startsWith("/") && !candidate.startsWith("//")) || candidate.toLowerCase().startsWith("https://"))) result.mobileDesign.heroImage = candidate
+  }
+  for (const key of Object.keys(DEFAULT_HOMEPAGE_DESIGN).filter(key => key !== "mobileDesign") as (keyof Omit<HomepageDesign, "mobileDesign">)[]) {
     const candidate = value[key]
     if (typeof candidate === "string" && candidate.trim()) {
       if (["backgroundColor", "textColor", "accentColor", "buttonColor", "buttonTextColor", "surfaceColor", "mutedTextColor", "borderColor", "headerColor", "headerTextColor", "footerColor", "footerTextColor", "announcementColor", "announcementTextColor"].includes(key)) {
