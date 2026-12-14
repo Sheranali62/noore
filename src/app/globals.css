@@ -1362,3 +1362,27 @@ html.dark .noore-sage-theme select {
     border-color: var(--noore-mobile-accent) !important;
   }
 }
+
+
+/* NOORÉ editorial lookbook inspired by the supplied fashion storefront reference. */
+.noore-lookbook {
+  position: relative;
+  isolation: isolate;
+}
+.noore-lookbook-card {
+  min-width: 0;
+  box-shadow: 0 14px 38px rgba(52,58,48,.08);
+}
+.noore-lookbook-card img {
+  display: block;
+}
+@media (max-width: 639px) {
+  .noore-lookbook-card:nth-child(3) {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noore-lookbook-card img {
+    transition: none !important;
+  }
+}
