@@ -5,6 +5,7 @@ import Link from "next/link"
 import { prisma } from "@/lib/prisma"
 import { getStorefrontMedia, mediaImage } from "@/lib/storefront-media"
 import { ProductCard } from "@/components/product/product-card"
+import { normalizeHomepageDesign } from "@/lib/homepage-design"
 import { cookies } from "next/headers"
 import {
   getDominantInterest,
@@ -96,7 +97,7 @@ export default async function HomePage() {
   const { segment: interest } = readInterest()
   const media = await getStorefrontMedia()
 
-  const [newRaw, saleRaw, limitedRaw, popularGroups, categoryImageRows, journalPosts] = await Promise.all([
+  const [newRaw, saleRaw, limitedRaw, popularGroups, categoryImageRows, journalPosts, designRow] = await Promise.all([
     prisma.product.findMany({
       where: { status: "ACTIVE" },
       take: 24,
@@ -136,7 +137,11 @@ export default async function HomePage() {
       take: 3,
       select: { id: true, title: true, slug: true, category: true, excerpt: true, image: true, author: true, publishedAt: true },
     }),
+    prisma.setting.findUnique({ where: { key: "homepage_design" }, select: { value: true } }),
   ])
+
+  let homepageDesign: ReturnType<typeof normalizeHomepageDesign> | null = null
+  try { if (designRow?.value) homepageDesign = normalizeHomepageDesign(JSON.parse(designRow.value)) } catch {}
 
   const newProducts = personalize(newRaw, interest).slice(0, 8)
   const saleProducts = personalize(saleRaw, interest).slice(0, 4)
@@ -192,19 +197,19 @@ export default async function HomePage() {
               <div className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#D4A07D]">
                 <span>NOORÉ</span><span className="h-px w-8 bg-[#D4A07D]/70" /><span>{interestLabel || "The new season"}</span>
               </div>
-              <p className="mt-14 font-serif text-base italic text-[#EAE7DD]/75 md:mt-20 md:text-lg">A wardrobe with a point of view.</p>
+              <p className="mt-14 font-serif text-base italic text-[#EAE7DD]/75 md:mt-20 md:text-lg">{homepageDesign?.heroKicker || "A wardrobe with a point of view."}</p>
               <h1 className="mt-5 max-w-xl font-editorial text-[3.45rem] font-medium leading-[0.88] tracking-[-0.045em] sm:text-7xl lg:text-[5.6rem]">
-                Elegance,<br />in every<br /><span className="text-[#D4A07D]">detail.</span>
+                {homepageDesign?.heroHeading || "Elegance, in every detail."}
               </h1>
               <p className="mt-6 max-w-sm text-sm leading-7 text-[#EAE7DD]/65">
-                Discover considered pieces for everyday moments and occasions worth remembering.
+                {homepageDesign?.heroDescription || "Discover considered pieces for everyday moments and occasions worth remembering."}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/products?sort=newest" className="inline-flex min-h-12 items-center justify-center border border-[#D4A07D] bg-[#D4A07D] px-6 text-[9px] font-bold uppercase tracking-[0.2em] text-[#535F4C] transition-colors hover:border-[#F7F6F2] hover:bg-[#F7F6F2]">
-                  Discover the new edit <span className="ml-3 text-sm">↗</span>
+                <Link href={homepageDesign?.primaryButtonUrl || "/products?sort=newest"} className="inline-flex min-h-12 items-center justify-center border border-[#D4A07D] bg-[#D4A07D] px-6 text-[9px] font-bold uppercase tracking-[0.2em] text-[#535F4C] transition-colors hover:border-[#F7F6F2] hover:bg-[#F7F6F2]">
+                  {homepageDesign?.primaryButtonText || "Discover the new edit"} <span className="ml-3 text-sm">↗</span>
                 </Link>
-                <Link href="/products?category=Luxury" className="inline-flex min-h-12 items-center justify-center border border-white/25 px-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/85 transition-colors hover:border-[#D4A07D] hover:text-[#D4A07D]">
-                  Explore luxury
+                <Link href={homepageDesign?.secondaryButtonUrl || "/products?category=Luxury"} className="inline-flex min-h-12 items-center justify-center border border-white/25 px-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/85 transition-colors hover:border-[#D4A07D] hover:text-[#D4A07D]">
+                  {homepageDesign?.secondaryButtonText || "Explore luxury"}
                 </Link>
               </div>
             </div>
@@ -253,8 +258,8 @@ export default async function HomePage() {
       <section className="mx-auto max-w-[1440px] px-3 py-12 sm:px-5 sm:py-16 md:px-8 md:py-24">
         <div className="grid gap-10 md:grid-cols-[0.55fr_1.45fr] md:items-end">
           <div>
-            <p className="text-[9px] uppercase tracking-[0.32em] text-[#B8AA91]/65">Choose your world</p>
-            <h2 className="mt-3 font-editorial text-4xl leading-[0.92] sm:text-5xl md:text-6xl">Find your point of view.</h2>
+            <p className="text-[9px] uppercase tracking-[0.32em] text-[#B8AA91]/65">{homepageDesign?.collectionsEyebrow || "Choose your world"}</p>
+            <h2 className="mt-3 font-editorial text-4xl leading-[0.92] sm:text-5xl md:text-6xl">{homepageDesign?.collectionsHeading || "Find your point of view."}</h2>
           </div>
           <p className="max-w-xl text-sm leading-7 text-[#EAE7DD]/70 md:justify-self-end">A curated wardrobe spanning women, men and little ones — designed with a distinctly NOORÉ sense of proportion, texture and ease.</p>
         </div>
@@ -281,8 +286,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1440px] px-3 sm:px-5 md:px-8">
             <div className="flex items-end justify-between gap-6 border-b border-[#D4A07D]/30 pb-5">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">Just landed</p>
-                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">The new edit.</h2>
+                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">{homepageDesign?.arrivalsEyebrow || "Just landed"}</p>
+                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.arrivalsHeading || "The new edit."}</h2>
               </div>
               <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
             </div>
@@ -301,10 +306,10 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent" />
         <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] items-end px-5 pb-12 md:min-h-[760px] md:items-center md:px-8 md:pb-0">
           <div className="max-w-2xl">
-            <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">The luxury edit</p>
-            <h2 className="mt-4 font-editorial text-6xl leading-[0.88] md:text-8xl">For evenings that deserve more.</h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/65">Elevated pieces, occasion silhouettes and considered details designed to make an entrance without asking for attention.</p>
-            <Link href="/products?category=Luxury" className="mt-7 inline-block border-b border-white/70 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">Explore the luxury edit</Link>
+            <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">{homepageDesign?.luxuryEyebrow || "The luxury edit"}</p>
+            <h2 className="mt-4 font-editorial text-6xl leading-[0.88] md:text-8xl">{homepageDesign?.luxuryHeading || "For evenings that deserve more."}</h2>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-white/65">{homepageDesign?.luxuryDescription || "Elevated pieces, occasion silhouettes and considered details designed to make an entrance without asking for attention."}</p>
+            <Link href={homepageDesign?.luxuryButtonUrl || "/products?category=Luxury"} className="mt-7 inline-block border-b border-white/70 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">{homepageDesign?.luxuryButtonText || "Explore the luxury edit"}</Link>
           </div>
         </div>
       </section>
@@ -334,8 +339,8 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <div className="flex items-end justify-between gap-5">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.32em] text-white/40">Browse the details</p>
-              <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">Shop by category.</h2>
+              <p className="text-[9px] uppercase tracking-[0.32em] text-white/40">{homepageDesign?.categoriesEyebrow || "Browse the details"}</p>
+              <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.categoriesHeading || "Shop by category."}</h2>
             </div>
             <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
           </div>
@@ -413,8 +418,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1440px] px-5 md:px-8">
             <div className="flex items-end justify-between gap-5">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">From the journal</p>
-                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">Notes on style.</h2>
+                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">{homepageDesign?.journalEyebrow || "From the journal"}</p>
+                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.journalHeading || "Notes on style."}</h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-black/55">Ideas, inspiration and thoughtful notes from the world of NOORÉ.</p>
               </div>
               <Link href="/blog" className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">Read all</Link>
@@ -442,10 +447,10 @@ export default async function HomePage() {
 
       {/* Philosophy */}
       <section className="bg-[#535F4C] px-5 py-24 text-center text-white md:py-32">
-        <p className="text-[9px] uppercase tracking-[0.35em] text-white/45">The NOORÉ philosophy</p>
-        <h2 className="mx-auto mt-6 max-w-5xl font-editorial text-5xl leading-[0.92] md:text-7xl">Designed in Pakistan. Made for everywhere.</h2>
-        <p className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-white/55">Heritage, modern silhouettes and thoughtful details — brought together for pieces that feel relevant today and beautiful for years to come.</p>
-        <Link href="/products" className="mt-8 inline-block border-b border-white/60 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">Discover NOORÉ</Link>
+        <p className="text-[9px] uppercase tracking-[0.35em] text-white/45">{homepageDesign?.brandEyebrow || "The NOORÉ philosophy"}</p>
+        <h2 className="mx-auto mt-6 max-w-5xl font-editorial text-5xl leading-[0.92] md:text-7xl">{homepageDesign?.brandHeading || "Designed in Pakistan. Made for everywhere."}</h2>
+        <p className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-white/55">{homepageDesign?.brandDescription || "Heritage, modern silhouettes and thoughtful details — brought together for pieces that feel relevant today and beautiful for years to come."}</p>
+        <Link href={homepageDesign?.brandButtonUrl || "/products"} className="mt-8 inline-block border-b border-white/60 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">{homepageDesign?.brandButtonText || "Discover NOORÉ"}</Link>
       </section>
     </main>
   )
