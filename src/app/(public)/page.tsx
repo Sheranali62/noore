@@ -200,7 +200,7 @@ export default async function HomePage() {
                 <span>NOORÉ</span><span className="h-px w-8 bg-[#C6A36B]/70" /><span>{interestLabel || "The new season"}</span>
               </div>
               <p className="mt-14 font-serif text-base italic text-[#F1E7DD]/75 md:mt-20 md:text-lg">A wardrobe with a point of view.</p>
-              <h1 className="mt-5 max-w-xl font-editorial text-[3.45rem] font-medium leading-[0.88] tracking-[-0.045em] sm:text-7xl lg:text-[5.6rem]">
+              <h1 className="mt-5 max-w-xl font-editorial text-[3.45rem] font-medium leading-[0.88] tracking-[-0.045em] text-[#F8F4EE] sm:text-7xl lg:text-[5.6rem]">
                 Elegance,<br />in every<br /><span className="text-[#C6A36B]">detail.</span>
               </h1>
               <p className="mt-6 max-w-sm text-sm leading-7 text-[#F1E7DD]/65">
@@ -220,7 +220,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="group absolute inset-0 z-0 min-h-full overflow-hidden bg-[#3b3029]">
-            <div className="noore-home-hero-image absolute inset-0 bg-cover bg-[center_35%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]" style={{ "--noore-home-hero-desktop": "url(\"" + mediaImage(media, "home:hero", "https://images.unsplash.com/photo-1539109136881-3be0616acf4f?w=2200&q=85&auto=format&fit=crop") + "\")" } as React.CSSProperties} />
+            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]" style={{ backgroundImage: "linear-gradient(90deg, rgba(35,15,22,.12), rgba(35,15,22,.04)), url(\"" + mediaImage(media, "home:hero", "https://images.unsplash.com/photo-1539109136881-3be0616acf4f?w=2200&q=85&auto=format&fit=crop") + "\"), url(\"https://images.unsplash.com/photo-1539109136881-3be0616acf4f?w=2200&q=85&auto=format&fit=crop\")", backgroundPosition: "center 35%", backgroundSize: "cover, cover, cover" }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
             <div className="absolute right-5 top-5 border border-white/30 bg-black/15 px-4 py-3 backdrop-blur-sm sm:right-7 sm:top-7">
               <p className="text-[8px] uppercase tracking-[0.25em] text-white/65">The season’s point of view</p>
