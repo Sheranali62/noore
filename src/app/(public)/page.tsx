@@ -302,6 +302,41 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* NOORÉ lookbook — editorial styling inspired by the reference reel */}
+      {newProducts.length > 0 && (
+        <section className="noore-lookbook bg-[#F7F6F2] py-16 text-[#343A30] sm:py-20 md:py-28">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
+            <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#7D806A]">The NOORÉ lookbook</p>
+                <h2 className="mt-3 max-w-3xl font-editorial text-5xl leading-[.94] sm:text-6xl md:text-7xl">A look for every kind of moment.</h2>
+              </div>
+              <Link href="/products" className="w-fit border-b border-[#535F4C]/50 pb-2 text-[9px] font-bold uppercase tracking-[0.2em] transition-colors hover:border-[#535F4C]">Explore the collection ↗</Link>
+            </div>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#777967]">Discover the pieces, textures and details that make your own signature style.</p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {newProducts.slice(0, 3).map((product, index) => (
+                <Link key={product.id} href={`/products/${product.slug}`} className={`noore-lookbook-card group relative block overflow-hidden bg-[#E7E4DB] ${index === 1 ? "lg:mt-16" : index === 2 ? "sm:col-span-2 lg:col-span-1 lg:mt-8" : ""}`}>
+                  <div className="aspect-[.78] overflow-hidden">
+                    <img
+                      src={product.images[0] || "/placeholder.jpg"}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.055]"
+                    />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-6 pt-20 text-white sm:px-7 sm:pb-8">
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/65">0{index + 1} / The edit</p>
+                    <h3 className="mt-2 font-editorial text-3xl leading-tight sm:text-4xl">{product.name}</h3>
+                    <span className="mt-4 inline-flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em]">Discover this look <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span></span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Full-width story */}
       <section className="relative min-h-[620px] overflow-hidden bg-[#535F4C] text-white md:min-h-[760px]">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=2200&auto=format&fit=crop')" }} />
