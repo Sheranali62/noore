@@ -9,7 +9,7 @@ const globalForPrisma = globalThis as unknown as {
  * - Always use Supavisor transaction mode (6543), not session mode (5432).
  * - Disable Prisma's named prepared statements for the shared transaction pooler.
  * - Keep each serverless instance's Prisma pool small to avoid exhausting the
- *   Supabase shared pooler's 15-session limit.
+ *   Supabase connection limits while allowing dashboard queries to run concurrently.
  *
  * The dashboard may still contain the Session pooler URI; normalize it here
  * so a stale/manual port setting cannot silently reintroduce the issue.
@@ -26,7 +26,8 @@ function getDatabaseUrl() {
   if (url.hostname.endsWith('.pooler.supabase.com')) {
     url.port = '6543'
     url.searchParams.set('pgbouncer', 'true')
-    url.searchParams.set('connection_limit', '1')
+    url.searchParams.set('connection_limit', '5')
+    url.searchParams.set('pool_timeout', '30')
   }
 
   return url.toString()
