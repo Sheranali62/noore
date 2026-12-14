@@ -1004,17 +1004,17 @@ button, a, input, textarea, select {
 
 
 /* =========================================================
-   NOORÉ NATURAL LUXURY — Sage Green & Warm Ivory storefront
+   NOORÉ NATURAL LUXURY — Burgundy, Ivory & Antique Gold storefront
    Scoped to the public storefront; admin workspace stays intact.
    ========================================================= */
 .noore-sage-theme {
-  --noore-sage: #535F4C;
-  --noore-sage-deep: #465340;
-  --noore-sage-soft: #C2C5B0;
-  --noore-ivory: #F7F6F2;
-  --noore-taupe: #B8AA91;
-  --noore-terracotta: #D4A07D;
-  --noore-ink: #343A30;
+  --noore-sage: #541B2A;
+  --noore-sage-deep: #3F1420;
+  --noore-sage-soft: #B99C83;
+  --noore-ivory: #F8F4EE;
+  --noore-taupe: #B99C83;
+  --noore-terracotta: #C6A36B;
+  --noore-ink: #3F1420;
   color: var(--noore-ink);
   background: var(--noore-ivory);
 }
@@ -1037,12 +1037,12 @@ button, a, input, textarea, select {
 }
 .noore-sage-theme .text-secondary,
 .noore-sage-theme .text-muted-foreground {
-  color: #777967 !important;
+  color: #8A7776 !important;
 }
 .noore-sage-theme .border-border,
 .noore-sage-theme .border-black\/5,
 .noore-sage-theme .border-black\/10 {
-  border-color: rgba(83,95,76,.18) !important;
+  border-color: rgba(84,27,42,.18) !important;
 }
 .noore-sage-theme .btn-primary:hover {
   background-color: var(--noore-sage-deep) !important;
@@ -1058,7 +1058,7 @@ button, a, input, textarea, select {
 .noore-sage-theme input,
 .noore-sage-theme textarea,
 .noore-sage-theme select {
-  border-color: rgba(83,95,76,.28);
+  border-color: rgba(84,27,42,.28);
 }
 .noore-sage-theme ::selection {
   background: var(--noore-sage);
@@ -1069,7 +1069,7 @@ html.dark .noore-sage-theme {
   --noore-surface: #FFFFFF;
   --noore-surface-muted: #EEEDE6;
   --noore-text: #343A30;
-  --noore-text-muted: #777967;
+  --noore-text-muted: #8A7776;
   --noore-border: #D8D8CB;
   background: var(--noore-ivory);
   color: var(--noore-ink);
@@ -1096,7 +1096,7 @@ html.dark .noore-sage-theme textarea,
 html.dark .noore-sage-theme select {
   background: #fff !important;
   color: var(--noore-ink) !important;
-  border-color: rgba(83,95,76,.28) !important;
+  border-color: rgba(84,27,42,.28) !important;
 }
 
 
@@ -1115,25 +1115,25 @@ html.dark .noore-sage-theme select {
 }
 .noore-login-card::before { border-color: rgba(83,95,76,.14) !important; }
 .noore-login-card-glow { background: rgba(194,197,176,.34) !important; }
-.noore-login-mark { border-color: rgba(83,95,76,.28) !important; color: #535F4C !important; }
+.noore-login-mark { border-color: rgba(84,27,42,.28) !important; color: #535F4C !important; }
 .noore-login-field { border-color: rgba(83,95,76,.2) !important; background: rgba(83,95,76,.035) !important; }
 .noore-login-field.is-focused { border-color: rgba(83,95,76,.65) !important; background: rgba(194,197,176,.18) !important; box-shadow: 0 0 0 4px rgba(83,95,76,.08) !important; }
 .noore-login-field input { color: #343A30 !important; }
 .noore-login-field input::placeholder { color: rgba(52,58,48,.42) !important; }
 .noore-field-icon { color: #535F4C !important; }
 .noore-login-button { border-color: #535F4C !important; background: #535F4C !important; color: #F7F6F2 !important; box-shadow: 0 12px 28px rgba(83,95,76,.2) !important; }
-.noore-login-button:hover { background: #465340 !important; }
+.noore-login-button:hover { background: #3F1420 !important; }
 .noore-login-screen .text-white\/48,
 .noore-login-screen .text-white\/42,
 .noore-login-screen .text-white\/38,
-.noore-login-screen .text-white\/22 { color: #777967 !important; }
-.noore-login-screen .bg-white\/\[0\.08\] { background-color: rgba(83,95,76,.18) !important; }
-.noore-login-screen .border-white\/\[0\.07\] { border-color: rgba(83,95,76,.18) !important; }
+.noore-login-screen .text-white\/22 { color: #8A7776 !important; }
+.noore-login-screen .bg-white\/\[0\.08\] { background-color: rgba(84,27,42,.18) !important; }
+.noore-login-screen .border-white\/\[0\.07\] { border-color: rgba(84,27,42,.18) !important; }
 .noore-lamp-glow { background: rgba(83,95,76,.15) !important; }
 .noore-lamp-pull-line, .noore-pull-line { background: linear-gradient(#7D8A72,#535F4C) !important; }
 .noore-pull-knob { border-color: rgba(83,95,76,.65) !important; background: radial-gradient(circle at 35% 30%, #E5E8DC, #535F4C 72%) !important; box-shadow: 0 7px 22px rgba(83,95,76,.22) !important; }
 .noore-pull-knob span { background: #F7F6F2 !important; }
-.noore-pull-label { color: #777967 !important; }
+.noore-pull-label { color: #8A7776 !important; }
 .noore-login-screen.is-unlocked .noore-pull-label { color: #535F4C !important; }
 .noore-lamp-base { background: #C2C5B0 !important; }
 .noore-lamp-stem { background: linear-gradient(90deg,#F7F6F2,#B8AA91) !important; }
@@ -1213,7 +1213,7 @@ html.dark .noore-sage-theme select {
 
 .noore-sage-theme main a:focus-visible,
 .noore-sage-theme main button:focus-visible {
-  outline-color: #8b987f;
+  outline-color: #C6A36B;
   outline-offset: 4px;
 }
 
@@ -1224,14 +1224,14 @@ html.dark .noore-sage-theme select {
 
 .noore-sage-theme article.group > div:first-child {
   isolation: isolate;
-  border: 1px solid rgba(83, 95, 76, .10);
+  border: 1px solid rgba(84, 27, 42, .10);
   background: linear-gradient(145deg, #eeeae1, #e5e0d5);
   box-shadow: 0 5px 18px rgba(42, 47, 37, .035);
   transition: border-color .35s ease, box-shadow .35s ease;
 }
 
 .noore-sage-theme article.group:hover > div:first-child {
-  border-color: rgba(83, 95, 76, .28);
+  border-color: rgba(84, 27, 42, .28);
   box-shadow: 0 16px 34px rgba(42, 47, 37, .11);
 }
 
@@ -1249,7 +1249,7 @@ html.dark .noore-sage-theme select {
 }
 
 .noore-sage-theme article.group .text-\[\#241d16\] {
-  color: #465340;
+  color: #3F1420;
   font-variant-numeric: tabular-nums;
 }
 
