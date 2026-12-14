@@ -1242,3 +1242,10 @@ html.dark .noore-sage-theme select {
   }
   .noore-global-design #main-content > main > section:first-of-type a[class*="bg-"] {
     background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+  .noore-global-design #main-content > main > section:first-of-type a[class*="border-white"] {
+    border-color: var(--noore-mobile-accent) !important;
+  }
+}
