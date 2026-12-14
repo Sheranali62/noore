@@ -17,6 +17,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Publishing is disabled in preview. Use the production admin after review." }, { status: 409 })
   const auth = await requireAdmin(["SUPER_ADMIN", "ADMIN", "CONTENT_MANAGER"])
   if (!auth.session) return auth.response
   if (!["SUPER_ADMIN", "ADMIN"].includes(auth.session.user?.role || "")) return NextResponse.json({ error: "Only an administrator can publish the homepage design." }, { status: 403 })
