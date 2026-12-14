@@ -1222,7 +1222,7 @@ html.dark .noore-sage-theme select {
     color: var(--noore-mobile-footer-text) !important;
   }
   .noore-global-design .noore-home-hero-image {
-    background-image: var(--noore-mobile-hero-image, var(--noore-home-hero-desktop)) !important;
+    background-image: var(--noore-mobile-hero-image) !important;
     background-position: center center;
   }
   .noore-global-design #main-content > main > section:first-of-type > div:first-child {
