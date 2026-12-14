@@ -304,7 +304,7 @@ export default function NooreWebStudio() {
           </div>}
 
           {!loading && tab === "seo" && <div className="space-y-4">
-            <div className="rounded-xl border border-[#d6ae72]/20 bg-[#d6ae72]/[.05] p-4"><div className="flex items-center gap-2 text-[#e8c98e]"><WandSparkles className="h-4 w-4" /><p className="text-xs font-semibold">SEO workspace foundation</p></div><p className="mt-2 text-xs leading-5 text-white/50">Dedicated per-page metadata editing, redirects and SEO audits are not connected yet. Your existing metadata and sitemap remain unchanged.</p></div>
+            <div className="rounded-xl border border-[#d6ae72]/20 bg-[#d6ae72]/[.05] p-4"><div className="flex items-center gap-2 text-[#e8c98e]"><Wand2 className="h-4 w-4" /><p className="text-xs font-semibold">SEO workspace foundation</p></div><p className="mt-2 text-xs leading-5 text-white/50">Dedicated per-page metadata editing, redirects and SEO audits are not connected yet. Your existing metadata and sitemap remain unchanged.</p></div>
             <Link href="/admin/page-content" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs text-white/70 hover:text-white">Open page content <ArrowUpRight className="h-3 w-3" /></Link>
           </div>}
 
