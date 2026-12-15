@@ -219,7 +219,7 @@ export default async function HomePage() {
           <div className="max-w-3xl py-16 sm:py-20">
             <p className="font-serif text-base italic text-[#F0D8C4] sm:text-xl">{heroCampaign?.subtitle || homepageDesign?.heroKicker || "A world of considered style"}</p>
             <h1 className="mt-5 max-w-4xl font-editorial text-[3.7rem] font-medium leading-[0.86] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[8.5rem]">
-              {heroCampaign?.heading || homepageDesign?.heroHeading || "Six moods. Timeless style."}
+              {heroCampaign?.heading || homepageDesign?.heroHeading || "Six Moods, Timeless Drapes."}
             </h1>
             <p className="mt-7 max-w-lg text-sm leading-7 text-white/75 sm:text-base">
               {homepageDesign?.heroDescription || "Discover expressive colour, graceful silhouettes and considered pieces for every moment."}
