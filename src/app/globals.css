@@ -1249,3 +1249,139 @@ html.dark .noore-sage-theme select {
     border-color: var(--noore-mobile-accent) !important;
   }
 }
+
+
+/* =========================================================
+   NOORÉ — complete storefront editorial treatment
+   Presentation-only layer shared by every public route.
+   Existing commerce components, forms and checkout behavior remain intact.
+   ========================================================= */
+.noore-global-design {
+  --noore-editorial-ivory: #f7f5ef;
+  --noore-editorial-paper: #fffdf8;
+  --noore-editorial-olive: #4d5946;
+  --noore-editorial-olive-dark: #354032;
+  --noore-editorial-gold: #b99a68;
+  --noore-editorial-ink: #292d27;
+  --noore-editorial-muted: #77796f;
+  --noore-editorial-line: rgba(77,89,70,.18);
+  background: var(--noore-editorial-ivory);
+  color: var(--noore-editorial-ink);
+}
+.noore-global-design main {
+  background: var(--noore-editorial-ivory);
+}
+.noore-global-design main h1,
+.noore-global-design main h2,
+.noore-global-design main h3 {
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.noore-global-design main h1 {
+  line-height: 1.04;
+}
+.noore-global-design main p {
+  text-wrap: pretty;
+}
+.noore-global-design main a,
+.noore-global-design main button {
+  -webkit-tap-highlight-color: transparent;
+}
+.noore-global-design main a[class*="bg-"],
+.noore-global-design main button[class*="bg-"],
+.noore-global-design main [role="button"] {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.noore-global-design main a[class*="bg-black"],
+.noore-global-design main button[class*="bg-black"],
+.noore-global-design main a[class*="bg-charcoal"],
+.noore-global-design main button[class*="bg-charcoal"],
+.noore-global-design main a[class*="bg-primary"],
+.noore-global-design main button[class*="bg-primary"] {
+  background-color: var(--noore-editorial-olive) !important;
+  border-color: var(--noore-editorial-olive) !important;
+  color: var(--noore-editorial-paper) !important;
+}
+.noore-global-design main a[class*="bg-black"]:hover,
+.noore-global-design main button[class*="bg-black"]:hover,
+.noore-global-design main a[class*="bg-charcoal"]:hover,
+.noore-global-design main button[class*="bg-charcoal"]:hover,
+.noore-global-design main a[class*="bg-primary"]:hover,
+.noore-global-design main button[class*="bg-primary"]:hover {
+  background-color: var(--noore-editorial-olive-dark) !important;
+  transform: translateY(-1px);
+}
+.noore-global-design main input,
+.noore-global-design main textarea,
+.noore-global-design main select {
+  border-color: var(--noore-editorial-line);
+  border-radius: 2px;
+  background-color: var(--noore-editorial-paper);
+  color: var(--noore-editorial-ink);
+  accent-color: var(--noore-editorial-olive);
+}
+.noore-global-design main input:focus,
+.noore-global-design main textarea:focus,
+.noore-global-design main select:focus {
+  outline: 2px solid rgba(77,89,70,.2);
+  outline-offset: 1px;
+  border-color: var(--noore-editorial-olive);
+}
+.noore-global-design main .product-card,
+.noore-global-design main [class*="product-card"] {
+  border-color: var(--noore-editorial-line);
+  box-shadow: 0 8px 28px rgba(43,48,39,.035);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+@media (hover:hover) {
+  .noore-global-design main .product-card:hover,
+  .noore-global-design main [class*="product-card"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(43,48,39,.09);
+  }
+}
+.noore-global-design main img {
+  backface-visibility: hidden;
+}
+.noore-global-design main section {
+  scroll-margin-top: 90px;
+}
+.noore-global-design .noore-global-announcement {
+  min-height: 38px;
+  letter-spacing: .02em;
+}
+.noore-global-design .noore-global-footer {
+  background: var(--noore-editorial-olive-dark) !important;
+}
+.noore-global-design header.sticky {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgba(77,89,70,.09);
+}
+.noore-global-design #main-content {
+  min-height: 48vh;
+}
+@media (max-width: 767px) {
+  .noore-global-design main h1 { font-size: clamp(2.35rem, 11vw, 4rem); }
+  .noore-global-design main h2 { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .noore-global-design main .product-card,
+  .noore-global-design main [class*="product-card"] {
+    box-shadow: none;
+  }
+  .noore-global-design .noore-global-announcement p {
+    max-width: calc(100vw - 68px);
+    font-size: 8px;
+    line-height: 1.6;
+    letter-spacing: .12em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noore-global-design *,
+  .noore-global-design *::before,
+  .noore-global-design *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
