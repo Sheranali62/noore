@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic"
 export default async function CollectionsPage() {
   const p = (await getPageContent()).collections
   return (
-    <main className="bg-cream text-charcoal">
+    <main className="noore-collections-page bg-cream text-charcoal">
       <section className="relative overflow-hidden border-b border-black/10">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
           <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-secondary">{p.eyebrow}</p>
