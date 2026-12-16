@@ -1,13 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import Link from "next/link"
 
 export default function RegisterPage() {
-  const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [success, setSuccess] = useState("")
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -19,21 +18,22 @@ export default function RegisterPage() {
     e.preventDefault()
     setLoading(true)
     setError("")
+    setSuccess("")
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match")
+      setError("Passwords do not match.")
       setLoading(false)
       return
     }
 
-    if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters")
+    if (formData.password.length < 8) {
+      setError("Use a password with at least 8 characters.")
       setLoading(false)
       return
     }
 
     try {
-      const response = await fetch("/api/auth/register", {
+      const response = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -44,15 +44,14 @@ export default function RegisterPage() {
       })
 
       const data = await response.json()
-
-      if (response.ok) {
-        // Redirect to login with success message
-        router.push("/login?registered=true")
-      } else {
+      if (!response.ok) {
         setError(data.error || "Registration failed. Please try again.")
+        return
       }
-    } catch (error) {
-      console.error("Registration error:", error)
+
+      setSuccess(data.message || "Your registration request has been received. Please check your email.")
+      setFormData({ name: "", email: "", password: "", confirmPassword: "" })
+    } catch {
       setError("An error occurred. Please try again.")
     } finally {
       setLoading(false)
@@ -61,76 +60,96 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center py-12 px-4">
-      <div className="max-w-md w-full bg-white rounded-lg border border-cream p-8">
+      <div className="max-w-md w-full bg-white rounded-2xl border border-cream p-8 shadow-sm">
         <div className="text-center mb-8">
-          <h1 className="font-editorial text-3xl font-semibold">Create Account</h1>
+          <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-charcoal">NOORÉ PRIVATE ACCESS</p>
+          <h1 className="mt-3 font-editorial text-3xl font-semibold">Create Account</h1>
           <p className="text-secondary text-sm mt-2">Join the NOORÉ community</p>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-4 text-sm">
+          <div role="alert" className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-4 text-sm">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1">Full Name</label>
-            <input
-              type="text"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
-              placeholder="Your Name"
-            />
+        {success ? (
+          <div role="status" className="rounded-xl border border-[#535F4C]/20 bg-cream p-5 text-center">
+            <p className="font-medium text-charcoal">Thank you for joining NOORÉ.</p>
+            <p className="mt-2 text-sm leading-6 text-secondary">{success}</p>
+            <Link href="/login" className="mt-5 inline-flex min-h-11 items-center justify-center bg-charcoal px-6 text-sm font-semibold text-white transition hover:bg-charcoal/80">
+              Continue to sign in
+            </Link>
           </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="register-name" className="block text-sm font-medium mb-1">Full Name</label>
+              <input
+                id="register-name"
+                type="text"
+                required
+                autoComplete="name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
+                placeholder="Your Name"
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
-            <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
-              placeholder="you@example.com"
-            />
-          </div>
+            <div>
+              <label htmlFor="register-email" className="block text-sm font-medium mb-1">Email</label>
+              <input
+                id="register-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
+                placeholder="you@example.com"
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Password</label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
-              placeholder="Minimum 6 characters"
-            />
-          </div>
+            <div>
+              <label htmlFor="register-password" className="block text-sm font-medium mb-1">Password</label>
+              <input
+                id="register-password"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
+                placeholder="At least 8 characters"
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Confirm Password</label>
-            <input
-              type="password"
-              required
-              value={formData.confirmPassword}
-              onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-              className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
-              placeholder="Confirm your password"
-            />
-          </div>
+            <div>
+              <label htmlFor="register-confirm-password" className="block text-sm font-medium mb-1">Confirm Password</label>
+              <input
+                id="register-confirm-password"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={formData.confirmPassword}
+                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                className="w-full px-4 py-2 border border-cream rounded focus:outline-none focus:border-charcoal"
+                placeholder="Confirm your password"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-charcoal text-white py-3 rounded font-medium hover:bg-charcoal/80 transition disabled:opacity-50"
-          >
-            {loading ? "Creating Account..." : "Create Account"}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-charcoal text-white py-3 rounded font-medium hover:bg-charcoal/80 transition disabled:opacity-50"
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+          </form>
+        )}
 
         <div className="mt-6 text-center text-sm">
           <span className="text-secondary">Already have an account?</span>{" "}
