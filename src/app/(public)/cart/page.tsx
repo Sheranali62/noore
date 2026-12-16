@@ -27,7 +27,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <main className="min-h-[65vh] bg-[#F7F6F2] text-[#535F4C]">
+      <main className="noore-cart-page min-h-[65vh] bg-[#F7F6F2] text-[#535F4C]">
         <div className="max-w-4xl mx-auto px-4 py-20 text-center">
           <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full bg-[#EAE8DF]">
             <span className="text-3xl">✦</span>
@@ -46,7 +46,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="bg-[#F7F6F2] min-h-screen">
+    <main className="noore-cart-page bg-[#F7F6F2] min-h-screen">
       <div className="border-b border-[#B8AA91] bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-3 py-4 flex items-center justify-between gap-3 sm:px-4">
           <Link href="/products" className="inline-flex items-center gap-2 text-sm text-[#6E7568] hover:text-[#535F4C] transition">

@@ -139,7 +139,7 @@ export default function CheckoutPage() {
   if (!hydrated || (!items.length && step !== 4)) return null
 
   if (step === 4) {
-    return <main className="min-h-screen bg-[#535F4C] px-4 py-10 text-[#F7F6F2] sm:py-16">
+    return <main className="noore-checkout-page min-h-screen bg-[#535F4C] px-4 py-10 text-[#F7F6F2] sm:py-16">
       <div className="mx-auto max-w-4xl">
         <section className="overflow-hidden border border-[#B8AA91] bg-[#465340]">
           <div className="h-1.5 bg-gradient-to-r from-[#D4A07D] via-[#D4A07D] to-[#D4A07D]" />
@@ -187,7 +187,7 @@ export default function CheckoutPage() {
     </main>
   }
 
-  return <main className="min-h-screen bg-[#535F4C]">
+  return <main className="noore-checkout-page min-h-screen bg-[#535F4C]">
     <div className="bg-[#465340] border-b border-[#B8AA91]"><div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between"><Link href="/cart" className="inline-flex items-center gap-2 text-sm text-[#B8AA91] hover:text-[#F7F6F2]"><ArrowLeft size={16}/> Bag</Link><p className="text-xs uppercase tracking-[0.2em]">Secure checkout</p><div className="flex items-center gap-1 text-xs text-[#B8AA91]"><LockKeyhole size={14}/> Secure</div></div></div>
     <div className="max-w-7xl mx-auto px-3 pb-28 pt-6 sm:px-4 sm:py-8 md:py-12">
        <div className="mb-7 grid gap-3 sm:grid-cols-3">

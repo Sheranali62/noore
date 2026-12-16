@@ -52,7 +52,7 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
     return `/products?${params.toString()}`
   }
 
-  return <main className="min-h-screen bg-cream">
+  return <main className="noore-shop-page min-h-screen bg-cream">
     <section className="relative overflow-hidden border-b border-[#D4A07D]/30 bg-[#465340] px-4 py-10 text-[#F7F6F2] sm:py-12 md:py-20">
       <div className="mx-auto max-w-7xl">
         <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#c9aa76]">NOORÉ / COLLECTION</p>
