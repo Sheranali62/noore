@@ -181,7 +181,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   }
 
   return (
-    <div className="pb-24 md:pb-16">
+    <div className="noore-product-detail pb-24 md:pb-16">
       {notice && (
         <div className="noore-product-toast fixed bottom-20 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-[#535F4C] px-5 py-3 text-xs font-medium tracking-wide text-white shadow-2xl md:bottom-6">
           <Check className="mr-2 inline-block h-4 w-4 text-[#D4A07D]" />{notice}
