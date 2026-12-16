@@ -1385,3 +1385,277 @@ html.dark .noore-sage-theme select {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================================
+   NOORÉ — commerce experience refinement
+   Page-scoped styling only; all existing commerce logic remains unchanged.
+   ========================================================= */
+.noore-global-design .noore-shop-page,
+.noore-global-design .noore-collections-page,
+.noore-global-design .noore-cart-page {
+  background: #f7f5ef !important;
+  color: #292d27 !important;
+}
+.noore-global-design .noore-shop-page > section:first-child {
+  background: linear-gradient(118deg,#354032 0%,#4d5946 58%,#68745f 100%) !important;
+  border-color: rgba(185,154,104,.38) !important;
+  padding-top: clamp(3.5rem,8vw,7rem);
+  padding-bottom: clamp(3.5rem,8vw,7rem);
+}
+.noore-global-design .noore-shop-page > section:first-child h1 {
+  font-size: clamp(2.8rem,6vw,5.4rem);
+  letter-spacing: -.055em;
+}
+.noore-global-design .noore-shop-page > section:first-child p {
+  color: #e1dfd3;
+}
+.noore-global-design .noore-shop-page > section:first-child p:first-child {
+  color: #d5bd91;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) {
+  padding-top: clamp(1.5rem,3vw,2.75rem);
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child {
+  align-items: center;
+  gap: 1.25rem;
+  border-color: rgba(77,89,70,.2) !important;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside {
+  flex: 1 1 auto;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .9rem 1.5rem;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside > div > div {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside > div > div > p {
+  margin: 0;
+  color: #8b806d;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside a {
+  color: #4d5946;
+  text-decoration-color: #b99a68;
+}
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child button,
+.noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child select {
+  min-height: 42px;
+  border: 1px solid rgba(77,89,70,.24);
+  background: #fffdf8;
+  color: #354032;
+}
+.noore-global-design .noore-shop-page .noore-product-card {
+  min-width: 0;
+}
+.noore-global-design .noore-shop-page .noore-product-card > div:first-child {
+  background: #ebe7dc;
+}
+.noore-global-design .noore-shop-page .noore-product-card > div:first-child img {
+  transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .45s ease;
+}
+.noore-global-design .noore-shop-page .noore-product-card h3 {
+  color: #292d27 !important;
+  font-size: clamp(.78rem,1.1vw,.95rem);
+  letter-spacing: -.01em;
+}
+.noore-global-design .noore-shop-page .noore-product-card .text-secondary {
+  color: #888474 !important;
+}
+.noore-global-design .noore-shop-page .noore-product-card button {
+  background: #4d5946 !important;
+  color: #fffdf8 !important;
+}
+.noore-global-design .noore-shop-page .noore-product-card button:hover {
+  background: #354032 !important;
+}
+.noore-global-design .noore-collections-page > section:first-child {
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(185,154,104,.13),transparent 38%),
+    #f7f5ef !important;
+}
+.noore-global-design .noore-collections-page > section:first-child h1 {
+  max-width: 900px;
+  color: #354032;
+  font-size: clamp(3rem,7vw,6.5rem);
+  letter-spacing: -.06em;
+}
+.noore-global-design .noore-collections-page > section:first-child a {
+  border-color: rgba(77,89,70,.3);
+  color: #4d5946;
+}
+.noore-global-design .noore-collections-page > section:first-child a:hover {
+  background: #4d5946;
+  color: #fffdf8;
+}
+.noore-global-design .noore-collections-page > section:nth-child(2) > div > div:last-child > a {
+  min-height: 430px;
+  border: 1px solid rgba(185,154,104,.22);
+  background: #354032;
+}
+.noore-global-design .noore-collections-page > section:nth-child(2) > div > div:last-child > a img {
+  filter: saturate(.82);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1),filter .7s ease;
+}
+.noore-global-design .noore-collections-page > section:nth-child(2) > div > div:last-child > a:hover img {
+  filter: saturate(1);
+}
+.noore-global-design .noore-collections-page > section:nth-child(2) > div > div:last-child > a h3 {
+  color: #fffdf8;
+  font-size: clamp(2rem,3vw,3rem);
+}
+.noore-global-design .noore-collections-page > section:nth-child(3) {
+  background: #eeece4 !important;
+  border-color: rgba(77,89,70,.16) !important;
+}
+.noore-global-design .noore-collections-page > section:nth-child(3) h2 {
+  color: #354032;
+}
+.noore-global-design .noore-cart-page {
+  color: #292d27;
+}
+.noore-global-design .noore-cart-page h1,
+.noore-global-design .noore-cart-page h2,
+.noore-global-design .noore-cart-page h3 {
+  color: #354032;
+}
+.noore-global-design .noore-cart-page section,
+.noore-global-design .noore-cart-page aside > div,
+.noore-global-design .noore-cart-page > div > div:first-child {
+  border-color: rgba(77,89,70,.22) !important;
+  background-color: #fffdf8 !important;
+}
+.noore-global-design .noore-cart-page article {
+  border-color: rgba(77,89,70,.16) !important;
+}
+.noore-global-design .noore-cart-page article img {
+  background: #ebe7dc !important;
+}
+.noore-global-design .noore-cart-page a[href="/checkout"] {
+  background: #4d5946 !important;
+  color: #fffdf8 !important;
+}
+.noore-global-design .noore-cart-page a[href="/checkout"]:hover {
+  background: #354032 !important;
+}
+.noore-global-design .noore-cart-page .fixed.bottom-0 {
+  background: rgba(255,253,248,.96) !important;
+  border-color: rgba(77,89,70,.2) !important;
+  color: #292d27 !important;
+}
+.noore-global-design .noore-checkout-page {
+  background: #f7f5ef !important;
+  color: #292d27 !important;
+}
+.noore-global-design .noore-checkout-page h1,
+.noore-global-design .noore-checkout-page h2,
+.noore-global-design .noore-checkout-page h3 {
+  color: #354032;
+}
+.noore-global-design .noore-checkout-page form {
+  color: #292d27;
+}
+.noore-global-design .noore-checkout-page form input,
+.noore-global-design .noore-checkout-page form select,
+.noore-global-design .noore-checkout-page form textarea {
+  min-height: 46px;
+  border: 1px solid rgba(77,89,70,.24) !important;
+  border-radius: 2px !important;
+  background: #fffdf8 !important;
+  color: #292d27 !important;
+  box-shadow: none;
+}
+.noore-global-design .noore-checkout-page form input:focus,
+.noore-global-design .noore-checkout-page form select:focus,
+.noore-global-design .noore-checkout-page form textarea:focus {
+  border-color: #4d5946 !important;
+  outline: 2px solid rgba(77,89,70,.13);
+}
+.noore-global-design .noore-checkout-page form button[type="submit"],
+.noore-global-design .noore-checkout-page form button:not([aria-label]) {
+  transition: background .2s ease,transform .2s ease;
+}
+.noore-global-design .noore-checkout-page a[href="/cart"] {
+  color: #4d5946;
+}
+.noore-global-design .noore-checkout-page .bg-charcoal,
+.noore-global-design .noore-checkout-page .bg-primary {
+  background-color: #4d5946 !important;
+}
+.noore-global-design .noore-product-detail {
+  color: #292d27;
+}
+.noore-global-design .noore-product-detail h1 {
+  color: #354032;
+  font-size: clamp(2rem,3.4vw,3.35rem);
+  letter-spacing: -.045em;
+}
+.noore-global-design .noore-product-detail section[aria-label="Product images"] > div > div:last-child {
+  background: #ebe7dc !important;
+}
+.noore-global-design .noore-product-detail section[aria-label="Product images"] img {
+  transition: opacity .35s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.noore-global-design .noore-product-detail section[aria-label="Product images"] button[aria-current="true"] {
+  outline: 1px solid #4d5946;
+  outline-offset: 3px;
+}
+.noore-global-design .noore-product-detail .border-y {
+  border-color: rgba(77,89,70,.22) !important;
+}
+.noore-global-design .noore-product-detail button[aria-pressed="true"] {
+  border-color: #4d5946 !important;
+  background-color: rgba(77,89,70,.08) !important;
+  color: #354032 !important;
+}
+.noore-global-design .noore-product-detail button[aria-pressed="true"] span {
+  box-shadow: 0 0 0 2px #fffdf8,0 0 0 3px #4d5946;
+}
+.noore-global-design .noore-product-detail button:disabled {
+  cursor: not-allowed;
+}
+.noore-global-design .noore-product-detail .bg-charcoal,
+.noore-global-design .noore-product-detail .btn-primary {
+  background: #4d5946 !important;
+  color: #fffdf8 !important;
+}
+.noore-global-design .noore-product-detail .bg-charcoal:hover,
+.noore-global-design .noore-product-detail .btn-primary:hover {
+  background: #354032 !important;
+}
+@media (max-width: 767px) {
+  .noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside > div {
+    gap: .75rem 1rem;
+  }
+  .noore-global-design .noore-shop-page > div:nth-child(2) > div:first-child aside > div > div {
+    gap: .45rem;
+  }
+  .noore-global-design .noore-shop-page .noore-product-card > div:first-child {
+    aspect-ratio: 3 / 4;
+  }
+  .noore-global-design .noore-collections-page > section:nth-child(2) > div > div:last-child > a {
+    min-height: 360px;
+  }
+  .noore-global-design .noore-cart-page article {
+    gap: .75rem;
+  }
+  .noore-global-design .noore-cart-page article img {
+    width: 5.5rem;
+    height: 7.25rem;
+  }
+  .noore-global-design .noore-product-detail {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+  .noore-global-design .noore-product-detail section[aria-label="Product images"] > div {
+    gap: .6rem;
+  }
+  .noore-global-design .noore-checkout-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
