@@ -55,7 +55,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
   }
 
   return (
-    <article className="group">
+    <article className="noore-product-card group">
       <div className="relative overflow-hidden bg-[#e9e2d7] aspect-[3/4]">
         <Link href={`/product/${slug}`} data-noore-gender={gender || ""} className="block h-full" aria-label={`View ${name}`}>
           <img loading="lazy" decoding="async" src={imageFailed ? "/placeholder.jpg" : image || "/placeholder.jpg"} alt={`${name} — ${category}`} onError={() => setImageFailed(true)} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" className="h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.035]" />
