@@ -193,8 +193,8 @@ export default async function HomePage() {
       <section className="relative isolate min-h-[620px] overflow-hidden bg-[#24251f] text-white sm:min-h-[720px] lg:min-h-[820px]">
         <div className="absolute inset-0">
           <img
-            src="/Nooré_ Elegance in Every Thread.png"
-            alt="NOORÉ — Elegance in Every Thread"
+            src="https://pnvsb3xclmprtvkz.public.blob.vercel-storage.com/noore/storefront/1797613895627-d5e3786e-0920-40c9-a463-d4903fd6b643-Burgundy-Couture-Among-Roses-CIOSd027cze7SFaUO0LkfzrvQMGx8R.webp"
+            alt="NOORÉ Burgundy Couture Among Roses campaign"
             className="h-full w-full object-cover object-center"
             fetchPriority="high"
           />
