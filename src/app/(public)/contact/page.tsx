@@ -1,10 +1,7 @@
-"use client"
-
 import Link from "next/link"
 import { MessageCircle, PackageSearch, ShoppingBag, ShieldCheck, Truck, ChevronRight } from "lucide-react"
 import { SOCIAL_LINKS } from "@/config/social-links"
-import { useEffect, useState } from "react"
-import { DEFAULT_PAGE_CONTENT } from "@/lib/site-page-content-defaults"
+import { getPageContent } from "@/lib/site-page-content"
 
 const helpItems = [
   { question: "How can I track my order?", answer: "Use your order number and the email address entered at checkout on our order-tracking page. You can also find your purchases in My Account.", href: "/order-tracking", link: "Track an order" },
@@ -13,9 +10,9 @@ const helpItems = [
   { question: "Where can I see my previous purchases?", answer: "Sign in to your NOORÉ account and open My Orders to view your order history and access tracking.", href: "/account/orders", link: "View my orders" },
 ]
 
-export default function ContactPage() {
-  const [content, setContent] = useState(DEFAULT_PAGE_CONTENT.contact)
-  useEffect(() => { let active = true; fetch("/api/storefront-page-content", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (active && data?.pages?.contact) setContent(data.pages.contact) }).catch(() => {}); return () => { active = false } }, [])
+export const dynamic = "force-dynamic"
+export default async function ContactPage() {
+  const content = (await getPageContent()).contact
   return (
     <main className="min-h-screen bg-[#F7F6F2] text-[#333A30]">
       <section className="relative overflow-hidden border-b border-[#D8D5CA] bg-[#535F4C] px-5 pb-16 pt-16 sm:pb-20 sm:pt-20">
@@ -24,9 +21,7 @@ export default function ContactPage() {
           <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-[#535F4C]">{content.eyebrow}</p>
           <h1 className="mt-4 max-w-2xl font-editorial text-4xl leading-tight sm:text-6xl">{content.title}</h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-[#c2b8b0] sm:text-base">{content.description}</p>
-          <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#535F4C] px-6 py-3 text-xs font-bold uppercase tracking-[.13em] text-[#F7F6F2] transition hover:bg-[#d8b978]">
-            <MessageCircle className="h-4 w-4" /> Chat with us on WhatsApp <ChevronRight className="h-4 w-4" />
-          </a>
+          <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#535F4C] px-6 py-3 text-xs font-bold uppercase tracking-[.13em] text-[#F7F6F2] transition hover:bg-[#d8b978]"><MessageCircle className="h-4 w-4" /> Chat with us on WhatsApp <ChevronRight className="h-4 w-4" /></a>
           <Link href={content.buttonUrl} className="ml-4 mt-8 inline-flex min-h-12 items-center gap-2 text-xs font-semibold uppercase tracking-[.13em] text-[#F7F6F2] underline underline-offset-4">{content.buttonText}</Link>
           <p className="mt-3 text-[11px] text-[#6F756A]">For order-related enquiries, keep your order number ready.</p>
         </div>
