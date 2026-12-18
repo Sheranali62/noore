@@ -25,6 +25,7 @@ export const dynamic = "force-dynamic"
 export default async function CollectionsPage() {
   const p = (await getPageContent()).collections
   return (
+    <>
     <main className="noore-collections-page bg-cream text-charcoal">
       <section className="relative overflow-hidden border-b border-black/10">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
@@ -63,6 +64,6 @@ export default async function CollectionsPage() {
           {departments.map(([name, copy, href]) => <Link href={href} key={name} className="group border-t border-black/15 pt-5"><p className="text-[9px] uppercase tracking-[0.28em] text-secondary">Shop</p><h2 className="mt-2 font-editorial text-4xl">{name}</h2><p className="mt-3 text-sm leading-6 text-secondary">{copy}</p><span className="mt-5 inline-block text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4 group-hover:no-underline">View department</span></Link>)}
         </div>
       </section>
-    </main><PageSections sections={p.sections}/>
+    </main><PageSections sections={p.sections}/></>
   )
 }
