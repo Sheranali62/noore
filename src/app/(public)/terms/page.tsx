@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic"
 export default async function TermsPage() {
   const p = (await getPageContent()).terms
   return (
+    <>
     <main className="min-h-screen bg-[#F7F6F2] text-[#333A30]">
       <section className="border-b border-[#D8D5CA] bg-[#535F4C] px-5 py-16 sm:py-20"><div className="mx-auto max-w-4xl">
         <Link href="/" className="inline-flex items-center gap-2 text-xs text-[#535F4C] hover:text-white"><ArrowLeft className="h-3.5 w-3.5" /> Back to NOORÉ</Link>
@@ -22,6 +23,6 @@ export default async function TermsPage() {
         <article className="rounded-2xl border border-[#D8D5CA] bg-[#535F4C] p-6 sm:p-8"><h2 className="font-editorial text-2xl">Questions</h2><p className="mt-3 text-sm leading-7 text-[#6F756A]">For questions about these terms or an existing purchase, contact our customer care team.</p><Link href={p.buttonUrl} className="mt-4 inline-flex text-xs font-semibold uppercase tracking-wider text-[#535F4C] hover:text-white">{p.buttonText} ↗</Link></article>
         <p className="text-xs leading-6 text-[#777D72]">These are general storefront terms and should be reviewed by the store owner or legal adviser for local legal compliance before being treated as final legal terms.</p>
       </section>
-    </main><PageSections sections={p.sections}/>
+    </main><PageSections sections={p.sections}/></>
   )
 }
