@@ -317,6 +317,38 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Trending editorial categories — temporary campaign photography until NOORÉ uploads its own images */}
+      <section className="bg-white py-14 text-[#242424] sm:py-18 md:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E9E1D5] pb-5">
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">The NOORÉ edit</p>
+              <h2 className="mt-2 font-editorial text-4xl leading-none sm:text-5xl md:text-6xl">Trending.</h2>
+              <p className="mt-3 text-xs text-[#77736D]">Discover the styles and collections to explore now.</p>
+            </div>
+            <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">Explore all</Link>
+          </div>
+          <div className="mt-7 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+            {[
+              { title: "Ready to Wear", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Ready%20to%20Wear" },
+              { title: "Unstitched", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Unstitched" },
+              { title: "West", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Western%20Wear" },
+              { title: "Combo Picks", image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=1100&q=85&auto=format&fit=crop", href: "/products?sort=popular" },
+            ].map((item) => (
+              <Link key={item.title} href={item.href} className="group relative isolate overflow-hidden bg-[#E9E1D5] text-white">
+                <div className="aspect-[0.72] bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${item.image}')` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+                <div className="absolute inset-x-4 bottom-5 sm:inset-x-5 sm:bottom-6">
+                  <h3 className="font-editorial text-2xl sm:text-3xl md:text-4xl">{item.title}</h3>
+                  <span className="mt-3 inline-block border-b border-white/70 pb-1 text-[8px] font-semibold uppercase tracking-[0.2em]">Shop now</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-3 text-[9px] text-[#77736D]">Campaign photographs are temporary and will be replaced with official NOORÉ product imagery.</p>
+        </div>
+      </section>
+
       {/* New arrivals */}
       {newProducts.length > 0 && (
         <section className="bg-[#F8F6F1] py-12 sm:py-16 md:py-24">
