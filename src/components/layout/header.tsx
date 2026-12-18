@@ -385,26 +385,25 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
 
           {/* DESKTOP NAVIGATION */}
           <nav
-            className="col-span-3 col-start-1 row-start-2 hidden w-full items-center justify-start gap-3 overflow-x-auto border-t border-[#E9E1D5]/80 px-2 md:flex xl:justify-center xl:gap-5"
+            className="col-span-3 col-start-1 row-start-2 hidden w-full items-center justify-start gap-4 overflow-x-auto border-t border-[#E9E1D5]/80 px-2 md:flex xl:justify-center xl:gap-6"
             onMouseEnter={cancelMegaClose}
             onMouseLeave={scheduleMegaClose}
           >
             {[
               ["WOMAN", "/products?gender=women", "women"],
-              ["MAN", "/products?gender=men", "men"],
-              ["KIDS", "/products?gender=kids", "kids"],
-              ["FRAGRANCES", "/products?category=Fragrances", "all"],
               ["NEW IN", "/new-in", "all"],
               ["READY TO WEAR", "/products?category=Ready%20to%20Wear", "all"],
               ["UNSTITCHED", "/products?category=Unstitched", "all"],
               ["WEST", "/products?category=Western%20Wear", "all"],
               ["ACCESSORIES", "/products?category=Accessories", "all"],
-              ["VIEW ALL", "/products", "all"],
+              ["FRAGRANCES", "/products?category=Fragrances", "all"],
+              ["MAN", "/products?gender=men", "men"],
+              ["KIDS", "/products?gender=kids", "kids"],
             ].map(([label, href, tab]) => (
               <div key={label} className="relative">
                 <Link
                   href={href}
-                  className="nav-link inline-flex items-center gap-1 !text-[9px] !font-medium !uppercase !tracking-[.12em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
+                  className="nav-link inline-flex shrink-0 items-center gap-1 !text-[9px] !font-medium !uppercase !tracking-[.11em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
                   onMouseEnter={() => openMega(tab)}
                   onFocus={() => openMega(tab)}
                 >
