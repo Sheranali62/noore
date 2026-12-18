@@ -1,6 +1,7 @@
 "use client"
 import { useEffect,useState } from "react"
 import Link from "next/link"
+import ImageUploadField from "@/components/admin/image-upload-field"
 import { DEFAULT_PAGE_CONTENT, type EditablePage, type PageContentMap, type PageSection } from "@/lib/site-page-content-defaults"
 
 const labels:Record<EditablePage,string>={women:"Women",men:"Men",kids:"Kids",collections:"Collections",about:"About NOORÉ",journal:"Journal",contact:"Contact & help",shipping:"Shipping information",returns:"Returns & exchanges",privacy:"Privacy policy",terms:"Terms & conditions"}
@@ -44,7 +45,7 @@ export default function PageContentEditor(){
        <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Section label</span><input value={section.eyebrow} onChange={e=>updateSection(section.id,"eyebrow",e.target.value)} className={fieldClass}/></label>
        <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Section heading</span><input value={section.title} onChange={e=>updateSection(section.id,"title",e.target.value)} className={fieldClass}/></label>
        <label className="block md:col-span-2"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Section text</span><textarea rows={4} value={section.body} onChange={e=>updateSection(section.id,"body",e.target.value)} className={fieldClass}/></label>
-       <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Image URL (HTTPS)</span><input value={section.imageUrl} onChange={e=>updateSection(section.id,"imageUrl",e.target.value)} placeholder="https://…" className={fieldClass}/></label>
+       <div className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Section image</span><ImageUploadField label="Page section image" value={section.imageUrl} onChange={value=>updateSection(section.id,"imageUrl",value)}/></div>
        <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Image description (alt text)</span><input value={section.imageAlt} onChange={e=>updateSection(section.id,"imageAlt",e.target.value)} className={fieldClass}/></label>
        <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Section layout</span><select value={section.layout} onChange={e=>updateSection(section.id,"layout",e.target.value)} className={fieldClass}><option value="image-left">Image left / text right</option><option value="image-right">Text left / image right</option><option value="image-top">Image above text</option><option value="text-only">Text only</option></select></label>
        <label className="block"><span className="mb-2 block text-[9px] uppercase tracking-[.15em] text-white/45">Button text</span><input value={section.buttonText} onChange={e=>updateSection(section.id,"buttonText",e.target.value)} className={fieldClass}/></label>
