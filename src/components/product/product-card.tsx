@@ -84,7 +84,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
             window.setTimeout(() => setNotice(""), 1800)
           }}
           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#D8C6A5]/60 bg-[#242424]/90 text-[#242424] backdrop-blur transition hover:bg-[#D8C6A5] hover:text-[#242424] disabled:opacity-60"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#D8C6A5]/60 bg-[#242424]/90 text-[#F8F6F1] backdrop-blur transition hover:bg-[#D8C6A5] hover:text-[#242424] disabled:opacity-60"
         >
           <Heart className={`h-4 w-4 ${liked ? "fill-current" : ""}`} />
         </button>
