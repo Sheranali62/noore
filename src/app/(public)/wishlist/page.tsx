@@ -108,31 +108,31 @@ export default function WishlistPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#F7F6F2] py-16 px-4">
-        <div className="max-w-2xl mx-auto bg-white border border-[#D8D8CB] rounded-3xl p-8 md:p-12 text-center shadow-sm">
-          <div className="mx-auto w-16 h-16 rounded-full border border-[#D8D8CB] flex items-center justify-center text-3xl">
+      <div className="min-h-screen bg-[#F8F6F1] py-16 px-4">
+        <div className="max-w-2xl mx-auto bg-white border border-[#E9E1D5] rounded-3xl p-8 md:p-12 text-center shadow-sm">
+          <div className="mx-auto w-16 h-16 rounded-full border border-[#E9E1D5] flex items-center justify-center text-3xl">
             ♡
           </div>
-          <p className="mt-6 text-xs uppercase tracking-[0.25em] text-[#777967]">
+          <p className="mt-6 text-xs uppercase tracking-[0.25em] text-[#77736D]">
             NOORÉ Private Edit
           </p>
           <h1 className="font-editorial text-4xl md:text-5xl mt-3">
             Your wishlist is personal
           </h1>
-          <p className="text-[#777967] mt-4 max-w-lg mx-auto leading-7">
+          <p className="text-[#77736D] mt-4 max-w-lg mx-auto leading-7">
             Sign in to save your favourite NOORÉ pieces and access your edit
             from any device.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 mt-8">
             <Link
               href="/login"
-              className="bg-[#535F4C] text-[#F7F6F2] rounded-xl px-7 py-3 font-medium hover:opacity-90 transition"
+              className="bg-[#242424] text-[#F8F6F1] rounded-xl px-7 py-3 font-medium hover:opacity-90 transition"
             >
               Sign in
             </Link>
             <Link
               href="/register"
-              className="border border-[#535F4C] rounded-xl px-7 py-3 font-medium hover:bg-[#F7F6F2] transition"
+              className="border border-[#242424] rounded-xl px-7 py-3 font-medium hover:bg-[#F8F6F1] transition"
             >
               Create account
             </Link>
@@ -144,49 +144,49 @@ export default function WishlistPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F6F2] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8F6F1] flex items-center justify-center">
         <div className="text-center">
           <div className="mx-auto animate-spin rounded-full h-10 w-10 border-2 border-charcoal/20 border-b-charcoal" />
-          <p className="mt-4 text-sm text-[#777967]">Loading your edit…</p>
+          <p className="mt-4 text-sm text-[#77736D]">Loading your edit…</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] py-8 md:py-12">
+    <div className="min-h-screen bg-[#F8F6F1] py-8 md:py-12">
       <div className="max-w-7xl mx-auto px-4">
         <header className="mb-8 md:mb-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
             <div>
-              <p className="text-xs uppercase tracking-[0.28em] text-[#777967]">
+              <p className="text-xs uppercase tracking-[0.28em] text-[#77736D]">
                 Saved by you
               </p>
               <h1 className="font-editorial text-4xl md:text-5xl font-semibold mt-2">
                 My Wishlist
               </h1>
-              <p className="text-[#777967] mt-2">
+              <p className="text-[#77736D] mt-2">
                 Your private edit of pieces worth keeping close.
               </p>
             </div>
 
             {items.length > 0 && (
-              <div className="grid grid-cols-3 border border-[#D8D8CB] bg-white rounded-2xl overflow-hidden min-w-[280px]">
-                <div className="px-4 py-3 text-center border-r border-[#D8D8CB]">
+              <div className="grid grid-cols-3 border border-[#E9E1D5] bg-white rounded-2xl overflow-hidden min-w-[280px]">
+                <div className="px-4 py-3 text-center border-r border-[#E9E1D5]">
                   <div className="font-semibold">{items.length}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#777967] mt-1">
+                  <div className="text-[10px] uppercase tracking-wider text-[#77736D] mt-1">
                     Saved
                   </div>
                 </div>
-                <div className="px-4 py-3 text-center border-r border-[#D8D8CB]">
+                <div className="px-4 py-3 text-center border-r border-[#E9E1D5]">
                   <div className="font-semibold">{inStockCount}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#777967] mt-1">
+                  <div className="text-[10px] uppercase tracking-wider text-[#77736D] mt-1">
                     Available
                   </div>
                 </div>
                 <div className="px-4 py-3 text-center">
                   <div className="font-semibold">{saleCount}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#777967] mt-1">
+                  <div className="text-[10px] uppercase tracking-wider text-[#77736D] mt-1">
                     On Sale
                   </div>
                 </div>
@@ -196,30 +196,30 @@ export default function WishlistPage() {
         </header>
 
         {items.length === 0 ? (
-          <section className="bg-white rounded-3xl border border-[#D8D8CB] px-6 py-16 md:py-24 text-center shadow-sm">
-            <div className="mx-auto w-20 h-20 rounded-full border border-[#D8D8CB] flex items-center justify-center text-4xl">
+          <section className="bg-white rounded-3xl border border-[#E9E1D5] px-6 py-16 md:py-24 text-center shadow-sm">
+            <div className="mx-auto w-20 h-20 rounded-full border border-[#E9E1D5] flex items-center justify-center text-4xl">
               ♡
             </div>
-            <p className="mt-7 text-xs uppercase tracking-[0.25em] text-[#777967]">
+            <p className="mt-7 text-xs uppercase tracking-[0.25em] text-[#77736D]">
               Your edit awaits
             </p>
             <h2 className="font-editorial text-3xl md:text-4xl font-semibold mt-2">
               Nothing saved yet
             </h2>
-            <p className="text-[#777967] mt-3 max-w-md mx-auto leading-7">
+            <p className="text-[#77736D] mt-3 max-w-md mx-auto leading-7">
               Explore the collection and tap the heart on pieces you want to
               keep for later.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3 mt-8">
               <Link
                 href="/new-in"
-                className="bg-[#535F4C] text-[#F7F6F2] px-7 py-3 rounded-xl font-medium hover:opacity-90 transition"
+                className="bg-[#242424] text-[#F8F6F1] px-7 py-3 rounded-xl font-medium hover:opacity-90 transition"
               >
                 Explore New In
               </Link>
               <Link
                 href="/products"
-                className="border border-[#535F4C] px-7 py-3 rounded-xl font-medium hover:bg-[#F7F6F2] transition"
+                className="border border-[#242424] px-7 py-3 rounded-xl font-medium hover:bg-[#F8F6F1] transition"
               >
                 Shop All
               </Link>
@@ -245,9 +245,9 @@ export default function WishlistPage() {
                 return (
                   <article
                     key={item.id}
-                    className="group bg-white rounded-2xl border border-[#D8D8CB] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300"
+                    className="group bg-white rounded-2xl border border-[#E9E1D5] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300"
                   >
-                    <div className="relative aspect-[3/4] bg-[#F7F6F2] overflow-hidden">
+                    <div className="relative aspect-[3/4] bg-[#F8F6F1] overflow-hidden">
                       <Link
                         href={`/product/${product.slug}`}
                         aria-label={`View ${product.name}`}
@@ -263,12 +263,12 @@ export default function WishlistPage() {
                       <div className="absolute inset-x-0 top-0 p-3 flex items-start justify-between pointer-events-none">
                         <div>
                           {isOnSale && (
-                            <span className="inline-flex bg-[#535F4C] text-[#F7F6F2] text-[10px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full">
+                            <span className="inline-flex bg-[#242424] text-[#F8F6F1] text-[10px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full">
                               {discount}% OFF
                             </span>
                           )}
                           {!inStock && (
-                            <span className="inline-flex bg-white/95 text-[#343A30] text-[10px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full mt-2">
+                            <span className="inline-flex bg-white/95 text-[#242424] text-[10px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full mt-2">
                               OUT OF STOCK
                             </span>
                           )}
@@ -287,12 +287,12 @@ export default function WishlistPage() {
                     </div>
 
                     <div className="p-4 md:p-5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#777967]">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#77736D]">
                         {product.category}
                       </p>
 
                       <Link href={`/product/${product.slug}`}>
-                        <h3 className="font-medium text-sm md:text-base mt-2 line-clamp-2 hover:text-[#777967] transition">
+                        <h3 className="font-medium text-sm md:text-base mt-2 line-clamp-2 hover:text-[#77736D] transition">
                           {product.name}
                         </h3>
                       </Link>
@@ -302,7 +302,7 @@ export default function WishlistPage() {
                           PKR {displayPrice.toLocaleString()}
                         </span>
                         {isOnSale && (
-                          <span className="text-xs text-[#777967] line-through">
+                          <span className="text-xs text-[#77736D] line-through">
                             PKR {product.price.toLocaleString()}
                           </span>
                         )}
@@ -314,8 +314,8 @@ export default function WishlistPage() {
                         onClick={() => moveToCart(item)}
                         className={`w-full mt-4 py-2.5 rounded-xl text-sm font-medium transition ${
                           inStock
-                            ? "bg-[#535F4C] text-[#F7F6F2] hover:opacity-90"
-                            : "bg-black/5 text-[#777967] cursor-not-allowed"
+                            ? "bg-[#242424] text-[#F8F6F1] hover:opacity-90"
+                            : "bg-black/5 text-[#77736D] cursor-not-allowed"
                         } disabled:opacity-60`}
                       >
                         {isBusy
@@ -333,7 +333,7 @@ export default function WishlistPage() {
             <div className="mt-8 flex justify-center">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center border border-[#535F4C] bg-white px-7 py-3 rounded-xl text-sm font-medium hover:bg-[#F7F6F2] transition"
+                className="inline-flex items-center justify-center border border-[#242424] bg-white px-7 py-3 rounded-xl text-sm font-medium hover:bg-[#F8F6F1] transition"
               >
                 Continue Shopping
               </Link>
