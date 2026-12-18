@@ -385,7 +385,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
 
           {/* DESKTOP NAVIGATION */}
           <nav
-            className="col-span-3 col-start-1 row-start-2 hidden w-full items-center justify-center gap-7 border-t border-[#E9E1D5]/80 md:flex"
+            className="col-span-3 col-start-1 row-start-2 hidden w-full items-center justify-start gap-3 overflow-x-auto border-t border-[#E9E1D5]/80 px-2 md:flex xl:justify-center xl:gap-5"
             onMouseEnter={cancelMegaClose}
             onMouseLeave={scheduleMegaClose}
           >
