@@ -1732,3 +1732,19 @@ html.dark .noore-sage-theme select {
     font-family: var(--noore-mobile-heading-font, var(--noore-site-heading-font, Georgia, serif));
   }
 }
+
+/* Shared storefront header follows the Website Studio global palette. */
+.noore-global-design header.sticky {
+  background-color: var(--noore-site-header, #F7F6F2) !important;
+  color: var(--noore-site-header-text, #30352E) !important;
+  border-color: var(--noore-site-border, #DEDCD3) !important;
+}
+.noore-global-design header.sticky :where(a, button, svg) { color: inherit; }
+.noore-global-design header.sticky .nav-link { color: var(--noore-site-header-text, #30352E) !important; }
+.noore-global-design header.sticky :where(a:hover, button:hover) { opacity: .82; }
+@media (max-width: 767px) {
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header, var(--noore-site-header, #F7F6F2)) !important;
+    color: var(--noore-mobile-header-text, var(--noore-site-header-text, #30352E)) !important;
+  }
+}
