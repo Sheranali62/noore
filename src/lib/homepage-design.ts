@@ -15,7 +15,10 @@ export type MobileHomepageDesign = {
   heroImage: string
 }
 
+export type PageDesign = Partial<{ backgroundColor: string; textColor: string; accentColor: string; buttonColor: string; buttonTextColor: string; surfaceColor: string; mutedTextColor: string; borderColor: string }>
+
 export type HomepageDesign = {
+  pageDesigns: Record<string, PageDesign>
   mobileDesign: MobileHomepageDesign
   backgroundColor: string
   textColor: string
@@ -95,6 +98,7 @@ export const DEFAULT_MOBILE_HOMEPAGE_DESIGN: MobileHomepageDesign = {
 }
 
 export const DEFAULT_HOMEPAGE_DESIGN: HomepageDesign = {
+  pageDesigns: {},
   mobileDesign: DEFAULT_MOBILE_HOMEPAGE_DESIGN,
   backgroundColor: "#F7F6F2",
   textColor: "#30352E",
@@ -186,6 +190,19 @@ export function normalizeHomepageDesign(input: unknown): HomepageDesign {
         if (url.length <= 180 && ((url.startsWith("/") && !url.startsWith("//")) || url.toLowerCase().startsWith("https://"))) (result as any)[key] = url
       } else if (candidate.length <= 500) (result as any)[key] = candidate.trim()
     }
+  }
+  const pageDesigns = value.pageDesigns && typeof value.pageDesigns === "object" && !Array.isArray(value.pageDesigns) ? value.pageDesigns as Record<string, unknown> : {}
+  const allowedPages = ["shop", "collections", "product", "cart", "account", "contact", "about", "information"]
+  const allowedColors = ["backgroundColor", "textColor", "accentColor", "buttonColor", "buttonTextColor", "surfaceColor", "mutedTextColor", "borderColor"] as const
+  for (const page of allowedPages) {
+    const raw = pageDesigns[page]
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue
+    const clean: Record<string, string> = {}
+    for (const key of allowedColors) {
+      const candidate = (raw as Record<string, unknown>)[key]
+      if (typeof candidate === "string" && hex.test(candidate)) clean[key] = candidate
+    }
+    if (Object.keys(clean).length) result.pageDesigns[page] = clean
   }
   return result
 }
