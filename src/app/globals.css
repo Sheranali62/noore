@@ -1857,3 +1857,131 @@ html.dark .noore-sage-theme select {
     color: var(--noore-mobile-footer-text) !important;
   }
 }
+
+
+/* NOORE Web Studio — final global design-token authority.
+   These rules intentionally come after legacy storefront polish so saved
+   Desktop identity settings control every public route. */
+.noore-global-design,
+.noore-global-design #main-content,
+.noore-global-design #main-content > main {
+  background-color: var(--noore-site-bg) !important;
+  color: var(--noore-site-text) !important;
+  font-family: var(--noore-site-body-font) !important;
+}
+.noore-global-design #main-content h1,
+.noore-global-design #main-content h2,
+.noore-global-design #main-content h3,
+.noore-global-design #main-content .font-editorial {
+  color: var(--noore-site-text);
+  font-family: var(--noore-site-heading-font) !important;
+}
+.noore-global-design #main-content p,
+.noore-global-design #main-content label,
+.noore-global-design #main-content li,
+.noore-global-design #main-content small {
+  font-family: var(--noore-site-body-font);
+}
+.noore-global-design #main-content .bg-white,
+.noore-global-design #main-content .bg-cream,
+.noore-global-design #main-content .bg-background,
+.noore-global-design #main-content [class~="bg-card"] {
+  background-color: var(--noore-site-surface) !important;
+}
+.noore-global-design #main-content .text-black,
+.noore-global-design #main-content .text-charcoal,
+.noore-global-design #main-content .text-gray-900,
+.noore-global-design #main-content .text-gray-800 {
+  color: var(--noore-site-text) !important;
+}
+.noore-global-design #main-content .text-gray-700,
+.noore-global-design #main-content .text-gray-600,
+.noore-global-design #main-content .text-gray-500,
+.noore-global-design #main-content .text-muted-foreground {
+  color: var(--noore-site-muted) !important;
+}
+.noore-global-design #main-content .border,
+.noore-global-design #main-content [class*="border-gray-"],
+.noore-global-design #main-content [class*="border-cream"] {
+  border-color: var(--noore-site-border) !important;
+}
+.noore-global-design #main-content .btn-primary,
+.noore-global-design #main-content a.bg-black,
+.noore-global-design #main-content button.bg-black,
+.noore-global-design #main-content a.bg-charcoal,
+.noore-global-design #main-content button.bg-charcoal,
+.noore-global-design #main-content a.bg-primary,
+.noore-global-design #main-content button.bg-primary {
+  background-color: var(--noore-site-button) !important;
+  border-color: var(--noore-site-button) !important;
+  color: var(--noore-site-button-text) !important;
+}
+.noore-global-design #main-content input,
+.noore-global-design #main-content textarea,
+.noore-global-design #main-content select {
+  border-color: var(--noore-site-border);
+  font-family: var(--noore-site-body-font);
+}
+.noore-global-design header.sticky {
+  background-color: var(--noore-site-header) !important;
+  color: var(--noore-site-header-text) !important;
+}
+.noore-global-design header.sticky a,
+.noore-global-design header.sticky button {
+  color: var(--noore-site-header-text);
+}
+.noore-global-design .noore-global-announcement {
+  background-color: var(--noore-site-announcement) !important;
+  color: var(--noore-site-announcement-text) !important;
+}
+.noore-global-design .noore-global-footer {
+  background-color: var(--noore-site-footer) !important;
+  color: var(--noore-site-footer-text) !important;
+}
+.noore-global-design .noore-global-footer p,
+.noore-global-design .noore-global-footer a {
+  color: var(--noore-site-footer-text);
+}
+@media (max-width: 767px) {
+  .noore-global-design,
+  .noore-global-design #main-content,
+  .noore-global-design #main-content > main {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+  }
+  .noore-global-design #main-content h1,
+  .noore-global-design #main-content h2,
+  .noore-global-design #main-content h3 {
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-heading-font) !important;
+    font-size: var(--noore-mobile-heading-size);
+  }
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header) !important;
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design header.sticky a,
+  .noore-global-design header.sticky button {
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design .noore-global-announcement {
+    background-color: var(--noore-mobile-accent) !important;
+    color: var(--noore-mobile-text) !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background-color: var(--noore-mobile-footer) !important;
+    color: var(--noore-mobile-footer-text) !important;
+  }
+  .noore-global-design #main-content .btn-primary,
+  .noore-global-design #main-content a.bg-black,
+  .noore-global-design #main-content button.bg-black,
+  .noore-global-design #main-content a.bg-charcoal,
+  .noore-global-design #main-content button.bg-charcoal,
+  .noore-global-design #main-content a.bg-primary,
+  .noore-global-design #main-content button.bg-primary {
+    background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+}
