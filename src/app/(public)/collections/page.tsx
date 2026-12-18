@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { getPageContent } from "@/lib/site-page-content"
+import { PageSections } from "@/components/content/page-sections"
 
 const collections = [
   ["Luxury", "Elevated silhouettes for evenings, occasions and timeless dressing.", "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1800&auto=format&fit=crop", "/products?category=Luxury"],
@@ -62,6 +63,6 @@ export default async function CollectionsPage() {
           {departments.map(([name, copy, href]) => <Link href={href} key={name} className="group border-t border-black/15 pt-5"><p className="text-[9px] uppercase tracking-[0.28em] text-secondary">Shop</p><h2 className="mt-2 font-editorial text-4xl">{name}</h2><p className="mt-3 text-sm leading-6 text-secondary">{copy}</p><span className="mt-5 inline-block text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4 group-hover:no-underline">View department</span></Link>)}
         </div>
       </section>
-    </main>
+    </main><PageSections sections={p.sections}/>
   )
 }
