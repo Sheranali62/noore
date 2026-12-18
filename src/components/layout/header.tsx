@@ -389,35 +389,31 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
             onMouseEnter={cancelMegaClose}
             onMouseLeave={scheduleMegaClose}
           >
-            <Link
-              href="/new-in"
-              className="nav-link !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
-              onMouseEnter={() => openMega("all")}
-              onFocus={() => openMega("all")}
-            >
-              New Arrivals
-            </Link>
-
             {[
-              ["Ready to Wear", "/products?category=Ready%20to%20Wear", "all"],
-              ["Unstitched", "/products?category=Unstitched", "all"],
-              ["Formals", "/products?category=Formals", "all"],
-              ["Western Wear", "/products?category=Western%20Wear", "all"],
-              ["Accessories", "/products?category=Accessories", "all"],
+              ["WOMAN", "/products?gender=women", "women"],
+              ["MAN", "/products?gender=men", "men"],
+              ["KIDS", "/products?gender=kids", "kids"],
+              ["FRAGRANCES", "/products?category=Fragrances", "all"],
+              ["NEW IN", "/new-in", "all"],
+              ["READY TO WEAR", "/products?category=Ready%20to%20Wear", "all"],
+              ["UNSTITCHED", "/products?category=Unstitched", "all"],
+              ["WEST", "/products?category=Western%20Wear", "all"],
+              ["ACCESSORIES", "/products?category=Accessories", "all"],
+              ["VIEW ALL", "/products", "all"],
             ].map(([label, href, tab]) => (
               <div key={label} className="relative">
                 <Link
                   href={href}
-                  className="nav-link inline-flex items-center gap-1 !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
+                  className="nav-link inline-flex items-center gap-1 !text-[9px] !font-medium !uppercase !tracking-[.12em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
                   onMouseEnter={() => openMega(tab)}
                   onFocus={() => openMega(tab)}
                 >
-                  {label}<span className="text-[9px]">⌄</span>
+                  {label}
+                  {["WOMAN", "MAN", "KIDS", "READY TO WEAR", "UNSTITCHED", "WEST", "ACCESSORIES"].includes(label) && <span className="text-[9px]">⌄</span>}
                 </Link>
               </div>
             ))}
-
-            <Link href="/sale" className="nav-link !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]">Sale</Link>
+            <Link href="/sale" className="nav-link !text-[9px] !font-semibold !uppercase !tracking-[.12em] !text-[#8A3D36] transition-colors hover:!text-[#A88A5B]">SALE</Link>
           </nav>
 
           {/* ACTIONS */}
