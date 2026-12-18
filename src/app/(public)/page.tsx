@@ -5,6 +5,7 @@ import Link from "next/link"
 import { prisma } from "@/lib/prisma"
 import { getStorefrontMedia, mediaImage } from "@/lib/storefront-media"
 import { ProductCard } from "@/components/product/product-card"
+import { Newsletter } from "@/components/home/newsletter"
 import { normalizeHomepageDesign } from "@/lib/homepage-design"
 import { cookies } from "next/headers"
 import {
@@ -16,50 +17,50 @@ import {
 
 const worlds = [
   {
-    title: "Women",
-    eyebrow: "The feminine edit",
-    copy: "Modern silhouettes, festive layers and everyday refinement.",
-    href: "/women",
-    image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=1500&auto=format&fit=crop",
+    title: "Ready to Wear",
+    eyebrow: "The everyday edit",
+    copy: "Refined silhouettes and effortless pieces for the modern wardrobe.",
+    href: "/products?category=Ready%20to%20Wear",
+    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop",
   },
   {
-    title: "Men",
-    eyebrow: "The modern wardrobe",
-    copy: "Tailored essentials and understated Pakistani style.",
-    href: "/men",
-    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1500&auto=format&fit=crop",
+    title: "Unstitched",
+    eyebrow: "The fabric story",
+    copy: "Beautiful fabrics, considered details and room for your own expression.",
+    href: "/products?category=Unstitched",
+    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1500&auto=format&fit=crop",
   },
   {
-    title: "Kids",
-    eyebrow: "Little occasions",
-    copy: "Playful occasionwear and easy everyday pieces.",
-    href: "/kids",
-    image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1500&auto=format&fit=crop",
+    title: "Formals",
+    eyebrow: "The occasion edit",
+    copy: "Elevated occasionwear for celebrations and unforgettable moments.",
+    href: "/products?category=Formals",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1500&auto=format&fit=crop",
   },
 ]
 
 const categories = [
-  { name: "Women", href: "/women", fallback: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&auto=format&fit=crop", gender: "women", description: "The complete women’s wardrobe, from everyday to occasion." },
-  { name: "Men", href: "/men", fallback: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1200&auto=format&fit=crop", gender: "men", description: "Modern Pakistani menswear and refined essentials." },
-  { name: "Kids", href: "/kids", fallback: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1200&auto=format&fit=crop", gender: "kids", description: "Little wardrobes for everyday and special moments." },
-  { name: "Unstitched", href: "/products?category=Unstitched", fallback: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&q=85&auto=format&fit=crop", category: "Unstitched", description: "Choose your fabric and create your own look." },
-  { name: "Luxury", href: "/products?category=Luxury", fallback: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&q=85&auto=format&fit=crop", category: "Luxury", description: "Elevated pieces for celebrations and statement dressing." },
+  { name: "Ready to Wear", href: "/products?category=Ready%20to%20Wear", fallback: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&auto=format&fit=crop", category: "Ready to Wear", description: "Modern silhouettes for every day and every occasion." },
+  { name: "Unstitched", href: "/products?category=Unstitched", fallback: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1200&q=85&auto=format&fit=crop", category: "Unstitched", description: "Beautiful fabrics and thoughtfully finished details." },
+  { name: "Formals", href: "/products?category=Formals", fallback: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop", category: "Formals", description: "Elevated looks for celebrations and special moments." },
+  { name: "Western Wear", href: "/products?category=Western%20Wear", fallback: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop", category: "Western Wear", description: "Contemporary essentials with a refined point of view." },
+  { name: "Accessories", href: "/products?category=Accessories", fallback: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1200&auto=format&fit=crop", category: "Accessories", description: "The finishing touches to complete your look." },
 ]
 
 const stories = [
   {
-    eyebrow: "The New Edit",
-    title: "Quiet luxury, made for every day.",
-    copy: "Refined silhouettes, considered details and effortless Pakistani elegance.",
-    image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=1800&q=85&auto=format&fit=crop",
-    href: "/products?category=Ready%20to%20Wear",
+    eyebrow: "The Western Edit",
+    title: "A new point of view.",
+    copy: "Modern proportions, effortless layers and considered everyday pieces.",
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800&q=85&auto=format&fit=crop",
+    href: "/products?category=Western%20Wear",
   },
   {
-    eyebrow: "The occasion edit",
-    title: "Made for moments that matter.",
-    copy: "Considered looks for celebrations, evenings and the moments in between.",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1800&q=85&auto=format&fit=crop",
-    href: "/products?category=Luxury",
+    eyebrow: "The finishing touch",
+    title: "Details make the difference.",
+    copy: "Discover accessories chosen to bring every look together.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1800&q=85&auto=format&fit=crop",
+    href: "/products?category=Accessories",
   },
 ]
 
@@ -450,6 +451,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Newsletter />
 
       {/* Philosophy */}
       <section className="bg-[#242424] px-5 py-24 text-center text-white md:py-32">
