@@ -360,17 +360,18 @@ export default function NooreWebStudio() {
 
         <section className="min-w-0 bg-[#080808] p-4 sm:p-6 lg:sticky lg:top-[76px] lg:h-[calc(100vh-76px)] lg:overflow-y-auto">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div><p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#d6ae72]">Canvas</p><h2 className="mt-1 text-sm font-semibold">Live design preview</h2></div>
+            <div><p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#d6ae72]">Canvas</p><h2 className="mt-1 text-sm font-semibold">Live {pageLabels[selectedPage]} preview</h2></div>
             <div className="flex items-center rounded-lg border border-white/10 bg-white/[.04] p-1">
               <button type="button" onClick={() => setDevice("desktop")} aria-label="Desktop preview" aria-pressed={device === "desktop"} className={`rounded-md p-2 ${device === "desktop" ? "bg-[#d6ae72] text-black" : "text-white/45"}`}><Monitor className="h-4 w-4" /></button>
               <button type="button" onClick={() => setDevice("mobile")} aria-label="Mobile preview" aria-pressed={device === "mobile"} className={`rounded-md p-2 ${device === "mobile" ? "bg-[#d6ae72] text-black" : "text-white/45"}`}><Smartphone className="h-4 w-4" /></button>
             </div>
           </div>
           <div className={`mx-auto overflow-hidden rounded-xl border border-white/15 bg-white shadow-2xl transition-all ${device === "mobile" ? "max-w-[390px]" : "max-w-[1100px]"}`}>
-            <div className="flex h-8 items-center gap-1.5 border-b border-black/10 bg-[#f4f3ef] px-3"><span className="h-2 w-2 rounded-full bg-[#d7a29b]" /><span className="h-2 w-2 rounded-full bg-[#e5c989]" /><span className="h-2 w-2 rounded-full bg-[#9cb89b]" /><span className="ml-2 truncate text-[9px] text-black/40">noore — homepage preview · unsaved changes</span></div>
+            <div className="flex h-8 items-center gap-1.5 border-b border-black/10 bg-[#f4f3ef] px-3"><span className="h-2 w-2 rounded-full bg-[#d7a29b]" /><span className="h-2 w-2 rounded-full bg-[#e5c989]" /><span className="h-2 w-2 rounded-full bg-[#9cb89b]" /><span className="ml-2 truncate text-[9px] text-black/40">noore — {pageLabels[selectedPage].toLowerCase()} preview · unsaved changes</span></div>
             <div style={{ backgroundColor: previewMobile ? design.mobileDesign.accentColor : design.announcementColor, color: previewMobile ? design.mobileDesign.textColor : design.announcementTextColor }} className="px-3 py-2 text-center text-[9px] font-semibold tracking-[.13em]">{design.announcementMessage}</div>
             <div style={{ backgroundColor: previewMobile ? design.mobileDesign.headerColor : design.headerColor, color: previewMobile ? design.mobileDesign.headerTextColor : design.headerTextColor }} className="flex items-center justify-between border-b px-5 py-4" ><span className="text-[10px] tracking-[.25em]">MENU</span><span className="font-serif text-xl tracking-[.2em]">NOORÉ</span><span className="text-[10px]">BAG · 0</span></div>
-            <div style={heroStyle} className={`px-6 py-12 sm:px-12 sm:py-20 ${device === "mobile" ? "text-center" : "text-left"}`}>
+            {selectedPage === "home" ? <div style={heroStyle} className={`px-6 py-12 sm:px-12 sm:py-20 ${device === "mobile" ? "text-center" : "text-left"}`}>
+
               <p style={{ color: design.accentColor }} className="text-[9px] font-bold uppercase tracking-[.28em]">{design.heroEyebrow}</p>
               <p className="mt-4 font-serif text-sm italic opacity-65">{design.heroKicker}</p>
               <h3 style={{ fontFamily: (previewMobile ? design.mobileDesign.headingFont : design.headingFont) === "sans" ? "Arial, sans-serif" : "Georgia, serif", fontSize: previewMobile ? ({compact:"1.85rem",balanced:"2.25rem",large:"2.7rem"} as Record<string,string>)[design.mobileDesign.headingSize] : undefined }} className={`mt-3 max-w-2xl text-4xl leading-[1.12] tracking-tight sm:text-6xl ${device === "mobile" ? "mx-auto" : ""}`}>{design.heroHeading}</h3>
@@ -380,7 +381,16 @@ export default function NooreWebStudio() {
                 <span style={{ borderColor: design.borderColor }} className="border px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]">{design.secondaryButtonText}</span>
               </div>
               {previewMobile && design.mobileDesign.heroImage ? <img src={design.mobileDesign.heroImage} alt="Mobile hero artwork" className="mt-8 max-h-52 w-full rounded-lg object-cover"/> : <div className="mt-12 grid grid-cols-3 gap-2 opacity-70"><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /><div style={{ backgroundColor: design.surfaceColor, borderColor: design.borderColor }} className="aspect-[3/4] border" /></div>}
-            </div>
+            </div> : <div style={{ backgroundColor: previewMobile ? design.mobileDesign.backgroundColor : design.backgroundColor, color: previewMobile ? design.mobileDesign.textColor : design.textColor, fontFamily: previewMobile ? (design.mobileDesign.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif") : (design.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif") }} className={`px-6 py-12 sm:px-12 sm:py-20 ${device === "mobile" ? "text-center" : "text-left"}`}>
+              <p className="text-[9px] font-bold uppercase tracking-[.28em]" style={{ color: design.accentColor }}>{pageContent[selectedPage].eyebrow}</p>
+              <h3 className="mt-4 font-serif text-4xl leading-[1.12] sm:text-6xl">{pageContent[selectedPage].title}</h3>
+              <p className="mt-5 max-w-2xl text-xs leading-6 opacity-70">{pageContent[selectedPage].description}</p>
+              <div className="mt-10 border-t pt-8" style={{ borderColor: design.borderColor }}>
+                <h4 className="font-serif text-2xl sm:text-4xl">{pageContent[selectedPage].secondaryTitle}</h4>
+                <p className="mt-4 max-w-xl text-xs leading-6 opacity-70">{pageContent[selectedPage].secondaryDescription}</p>
+                <span className="mt-6 inline-block px-5 py-3 text-[9px] font-bold uppercase tracking-[.15em]" style={{ backgroundColor: design.buttonColor, color: design.buttonTextColor }}>{pageContent[selectedPage].buttonText}</span>
+              </div>
+            </div>}
             <div style={{ backgroundColor: previewMobile ? design.mobileDesign.footerColor : design.footerColor, color: previewMobile ? design.mobileDesign.footerTextColor : design.footerTextColor }} className="px-6 py-8 text-center"><p className="font-serif text-lg tracking-[.2em]">NOORÉ</p><p className="mx-auto mt-3 max-w-md text-[9px] leading-5 opacity-65">{design.footerDescription}</p></div>
           </div>
           <div className="mt-4 flex items-center justify-between text-[10px] text-white/35"><span className="flex items-center gap-1.5"><Eye className="h-3 w-3" /> Local canvas preview · not the published storefront</span><span>{device === "desktop" ? "Desktop" : "Mobile"}</span></div>
