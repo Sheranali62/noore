@@ -176,6 +176,53 @@ export default function NooreWebStudio() {
     setError("")
   }
 
+  function applyNooreLuxuryTheme() {
+    setDesign(current => ({
+      ...current,
+      backgroundColor: "#F8F6F1",
+      textColor: "#242424",
+      accentColor: "#D8C6A5",
+      buttonColor: "#242424",
+      buttonTextColor: "#FFFFFF",
+      surfaceColor: "#FFFFFF",
+      mutedTextColor: "#77736D",
+      borderColor: "#E9E1D5",
+      headerColor: "#F8F6F1",
+      headerTextColor: "#111111",
+      footerColor: "#242424",
+      footerTextColor: "#F8F6F1",
+      announcementColor: "#111111",
+      announcementTextColor: "#FFFFFF",
+      headingFont: "editorial",
+      bodyFont: "sans",
+      announcementMessage: "NEW COLLECTION NOW AVAILABLE · FREE SHIPPING ABOVE PKR 5,000",
+      heroEyebrow: "NOORÉ — ELEGANCE IN EVERY DETAIL",
+      heroKicker: "A new expression of timeless style",
+      heroHeading: "THE ART OF ELEGANCE",
+      heroDescription: "Discover thoughtfully curated pieces that celebrate timeless elegance.",
+      primaryButtonText: "SHOP NOW",
+      primaryButtonUrl: "/products",
+      secondaryButtonText: "EXPLORE COLLECTION",
+      secondaryButtonUrl: "/collections",
+      mobileDesign: {
+        ...current.mobileDesign,
+        backgroundColor: "#F8F6F1",
+        textColor: "#242424",
+        accentColor: "#D8C6A5",
+        buttonColor: "#242424",
+        buttonTextColor: "#FFFFFF",
+        headerColor: "#F8F6F1",
+        headerTextColor: "#111111",
+        footerColor: "#242424",
+        footerTextColor: "#F8F6F1",
+        headingFont: "editorial",
+        bodyFont: "sans",
+      },
+    }))
+    setError("")
+    setNotice("NOORÉ Luxury theme applied to the editor. Publish changes to make it live.")
+  }
+
   const pageContentChanged = JSON.stringify(pageContent) !== JSON.stringify(savedPageContent)
   const pageLabels: Record<"home" | EditablePage, string> = { home: "Homepage", women: "Women", men: "Men", kids: "Kids", collections: "Collections", about: "About NOORÉ", journal: "Journal" }
   const updatePageContent = (key: keyof PageContentMap["women"], value: string) => {
@@ -299,6 +346,12 @@ export default function NooreWebStudio() {
 
           {loading ? <div className="flex min-h-48 items-center justify-center gap-2 text-sm text-white/45"><Loader2 className="h-4 w-4 animate-spin" /> Loading current design…</div> : null}
           {!loading && tab === "design" && <div className="space-y-6">
+            <div className="rounded-2xl border border-[#D8C6A5]/30 bg-[#D8C6A5]/[.07] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div><p className="text-xs font-semibold text-[#E8D8B8]">NOORÉ Luxury — Elegance in Every Detail</p><p className="mt-1 text-[10px] leading-5 text-white/50">Ivory, charcoal, champagne and beige with editorial headings and clean sans-serif body text. Applies to Desktop and Mobile theme settings.</p></div>
+                <button type="button" onClick={applyNooreLuxuryTheme} className="rounded-lg bg-[#D8C6A5] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#242424] transition hover:bg-[#E9E1D5]">Apply theme pack</button>
+              </div>
+            </div>
             <div><label className="mb-2 block text-xs font-semibold text-white/75">Typography</label><div className="grid grid-cols-2 gap-2">
               <label className="rounded-xl border border-white/10 p-3 text-xs text-white/65">Heading font<select value={design.headingFont} onChange={event => update("headingFont", event.target.value)} className="mt-2 w-full bg-transparent text-sm text-white outline-none"><option className="bg-[#151515]" value="editorial">Editorial</option><option className="bg-[#151515]" value="serif">Serif</option><option className="bg-[#151515]" value="sans">Sans</option></select></label>
               <label className="rounded-xl border border-white/10 p-3 text-xs text-white/65">Body font<select value={design.bodyFont} onChange={event => update("bodyFont", event.target.value)} className="mt-2 w-full bg-transparent text-sm text-white outline-none"><option className="bg-[#151515]" value="sans">Sans</option><option className="bg-[#151515]" value="serif">Serif</option></select></label>
