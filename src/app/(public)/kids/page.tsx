@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { getStorefrontMedia, mediaImage } from "@/lib/storefront-media"
 import { getCategoryImage } from "@/lib/category-images"
 import { getPageContent } from "@/lib/site-page-content"
+import { PageSections } from "@/components/content/page-sections"
 import { DepartmentCategories } from "@/components/home/department-categories"
 import { EditorialLanding } from "@/components/home/editorial-landing"
 
@@ -72,6 +73,7 @@ export default async function KidsPage() {
         cta={pageContent.kids.buttonText}
         products={rows.map(p => ({ ...p, colors: p.variants.map(v => v.color) }))}
       />
+      <PageSections sections={pageContent.kids.sections}/>
     </>
   )
 }

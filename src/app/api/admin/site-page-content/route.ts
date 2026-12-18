@@ -14,6 +14,7 @@ export async function GET() {
  return NextResponse.json({pages:normalizePageContent(saved)})
 }
 export async function PUT(request:Request) {
+ if(process.env.VERCEL_ENV === "preview") return NextResponse.json({error:"Publishing is disabled in preview. Review your changes, then publish from the production admin."},{status:409})
  const auth=await requireAdmin(["SUPER_ADMIN","ADMIN","CONTENT_MANAGER"])
  if(!auth.session)return auth.response
  let body:unknown
