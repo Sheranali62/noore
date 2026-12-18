@@ -97,7 +97,7 @@ export default async function HomePage() {
   const { segment: interest } = readInterest()
   const media = await getStorefrontMedia()
 
-  const [newRaw, saleRaw, limitedRaw, popularGroups, categoryImageRows, journalPosts, designRow, heroCampaign] = await Promise.all([
+  const [newRaw, saleRaw, limitedRaw, popularGroups, categoryImageRows, journalPosts, designRow] = await Promise.all([
     prisma.product.findMany({
       where: { status: "ACTIVE" },
       take: 24,
@@ -138,7 +138,6 @@ export default async function HomePage() {
       select: { id: true, title: true, slug: true, category: true, excerpt: true, image: true, author: true, publishedAt: true },
     }),
     prisma.setting.findUnique({ where: { key: "homepage_design" }, select: { value: true } }),
-    prisma.heroBanner.findFirst({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
   ])
 
   let homepageDesign: ReturnType<typeof normalizeHomepageDesign> | null = null
