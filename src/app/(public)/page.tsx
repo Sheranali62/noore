@@ -180,7 +180,7 @@ export default async function HomePage() {
   return (
     <main className="overflow-hidden bg-[#F8F6F1] text-[#242424]">
       {interestLabel && (
-        <div className="border-b border-[#E9E1D5] bg-[#535F4C]">
+        <div className="border-b border-[#E9E1D5] bg-[#242424] text-white">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3 md:px-8">
             <p className="text-[9px] font-semibold uppercase tracking-[0.24em]">{interestLabel}</p>
             <Link href={`/products?gender=${interest}`} className="text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">
@@ -243,7 +243,7 @@ export default async function HomePage() {
           <Link key={item.title} href={item.href} className={`group border-r border-t border-[#E9E1D5] px-5 py-5 transition hover:bg-[#E9E1D5] sm:px-7 sm:py-7 ${index === 3 ? "border-r-0" : ""}`}>
             <span className="text-[8px] uppercase tracking-[0.22em] text-[#A88A5B]">0{index + 1} / NOORÉ</span>
             <span className="mt-2 block font-editorial text-xl sm:text-2xl">{item.title}</span>
-            <span className="mt-1 block text-[9px] uppercase tracking-[0.14em] text-white/45">{item.note}</span>
+            <span className="mt-1 block text-[9px] uppercase tracking-[0.14em] text-[#77736D]">{item.note}</span>
           </Link>
         ))}
       </section>
@@ -268,7 +268,7 @@ export default async function HomePage() {
             <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">{homepageDesign?.collectionsEyebrow || "Choose your world"}</p>
             <h2 className="mt-3 font-editorial text-4xl leading-[0.92] sm:text-5xl md:text-6xl">{homepageDesign?.collectionsHeading || "Find your point of view."}</h2>
           </div>
-          <p className="max-w-xl text-sm leading-7 text-[#EAE7DD]/70 md:justify-self-end">A curated wardrobe spanning women, men and little ones — designed with a distinctly NOORÉ sense of proportion, texture and ease.</p>
+          <p className="max-w-xl text-sm leading-7 text-[#77736D] md:justify-self-end">A curated wardrobe spanning women, men and little ones — designed with a distinctly NOORÉ sense of proportion, texture and ease.</p>
         </div>
 
         <div className="mt-7 grid gap-3 sm:mt-10 md:grid-cols-3">
@@ -308,7 +308,7 @@ export default async function HomePage() {
       )}
 
       {/* Full-width story */}
-      <section className="relative min-h-[620px] overflow-hidden bg-[#535F4C] text-white md:min-h-[760px]">
+      <section className="relative min-h-[620px] overflow-hidden bg-[#242424] text-white md:min-h-[760px]">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=2200&auto=format&fit=crop')" }} />
         <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent" />
         <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] items-end px-5 pb-12 md:min-h-[760px] md:items-center md:px-8 md:pb-0">
@@ -455,7 +455,7 @@ export default async function HomePage() {
       <Newsletter />
 
       {/* Philosophy */}
-      <section className="bg-[#242424] px-5 py-24 text-center text-white md:py-32">
+      <section className="bg-[#242424] px-5 py-24 text-white md:py-32">
         <p className="text-[9px] uppercase tracking-[0.35em] text-white/45">{homepageDesign?.brandEyebrow || "The NOORÉ philosophy"}</p>
         <h2 className="mx-auto mt-6 max-w-5xl font-editorial text-5xl leading-[0.92] md:text-7xl">{homepageDesign?.brandHeading || "Designed in Pakistan. Made for everywhere."}</h2>
         <p className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-white/55">{homepageDesign?.brandDescription || "Heritage, modern silhouettes and thoughtful details — brought together for pieces that feel relevant today and beautiful for years to come."}</p>
