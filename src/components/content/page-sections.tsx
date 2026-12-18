@@ -7,7 +7,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
     <div className="mx-auto max-w-7xl space-y-5 px-5 pb-16 md:px-8 md:pb-24">
       {sections.map((section, index) => {
         const image = section.imageUrl ? (
-          <div className={section.layout === "image-top" ? "w-full" : "w-full md:w-1/2"}>
+          <div className={section.layout === "image-top" || !section.imageUrl ? "w-full" : "w-full md:w-1/2"}>
             <img src={section.imageUrl} alt={section.imageAlt || section.title || "NOORÉ editorial"} loading="lazy" className={section.layout === "image-top" ? "max-h-[560px] w-full object-cover" : "h-full min-h-[260px] max-h-[560px] w-full object-cover"} />
           </div>
         ) : null
