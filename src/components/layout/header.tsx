@@ -346,12 +346,12 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
           DESKTOP / MOBILE HEADER
       ========================================================= */}
       <header className={`sticky top-0 z-50 border-b border-[#E9E1D5]/25 text-[#242424] backdrop-blur-xl transition-all duration-300 ${scrolled ? "bg-[#F8F6F1]/[.97] shadow-[0_8px_30px_rgba(0,0,0,.28)]" : "bg-[#F8F6F1]/95"}`}>
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-5">
+        <div className="mx-auto grid h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 md:h-[106px] md:grid-rows-[64px_42px] md:px-8">
 
           {/* MOBILE MENU BUTTON */}
           <button
             type="button"
-            className="relative z-[60] mr-2 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#E9E1D5]/35 bg-[#F8F6F1] text-[#A88A5B] transition hover:bg-[#E9E1D5] md:hidden"
+            className="relative z-[60] col-start-1 row-start-1 grid h-10 w-10 shrink-0 place-items-center justify-self-start border border-[#E9E1D5] bg-transparent text-[#242424] transition hover:bg-[#E9E1D5] md:hidden"
             onClick={() => {
               setMobileOpen(true)
               setMegaOpen(false)
@@ -369,20 +369,20 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
           {/* LOGO */}
           <Link
             href="/"
-            className="font-editorial text-[28px] font-semibold tracking-[.08em] text-[#A88A5B] transition hover:text-[#f0d8a8]"
+            className="col-start-2 row-start-1 justify-self-center font-editorial text-[29px] font-medium tracking-[.18em] text-[#242424] transition hover:text-[#A88A5B] md:text-[34px]"
           >
             NOORÉ
           </Link>
 
           {/* DESKTOP NAVIGATION */}
           <nav
-            className="hidden items-center gap-5 md:flex"
+            className="col-span-3 col-start-1 row-start-2 hidden w-full items-center justify-center gap-7 border-t border-[#E9E1D5]/80 md:flex"
             onMouseEnter={cancelMegaClose}
             onMouseLeave={scheduleMegaClose}
           >
             <Link
               href="/new-in"
-              className="nav-link !text-[#242424] hover:!text-[#A88A5B]"
+              className="nav-link !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
               onMouseEnter={() => openMega("all")}
               onFocus={() => openMega("all")}
             >
@@ -399,7 +399,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
               <div key={label} className="relative">
                 <Link
                   href={href}
-                  className="nav-link inline-flex items-center gap-1 !text-[#242424] hover:!text-[#A88A5B]"
+                  className="nav-link inline-flex items-center gap-1 !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]"
                   onMouseEnter={() => openMega(tab)}
                   onFocus={() => openMega(tab)}
                 >
@@ -412,7 +412,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
           </nav>
 
           {/* ACTIONS */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="col-start-3 row-start-1 flex items-center justify-self-end gap-1 sm:gap-3">
             <button
               type="button"
               onClick={() => {
