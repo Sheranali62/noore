@@ -10,6 +10,7 @@ import {
 import { DEFAULT_HOMEPAGE_DESIGN, type HomepageDesign } from "@/lib/homepage-design"
 import StudioBuilder from "@/components/studio/studio-builder"
 import ImageUploadField from "@/components/admin/image-upload-field"
+import { DEFAULT_PAGE_CONTENT, type EditablePage, type PageContentMap } from "@/lib/site-page-content-defaults"
 
 type StudioTab = "design" | "mobile" | "content" | "pages" | "seo" | "history"
 type Field = { key: keyof HomepageDesign; label: string; group: string; multiline?: boolean }
@@ -90,6 +91,10 @@ export default function NooreWebStudio() {
   const [versions, setVersions] = useState<Array<{ id: string; createdAt: string; label: string; design: HomepageDesign }>>([])
   const [historyLoading, setHistoryLoading] = useState(false)
   const [restoring, setRestoring] = useState("")
+  const [pageContent, setPageContent] = useState<PageContentMap>(DEFAULT_PAGE_CONTENT)
+  const [savedPageContent, setSavedPageContent] = useState<PageContentMap>(DEFAULT_PAGE_CONTENT)
+  const [selectedPage, setSelectedPage] = useState<"home" | EditablePage>("home")
+  const [pageContentSaving, setPageContentSaving] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -104,6 +109,18 @@ export default function NooreWebStudio() {
       })
       .catch(reason => { if (active) setError(reason instanceof Error ? reason.message : "Unable to load design") })
       .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch("/api/admin/site-page-content", { cache: "no-store" })
+      .then(async response => {
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error || "Unable to load page content")
+        if (active) { setPageContent(payload.pages); setSavedPageContent(payload.pages) }
+      })
+      .catch(reason => { if (active) setError(reason instanceof Error ? reason.message : "Unable to load page content") })
     return () => { active = false }
   }, [])
 
@@ -157,6 +174,24 @@ export default function NooreWebStudio() {
     setDesign(current => ({ ...current, mobileDesign: { ...current.mobileDesign, [key]: value } }))
     setNotice("")
     setError("")
+  }
+
+  const pageContentChanged = JSON.stringify(pageContent) !== JSON.stringify(savedPageContent)
+  const pageLabels: Record<"home" | EditablePage, string> = { home: "Homepage", women: "Women", men: "Men", kids: "Kids", collections: "Collections", about: "About NOORÉ", journal: "Journal" }
+  const updatePageContent = (key: keyof PageContentMap["women"], value: string) => {
+    if (selectedPage === "home") return
+    setPageContent(current => ({ ...current, [selectedPage]: { ...current[selectedPage], [key]: value } }))
+    setNotice(""); setError("")
+  }
+  async function saveSelectedPageContent() {
+    setPageContentSaving(true); setError(""); setNotice("")
+    try {
+      const response = await fetch("/api/admin/site-page-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pageContent) })
+      const payload = await response.json()
+      if (!response.ok) throw new Error(payload.error || "Could not save page content")
+      setPageContent(payload.pages); setSavedPageContent(payload.pages); setNotice("Website page content has been saved and published.")
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not save page content") }
+    finally { setPageContentSaving(false) }
   }
 
   async function saveDesign() {
@@ -286,9 +321,20 @@ export default function NooreWebStudio() {
             {design.mobileDesign.heroImage && <div className="overflow-hidden rounded-xl border border-white/10"><img src={design.mobileDesign.heroImage} alt="Mobile hero preview" className="max-h-56 w-full object-cover"/></div>}
           </div>}
           {!loading && tab === "content" && <div className="space-y-4">
-            <label className="block text-xs font-semibold text-white/70">Section to edit<select value={group} onChange={event => setGroup(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60">{groups.map(item => <option key={item}>{item}</option>)}</select></label>
-            {fields.filter(field => field.group === group).map(field => <label key={field.key} className="block text-xs font-medium text-white/65">{field.label}{field.multiline ? <textarea rows={3} value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm leading-5 text-white outline-none focus:border-[#d6ae72]/60" /> : <input value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60" />}</label>)}
-            {fields.filter(field => field.group === group).length === 0 && <p className="rounded-xl border border-white/10 p-4 text-sm text-white/45">No editable fields are configured for this section yet.</p>}
+            <label className="block text-xs font-semibold text-white/70">Website page<select value={selectedPage} onChange={event => { setSelectedPage(event.target.value as "home" | EditablePage); setNotice(""); setError("") }} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60">{Object.entries(pageLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+            {selectedPage === "home" ? <>
+              <label className="block text-xs font-semibold text-white/70">Section to edit<select value={group} onChange={event => setGroup(event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60">{groups.map(item => <option key={item}>{item}</option>)}</select></label>
+              {fields.filter(field => field.group === group).map(field => <label key={field.key} className="block text-xs font-medium text-white/65">{field.label}{field.multiline ? <textarea rows={3} value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm leading-5 text-white outline-none focus:border-[#d6ae72]/60" /> : <input value={String(design[field.key])} onChange={event => update(field.key, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60" />}</label>)}
+              <p className="rounded-xl border border-[#d6ae72]/20 bg-[#d6ae72]/[.05] p-3 text-[10px] leading-5 text-white/50">Homepage changes are published with the main Publish changes button above.</p>
+            </> : <>
+              {(["eyebrow","title","description","secondaryTitle","secondaryDescription","buttonText","buttonUrl"] as const).map(key => {
+                const labels: Record<typeof key, string> = { eyebrow: "Small label", title: "Main heading", description: "Main description", secondaryTitle: "Second section heading", secondaryDescription: "Second section description", buttonText: "Button text", buttonUrl: "Button link" }
+                const multiline = key === "description" || key === "secondaryDescription"
+                return <label key={key} className="block text-xs font-medium text-white/65">{labels[key]}{multiline ? <textarea rows={3} value={pageContent[selectedPage][key]} onChange={event => updatePageContent(key, event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm leading-5 text-white outline-none focus:border-[#d6ae72]/60" /> : <input value={pageContent[selectedPage][key]} onChange={event => updatePageContent(key, event.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#171716] px-3 py-3 text-sm text-white outline-none focus:border-[#d6ae72]/60" />}</label>
+              })}
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-3"><span className="text-[10px] text-white/45">{pageContentChanged ? "Unsaved page content" : "Page content is saved"}</span><button type="button" onClick={saveSelectedPageContent} disabled={!pageContentChanged || pageContentSaving} className="rounded-lg bg-[#d6ae72] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#17110a] disabled:opacity-40">{pageContentSaving ? "Saving…" : "Save page"}</button></div>
+              <Link href={({women:"/women",men:"/men",kids:"/kids",collections:"/collections",about:"/about",journal:"/journal"} as Record<EditablePage,string>)[selectedPage]} target="_blank" className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.15em] text-[#e8c98e]">Preview {pageLabels[selectedPage]} page ↗</Link>
+            </>}
           </div>}
 
           {!loading && tab === "history" && <div className="space-y-3">
