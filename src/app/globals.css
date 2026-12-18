@@ -1659,3 +1659,201 @@ html.dark .noore-sage-theme select {
     padding-right: 1rem;
   }
 }
+
+
+/* NOORÉ Web Studio — make the Desktop editor's brand tokens authoritative
+   across every public storefront route, including commerce templates. */
+.noore-global-design {
+  --noore-editorial-ivory: var(--noore-site-bg);
+  --noore-editorial-paper: var(--noore-site-surface);
+  --noore-editorial-olive: var(--noore-site-accent);
+  --noore-editorial-olive-dark: color-mix(in srgb, var(--noore-site-accent) 82%, var(--noore-site-text));
+  --noore-editorial-gold: var(--noore-site-accent);
+  --noore-editorial-ink: var(--noore-site-text);
+  --noore-editorial-muted: var(--noore-site-muted);
+  --noore-editorial-line: var(--noore-site-border);
+  background-color: var(--noore-site-bg);
+  color: var(--noore-site-text);
+  font-family: var(--noore-site-body-font);
+}
+.noore-global-design main,
+.noore-global-design #main-content {
+  background-color: var(--noore-site-bg);
+  color: var(--noore-site-text);
+  font-family: var(--noore-site-body-font);
+}
+.noore-global-design main h1,
+.noore-global-design main h2,
+.noore-global-design main h3,
+.noore-global-design main .font-editorial {
+  color: inherit;
+  font-family: var(--noore-site-heading-font);
+}
+.noore-global-design main .text-secondary,
+.noore-global-design main .text-muted,
+.noore-global-design main [class*="text-gray-"],
+.noore-global-design main [class*="text-stone-"] {
+  color: var(--noore-site-muted);
+}
+.noore-global-design main .border,
+.noore-global-design main [class*="border-"] {
+  border-color: var(--noore-site-border);
+}
+.noore-global-design main .bg-white,
+.noore-global-design main .bg-cream,
+.noore-global-design main .bg-background,
+.noore-global-design main [class*="bg-gray-50"],
+.noore-global-design main [class*="bg-stone-50"] {
+  background-color: var(--noore-site-surface);
+}
+.noore-global-design main .btn-primary,
+.noore-global-design main a.btn-primary,
+.noore-global-design main button.btn-primary,
+.noore-global-design main a[class*="bg-charcoal"],
+.noore-global-design main button[class*="bg-charcoal"],
+.noore-global-design main a[class*="bg-primary"],
+.noore-global-design main button[class*="bg-primary"] {
+  background-color: var(--noore-site-button, var(--noore-site-accent)) !important;
+  border-color: var(--noore-site-button, var(--noore-site-accent)) !important;
+  color: var(--noore-site-button-text, #FFFFFF) !important;
+}
+.noore-global-design .noore-global-footer {
+  background-color: var(--noore-site-footer) !important;
+  color: var(--noore-site-footer-text) !important;
+}
+.noore-global-design .noore-global-footer p,
+.noore-global-design .noore-global-footer a,
+.noore-global-design .noore-global-footer h2,
+.noore-global-design .noore-global-footer h3 {
+  color: var(--noore-site-footer-text) !important;
+}
+.noore-global-design .noore-global-announcement {
+  background-color: var(--noore-site-announcement) !important;
+  color: var(--noore-site-announcement-text) !important;
+}
+.noore-global-design header.sticky {
+  background-color: var(--noore-site-header) !important;
+  color: var(--noore-site-header-text) !important;
+  border-color: var(--noore-site-border) !important;
+}
+.noore-global-design header.sticky a,
+.noore-global-design header.sticky button,
+.noore-global-design header.sticky svg {
+  color: var(--noore-site-header-text);
+}
+.noore-global-design .noore-shop-page,
+.noore-global-design .noore-collections-page,
+.noore-global-design .noore-cart-page,
+.noore-global-design .noore-checkout-page,
+.noore-global-design .noore-product-detail {
+  background-color: var(--noore-site-bg) !important;
+  color: var(--noore-site-text) !important;
+}
+.noore-global-design .noore-shop-page > section:first-child,
+.noore-global-design .noore-collections-page > section:first-child {
+  background: var(--noore-site-surface) !important;
+  color: var(--noore-site-text) !important;
+  border-color: var(--noore-site-border) !important;
+}
+.noore-global-design .noore-shop-page > section:first-child h1,
+.noore-global-design .noore-collections-page > section:first-child h1,
+.noore-global-design .noore-cart-page h1,
+.noore-global-design .noore-cart-page h2,
+.noore-global-design .noore-cart-page h3,
+.noore-global-design .noore-checkout-page h1,
+.noore-global-design .noore-checkout-page h2,
+.noore-global-design .noore-checkout-page h3,
+.noore-global-design .noore-product-detail h1 {
+  color: var(--noore-site-text) !important;
+}
+.noore-global-design .noore-shop-page .noore-product-card,
+.noore-global-design .noore-cart-page section,
+.noore-global-design .noore-cart-page aside > div,
+.noore-global-design .noore-checkout-page form,
+.noore-global-design .noore-product-detail section {
+  border-color: var(--noore-site-border);
+}
+.noore-global-design .noore-shop-page .noore-product-card h3,
+.noore-global-design .noore-product-detail,
+.noore-global-design .noore-cart-page,
+.noore-global-design .noore-checkout-page form {
+  color: var(--noore-site-text);
+}
+.noore-global-design .noore-shop-page .noore-product-card button,
+.noore-global-design .noore-cart-page a[href="/checkout"],
+.noore-global-design .noore-checkout-page .bg-charcoal,
+.noore-global-design .noore-checkout-page .bg-primary,
+.noore-global-design .noore-product-detail .bg-charcoal,
+.noore-global-design .noore-product-detail .btn-primary {
+  background-color: var(--noore-site-button, var(--noore-site-accent)) !important;
+  border-color: var(--noore-site-button, var(--noore-site-accent)) !important;
+  color: var(--noore-site-button-text, #FFFFFF) !important;
+}
+.noore-global-design main input,
+.noore-global-design main textarea,
+.noore-global-design main select,
+.noore-global-design .noore-checkout-page form input,
+.noore-global-design .noore-checkout-page form select,
+.noore-global-design .noore-checkout-page form textarea {
+  background-color: var(--noore-site-surface) !important;
+  color: var(--noore-site-text) !important;
+  border-color: var(--noore-site-border) !important;
+}
+@media (max-width: 767px) {
+  .noore-global-design {
+    --noore-editorial-ivory: var(--noore-mobile-bg);
+    --noore-editorial-paper: var(--noore-mobile-bg);
+    --noore-editorial-olive: var(--noore-mobile-button);
+    --noore-editorial-olive-dark: var(--noore-mobile-accent);
+    --noore-editorial-ink: var(--noore-mobile-text);
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+  }
+  .noore-global-design main,
+  .noore-global-design #main-content,
+  .noore-global-design .noore-shop-page,
+  .noore-global-design .noore-collections-page,
+  .noore-global-design .noore-cart-page,
+  .noore-global-design .noore-checkout-page,
+  .noore-global-design .noore-product-detail {
+    background-color: var(--noore-mobile-bg) !important;
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-body-font) !important;
+  }
+  .noore-global-design main h1,
+  .noore-global-design main h2,
+  .noore-global-design main h3 {
+    color: var(--noore-mobile-text) !important;
+    font-family: var(--noore-mobile-heading-font) !important;
+  }
+  .noore-global-design main a[class*="bg-"],
+  .noore-global-design main button[class*="bg-"],
+  .noore-global-design .noore-shop-page .noore-product-card button,
+  .noore-global-design .noore-cart-page a[href="/checkout"] {
+    background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header) !important;
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design header.sticky a,
+  .noore-global-design header.sticky button,
+  .noore-global-design header.sticky svg {
+    color: var(--noore-mobile-header-text) !important;
+  }
+  .noore-global-design .noore-global-announcement {
+    background-color: var(--noore-mobile-accent) !important;
+    color: var(--noore-mobile-text) !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background-color: var(--noore-mobile-footer) !important;
+    color: var(--noore-mobile-footer-text) !important;
+  }
+  .noore-global-design .noore-global-footer p,
+  .noore-global-design .noore-global-footer a {
+    color: var(--noore-mobile-footer-text) !important;
+  }
+}
