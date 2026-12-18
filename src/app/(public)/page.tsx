@@ -177,28 +177,33 @@ export default async function HomePage() {
 
   return (
     <main className="overflow-hidden bg-[#535F4C] text-[#f5f0e7]">
-      {interestLabel && (
-        <div className="border-b border-[#D4A07D]/20 bg-[#535F4C]">
-          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3 md:px-8">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.24em]">{interestLabel}</p>
-            <Link href={`/products?gender=${interest}`} className="text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">
-              Shop your edit
-            </Link>
-          </div>
-        </div>
-      )}
+}
 
-      {/* NOORÉ campaign artwork — all headline and CTA typography are baked into the image.
-          Keep this as a single image to prevent the overlapping campaign copy seen previously. */}
-      <section className="w-full overflow-hidden bg-[#9A6C50]">
-        <img
-          src="/Nooré_%20Elegance%20in%20Every%20Thread.png"
-          alt="NOORÉ — Elegance in Every Thread. Premium Pakistani fashion campaign featuring an embroidered burgundy outfit."
-          fetchPriority="high"
-          decoding="async"
-          className="block h-auto w-full"
-          style={{ objectFit: "contain" }}
-        />
+      {/* Full-screen NOORÉ campaign artwork. The transparent link hotspot makes the
+          printed "Shop The Collection" CTA clickable without adding duplicate text. */}
+      <section className="relative mx-auto min-h-[100svh] w-full overflow-hidden bg-[#9A6C50]">
+        <div className="relative mx-auto w-full" style={{ aspectRatio: "1648 / 928" }}>
+          <img
+            src="/Nooré_%20Elegance%20in%20Every%20Thread.png"
+            alt="NOORÉ — Premium Pakistani Fashion. Elegance in Every Thread."
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+          <Link
+            href="/products?sort=newest"
+            aria-label="Shop the collection"
+            className="absolute left-[5.4%] top-[77%] z-10 block h-[8.5%] w-[21.5%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          />
+          <Link href="/" aria-label="Home" className="absolute left-[3.5%] top-[2%] z-10 h-[8%] w-[14%]" />
+          <Link href="/products" aria-label="Shop" className="absolute left-[37%] top-[3%] z-10 h-[6%] w-[8%]" />
+          <Link href="/collections" aria-label="Collections" className="absolute left-[46%] top-[3%] z-10 h-[6%] w-[13%]" />
+          <Link href="/about" aria-label="About" className="absolute left-[57%] top-[3%] z-10 h-[6%] w-[8%]" />
+          <Link href="/contact" aria-label="Contact" className="absolute left-[67%] top-[3%] z-10 h-[6%] w-[9%]" />
+          <Link href="/search" aria-label="Search" className="absolute left-[84%] top-[3%] z-10 h-[7%] w-[4%]" />
+          <Link href="/account" aria-label="Account" className="absolute left-[89%] top-[3%] z-10 h-[7%] w-[4%]" />
+          <Link href="/cart" aria-label="Shopping bag" className="absolute left-[93%] top-[3%] z-10 h-[7%] w-[4%]" />
+        </div>
       </section>
 
       <section className="grid grid-cols-2 border-b border-[#D4A07D]/25 bg-[#535F4C] text-[#F7F6F2] sm:grid-cols-4">
