@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
         <div className="max-w-md mx-auto bg-white rounded-lg border border-cream p-8 text-center">
           <h2 className="font-editorial text-2xl font-semibold">Check Your Email</h2>
           <p className="text-secondary mt-2">
-            We've sent a password reset link to <strong>{email}</strong>
+            If an account exists for <strong>{email}</strong>, you’ll receive a password reset link. Check your inbox and spam folder.
           </p>
           <Link href="/login" className="inline-block mt-6 text-charcoal font-medium hover:underline">
             Back to Login
