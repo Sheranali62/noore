@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowLeft, LockKeyhole } from "lucide-react"
 import { getPageContent } from "@/lib/site-page-content"
+import { PageSections } from "@/components/content/page-sections"
 
 export const dynamic = "force-dynamic"
 export default async function PrivacyPage() {
@@ -20,6 +21,6 @@ export default async function PrivacyPage() {
         <article className="rounded-2xl border border-[#D8D5CA] bg-[#535F4C] p-6 sm:p-8"><h2 className="font-editorial text-2xl">Your choices and questions</h2><p className="mt-3 text-sm leading-7 text-[#6F756A]">If you need to correct account details or have a question about information associated with an order, contact customer care and provide enough information for us to locate the request. We may need to retain transaction records where required for legitimate business or legal purposes.</p><Link href={p.buttonUrl} className="mt-4 inline-flex text-xs font-semibold uppercase tracking-wider text-[#535F4C] hover:text-white">{p.buttonText} ↗</Link></article>
         <p className="text-xs leading-6 text-[#777D72]">This is a general store privacy notice, not legal advice. The store owner should review it against the actual data practices, service providers and applicable legal requirements before treating it as a final legal policy.</p>
       </section>
-    </main>
+    </main><PageSections sections={p.sections}/>
   )
 }
