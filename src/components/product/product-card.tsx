@@ -33,9 +33,9 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
     const color = value.trim().toLowerCase().replace(/[_-]+/g, " ")
     const palette: Record<string, string> = {
       black: "#171717", white: "#ffffff", ivory: "#f3ead8", cream: "#f2eadb",
-      "off white": "#f4f0e8", beige: "#d8c4a4", tan: "#c49a6c", brown: "#79533b",
+      "off white": "#f4f0e8", beige: "#D8C6A5", tan: "#BCA27B", brown: "#79533b",
       chocolate: "#4b2e23", grey: "#888888", gray: "#888888", charcoal: "#343434",
-      silver: "#c0c0c0", gold: "#c6a15b", champagne: "#d6bd91", red: "#b32632",
+      silver: "#c0c0c0", gold: "#D8C6A5", champagne: "#D8C6A5", red: "#b32632",
       maroon: "#702632", burgundy: "#70263d", pink: "#e7a6b4", blush: "#e9b8b5",
       rose: "#d88b91", peach: "#efb89b", orange: "#dc7937", yellow: "#e7c64b",
       mustard: "#c49a24", green: "#477454", olive: "#74733d", mint: "#a9cdbb",
@@ -56,7 +56,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
 
   return (
     <article className="noore-product-card group">
-      <div className="relative overflow-hidden bg-[#e9e2d7] aspect-[3/4]">
+      <div className="relative overflow-hidden bg-[#F1EDE5] aspect-[3/4]">
         <Link href={`/product/${slug}`} data-noore-gender={gender || ""} className="block h-full" aria-label={`View ${name}`}>
           <img loading="lazy" decoding="async" src={imageFailed ? "/placeholder.jpg" : image || "/placeholder.jpg"} alt={`${name} — ${category}`} onError={() => setImageFailed(true)} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" className="h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.035]" />
           {hoverImage && (
@@ -65,7 +65,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
         </Link>
 
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {isOnSale && <span className="bg-[#b8945e] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#17130e]">Sale · {discount}%</span>}
+          {isOnSale && <span className="bg-[#D8C6A5] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#242424]">Sale · {discount}%</span>}
           {stock === 0 && <span className="bg-white/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal">Sold out</span>}
           {stock > 0 && stock < 5 && <span className="bg-white/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal">Only {stock} left</span>}
         </div>
@@ -84,14 +84,14 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
             window.setTimeout(() => setNotice(""), 1800)
           }}
           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#d6b77c]/35 bg-[#171513]/85 text-[#f3dfb8] backdrop-blur transition hover:bg-[#b8945e] hover:text-[#17130e] disabled:opacity-60"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#D8C6A5]/60 bg-[#242424]/90 text-[#242424] backdrop-blur transition hover:bg-[#D8C6A5] hover:text-[#242424] disabled:opacity-60"
         >
           <Heart className={`h-4 w-4 ${liked ? "fill-current" : ""}`} />
         </button>
         {notice && <span className="absolute right-3 top-14 bg-charcoal px-3 py-2 text-[9px] font-semibold uppercase tracking-wider text-white">{notice}</span>}
 
         <div className="absolute inset-x-2 bottom-2 translate-y-0 opacity-100 transition-all duration-300 sm:inset-x-3 sm:bottom-3 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
-          <button type="button" onClick={handleAddToCart} disabled={stock === 0} className="flex min-h-10 w-full items-center justify-center gap-1.5 bg-[#b8945e] px-2 py-2.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#17130e] transition hover:bg-[#d6b77c] sm:gap-2 sm:px-4 sm:py-3 sm:text-[10px] sm:tracking-[0.2em] disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-secondary">
+          <button type="button" onClick={handleAddToCart} disabled={stock === 0} className="flex min-h-10 w-full items-center justify-center gap-1.5 bg-[#D8C6A5] px-2 py-2.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#242424] transition hover:bg-[#C8B38E] sm:gap-2 sm:px-4 sm:py-3 sm:text-[10px] sm:tracking-[0.2em] disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-secondary">
             <ShoppingBag className="h-3.5 w-3.5" />
             {stock === 0 ? "Unavailable" : added ? "Added to bag" : "Quick add"}
           </button>
@@ -103,7 +103,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
           <div className="min-w-0">
             <p className="text-[8px] uppercase tracking-[0.16em] text-secondary sm:text-[9px] sm:tracking-[0.2em]">{category}</p>
             <Link href={`/product/${slug}`} data-noore-gender={gender || ""} className="mt-1 block">
-              <h3 className="line-clamp-2 text-xs font-medium leading-5 tracking-wide text-charcoal transition sm:text-sm group-hover:text-[#9b7542] group-hover:underline group-hover:underline-offset-4">{name}</h3>
+              <h3 className="line-clamp-2 text-xs font-medium leading-5 tracking-wide text-charcoal transition sm:text-sm group-hover:text-[#9B8056] group-hover:underline group-hover:underline-offset-4">{name}</h3>
             </Link>
           </div>
           <Link href={`/product/${slug}`} data-noore-gender={gender || ""} aria-label={`Open ${name}`} className="mt-1 shrink-0 opacity-40 transition group-hover:opacity-100">
@@ -112,7 +112,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
         </div>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 sm:mt-2">
-          <span className="text-xs font-semibold text-[#241d16] sm:text-sm">PKR {displayPrice.toLocaleString()}</span>
+          <span className="text-xs font-semibold text-[#242424] sm:text-sm">PKR {displayPrice.toLocaleString()}</span>
           {isOnSale && <span className="text-xs text-secondary line-through">PKR {price.toLocaleString()}</span>}
         </div>
 
