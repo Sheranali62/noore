@@ -345,7 +345,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
       {/* =========================================================
           DESKTOP / MOBILE HEADER
       ========================================================= */}
-      <header className={`sticky top-0 z-50 border-b border-[#E9E1D5]/25 text-[#242424] backdrop-blur-xl transition-all duration-300 ${scrolled ? "bg-[#F8F6F1]/[.97] shadow-[0_8px_30px_rgba(0,0,0,.28)]" : "bg-[#F8F6F1]/95"}`}>
+      <header className={`sticky top-0 z-50 border-b border-[#E9E1D5] text-[#242424] backdrop-blur-xl transition-all duration-300 ${scrolled ? "bg-[#F8F6F1]/[.98] shadow-[0_6px_24px_rgba(36,36,36,.07)]" : "bg-[#F8F6F1]/95"}`}>
         <div className="mx-auto grid h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 md:h-[106px] md:grid-rows-[64px_42px] md:px-8">
 
           {/* MOBILE MENU BUTTON */}
@@ -408,7 +408,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
               </div>
             ))}
 
-            <Link href="/sale" className="nav-link !text-[#242424] hover:!text-[#A88A5B]">Sale</Link>
+            <Link href="/sale" className="nav-link !text-[10px] !font-medium !uppercase !tracking-[.16em] !text-[#242424] transition-colors hover:!text-[#A88A5B]">Sale</Link>
           </nav>
 
           {/* ACTIONS */}
