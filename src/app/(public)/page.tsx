@@ -416,6 +416,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* World of inspiration — shoppable editorial looks */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
+          <div className="text-center">
+            <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">NOORÉ / STYLE JOURNAL</p>
+            <h2 className="mt-3 font-editorial text-4xl leading-none sm:text-5xl md:text-6xl">World of inspiration.</h2>
+            <p className="mt-4 text-xs uppercase tracking-[0.16em] text-[#77736D]">Click to shop the looks you love.</p>
+          </div>
+          <div className="mt-9 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+            {[
+              { title: "The modern muse", tag: "Ready to wear", href: "/products?category=Ready%20to%20Wear", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000&auto=format&fit=crop" },
+              { title: "A softer statement", tag: "Unstitched", href: "/products?category=Unstitched", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1000&auto=format&fit=crop" },
+              { title: "After hours", tag: "Formals", href: "/products?category=Formals", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000&auto=format&fit=crop" },
+              { title: "Everyday, elevated", tag: "Western edit", href: "/products?category=Western%20Wear", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&auto=format&fit=crop" },
+            ].map((look) => (
+              <Link key={look.title} href={look.href} className="group relative isolate overflow-hidden bg-[#E9E1D5] text-white">
+                <div className="aspect-[0.72] bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${look.image}')` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute inset-x-3 bottom-4 sm:inset-x-5 sm:bottom-6">
+                  <p className="text-[8px] uppercase tracking-[0.2em] text-white/70">{look.tag}</p>
+                  <h3 className="mt-2 font-editorial text-xl leading-tight sm:text-2xl md:text-3xl">{look.title}</h3>
+                  <span className="mt-3 inline-block border-b border-white/70 pb-1 text-[8px] font-semibold uppercase tracking-[0.2em]">Shop this look</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Limited + sale */}
       {(limitedProducts.length > 0 || saleProducts.length > 0) && (
         <section className="border-y border-black/5 bg-white py-16 md:py-24">
