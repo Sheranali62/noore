@@ -1659,3 +1659,92 @@ html.dark .noore-sage-theme select {
     padding-right: 1rem;
   }
 }
+
+
+/* NOORÉ global Website Studio design tokens.
+   Applied to the entire public storefront; page-specific section colors remain overridable. */
+.noore-global-design {
+  background: var(--noore-site-bg, #F7F6F2);
+  color: var(--noore-site-text, #30352E);
+  font-family: var(--noore-site-body-font, Arial, sans-serif);
+  --noore-current-bg: var(--noore-site-bg, #F7F6F2);
+  --noore-current-text: var(--noore-site-text, #30352E);
+  --noore-current-accent: var(--noore-site-accent, #535F4C);
+  --noore-current-surface: var(--noore-site-surface, #FFFFFF);
+  --noore-current-muted: var(--noore-site-muted, #77786F);
+  --noore-current-border: var(--noore-site-border, #DEDCD3);
+}
+.noore-global-design .noore-global-announcement {
+  background: var(--noore-site-announcement, #535F4C) !important;
+  color: var(--noore-site-announcement-text, #FFFFFF) !important;
+}
+.noore-global-design .noore-global-footer {
+  background: var(--noore-site-footer, #535F4C) !important;
+  color: var(--noore-site-footer-text, #F7F6F2) !important;
+}
+.noore-global-design .noore-global-footer p,
+.noore-global-design .noore-global-footer a,
+.noore-global-design .noore-global-footer span {
+  color: inherit;
+}
+.noore-global-design .noore-global-footer a:hover { opacity: .78; }
+.noore-global-design .btn-primary,
+.noore-global-design button[data-global-button="primary"],
+.noore-global-design a[data-global-button="primary"] {
+  background-color: var(--noore-site-button, var(--noore-site-accent, #535F4C));
+  color: var(--noore-site-button-text, #FFFFFF);
+}
+.noore-global-design .btn-secondary {
+  border-color: var(--noore-site-accent, #535F4C);
+  color: var(--noore-site-accent, #535F4C);
+}
+.noore-global-design :where(input, textarea, select) {
+  border-color: var(--noore-site-border, #DEDCD3);
+}
+.noore-global-design :where(.bg-background) { background-color: var(--noore-site-bg, #F7F6F2); }
+.noore-global-design :where(.bg-white) { background-color: var(--noore-site-surface, #FFFFFF); }
+.noore-global-design :where(.text-foreground) { color: var(--noore-site-text, #30352E); }
+.noore-global-design :where(.text-muted-foreground) { color: var(--noore-site-muted, #77786F); }
+.noore-global-design :where(.border-border) { border-color: var(--noore-site-border, #DEDCD3); }
+.noore-global-design :where(h1, h2, h3, h4, h5, h6, .font-editorial) {
+  font-family: var(--noore-site-heading-font, Georgia, serif);
+}
+.noore-global-design .noore-global-announcement,
+.noore-global-design .noore-global-footer,
+.noore-global-design .noore-global-footer * {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+@media (max-width: 767px) {
+  .noore-global-design {
+    background-color: var(--noore-mobile-bg, var(--noore-site-bg, #F7F6F2));
+    color: var(--noore-mobile-text, var(--noore-site-text, #30352E));
+    font-family: var(--noore-mobile-body-font, var(--noore-site-body-font, Arial, sans-serif));
+  }
+  .noore-global-design .noore-global-announcement {
+    background: var(--noore-mobile-header, var(--noore-site-announcement, #535F4C)) !important;
+    color: var(--noore-mobile-header-text, var(--noore-site-announcement-text, #FFFFFF)) !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background: var(--noore-mobile-footer, var(--noore-site-footer, #535F4C)) !important;
+    color: var(--noore-mobile-footer-text, var(--noore-site-footer-text, #F7F6F2)) !important;
+  }
+  .noore-global-design :where(h1, h2, h3, h4, h5, h6, .font-editorial) {
+    font-family: var(--noore-mobile-heading-font, var(--noore-site-heading-font, Georgia, serif));
+  }
+}
+
+/* Shared storefront header follows the Website Studio global palette. */
+.noore-global-design header.sticky {
+  background-color: var(--noore-site-header, #F7F6F2) !important;
+  color: var(--noore-site-header-text, #30352E) !important;
+  border-color: var(--noore-site-border, #DEDCD3) !important;
+}
+.noore-global-design header.sticky :where(a, button, svg) { color: inherit; }
+.noore-global-design header.sticky .nav-link { color: var(--noore-site-header-text, #30352E) !important; }
+.noore-global-design header.sticky :where(a:hover, button:hover) { opacity: .82; }
+@media (max-width: 767px) {
+  .noore-global-design header.sticky {
+    background-color: var(--noore-mobile-header, var(--noore-site-header, #F7F6F2)) !important;
+    color: var(--noore-mobile-header-text, var(--noore-site-header-text, #30352E)) !important;
+  }
+}
