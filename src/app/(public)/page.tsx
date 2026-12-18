@@ -160,10 +160,8 @@ export default async function HomePage() {
   )
 
   const categoryImage = (item: (typeof categories)[number]) => {
-    const matchingProduct = categoryImageRows.find((product) =>
-      item.gender
-        ? product.gender?.toLowerCase() === item.gender
-        : product.category.toLowerCase() === item.category?.toLowerCase(),
+    const matchingProduct = categoryImageRows.find(
+      (product) => product.category.toLowerCase() === item.category.toLowerCase(),
     )
     return mediaImage(media, "home:category:" + item.name.toLowerCase(), matchingProduct?.images?.[0] || item.fallback)
   }
