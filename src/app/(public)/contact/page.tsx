@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic"
 export default async function ContactPage() {
   const content = (await getPageContent()).contact
   return (
+    <>
     <main className="min-h-screen bg-[#F7F6F2] text-[#333A30]">
       <section className="relative overflow-hidden border-b border-[#D8D5CA] bg-[#535F4C] px-5 pb-16 pt-16 sm:pb-20 sm:pt-20">
         <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#535F4C]/[.08] blur-3xl" />
@@ -37,6 +38,6 @@ export default async function ContactPage() {
         <div className="divide-y divide-[#51423a]">{helpItems.map(item => <article key={item.question} className="py-6"><h3 className="text-sm font-semibold text-[#f5f0e7]">{item.question}</h3><p className="mt-2 text-sm leading-7 text-[#6F756A]">{item.answer}</p>{item.href && <Link href={item.href} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#535F4C] hover:text-[#f5dfba]">{item.link} <ChevronRight className="h-3.5 w-3.5" /></Link>}</article>)}</div>
         <div className="mt-8 rounded-2xl border border-[#b8945e]/30 bg-[#535F4C]/[.07] p-6 sm:p-8"><h3 className="font-editorial text-2xl">Still need a hand?</h3><p className="mt-2 text-sm leading-6 text-[#b9aa98]">Send our team a message on WhatsApp and include any relevant order details so we can help you more quickly.</p><a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-[#e3c58f] hover:text-white"><MessageCircle className="h-4 w-4" /> Contact customer care <ChevronRight className="h-4 w-4" /></a></div>
       </section>
-    </main><PageSections sections={content.sections}/>
+    </main><PageSections sections={content.sections}/></>
   )
 }
