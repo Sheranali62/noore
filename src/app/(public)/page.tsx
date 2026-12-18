@@ -189,51 +189,43 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* Cinematic NOORÉ campaign hero — uses the active campaign video when supplied */}
-      <section className="relative isolate min-h-[690px] overflow-hidden bg-[#24251f] text-white sm:min-h-[760px] lg:min-h-[860px]">
+      {/* Full-width NOORÉ hero using the brand campaign image uploaded to public */}
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-[#24251f] text-white sm:min-h-[720px] lg:min-h-[820px]">
         <div className="absolute inset-0">
-          {heroCampaign?.video ? (
-            <video
-              className="h-full w-full object-cover object-center"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={heroCampaign.mobileImage || heroCampaign.image || mediaImage(media, "home:hero", "https://images.unsplash.com/photo-1539109136881-3be0616acf4f?w=2200&q=85&auto=format&fit=crop")}
-              aria-label="NOORÉ fashion campaign film"
-            >
-              <source src={heroCampaign.video} />
-            </video>
-          ) : (
-            <div className="noore-home-hero-image h-full w-full bg-cover bg-center" style={{ backgroundImage: `url('${heroCampaign?.image || mediaImage(media, "home:hero", "https://images.unsplash.com/photo-1539109136881-3be0616acf4f?w=2200&q=85&auto=format&fit=crop")}')` }} />
-          )}
+          <img
+            src="/Nooré_ Elegance in Every Thread.png"
+            alt="NOORÉ — Elegance in Every Thread"
+            className="h-full w-full object-cover object-center"
+            fetchPriority="high"
+          />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#171914]/85 via-[#171914]/45 to-[#171914]/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-        <div className="relative mx-auto flex min-h-[690px] max-w-[1600px] flex-col justify-between px-5 py-8 sm:min-h-[760px] sm:px-8 sm:py-10 lg:min-h-[860px] lg:px-16 lg:py-14">
-          <div className="flex items-center justify-between gap-4 text-[8px] font-semibold uppercase tracking-[0.3em] text-white/75 sm:text-[9px]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#171914]/75 via-[#171914]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+        <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] flex-col justify-between px-5 py-8 sm:min-h-[720px] sm:px-8 sm:py-10 lg:min-h-[820px] lg:px-16 lg:py-14">
+          <div className="flex items-center justify-between gap-4 text-[8px] font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-[9px]">
             <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D4A07D]" /> NOORÉ / THE NEW SEASON</span>
             <span className="hidden sm:block">Designed in Pakistan</span>
           </div>
           <div className="max-w-3xl py-16 sm:py-20">
-            <p className="font-serif text-base italic text-[#F0D8C4] sm:text-xl">{heroCampaign?.subtitle || homepageDesign?.heroKicker || "A world of considered style"}</p>
+            <p className="font-serif text-base italic text-[#F0D8C4] sm:text-xl">
+              {homepageDesign?.heroKicker || "A world of considered style"}
+            </p>
             <h1 className="mt-5 max-w-4xl font-editorial text-[3.7rem] font-medium leading-[0.86] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[8.5rem]">
-              {heroCampaign?.heading || homepageDesign?.heroHeading || "Six Moods, Timeless Drapes."}
+              {homepageDesign?.heroHeading || "Wear Your Own Light."}
             </h1>
-            <p className="mt-7 max-w-lg text-sm leading-7 text-white/75 sm:text-base">
-              {homepageDesign?.heroDescription || "Discover expressive colour, graceful silhouettes and considered pieces for every moment."}
+            <p className="mt-7 max-w-lg text-sm leading-7 text-white/85 sm:text-base">
+              {homepageDesign?.heroDescription || "Discover the NOORÉ collection: modern fashion, thoughtful details and timeless pieces for every version of you."}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={heroCampaign?.buttonUrl || homepageDesign?.primaryButtonUrl || "/products?sort=newest"} className="inline-flex min-h-12 items-center justify-center bg-[#D4A07D] px-7 text-[9px] font-bold uppercase tracking-[0.2em] text-[#25271f] transition hover:bg-[#F7F0E8]">
-                {heroCampaign?.buttonText || homepageDesign?.primaryButtonText || "Discover the collection"} <span className="ml-4 text-sm">↗</span>
+              <Link href={homepageDesign?.primaryButtonUrl || "/products?sort=newest"} className="inline-flex min-h-12 items-center justify-center bg-[#535F4C] px-7 text-[9px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#112132]">
+                {homepageDesign?.primaryButtonText || "Discover NOORÉ"} <span className="ml-4 text-sm">↗</span>
               </Link>
-              <Link href="/products?gender=women" className="inline-flex min-h-12 items-center justify-center border border-white/60 px-7 text-[9px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-[#D4A07D] hover:text-[#F0D8C4]">
-                Try the Look
+              <Link href={homepageDesign?.secondaryButtonUrl || "/products?category=Luxury"} className="inline-flex min-h-12 items-center justify-center border border-white/80 bg-black/10 px-7 text-[9px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-[#D4A07D] hover:text-[#F0D8C4]">
+                {homepageDesign?.secondaryButtonText || "The Luxury Edit"}
               </Link>
             </div>
           </div>
-          <div className="flex items-end justify-between border-t border-white/25 pt-5 text-[8px] uppercase tracking-[0.24em] text-white/60 sm:text-[9px]">
+          <div className="flex items-end justify-between border-t border-white/35 pt-5 text-[8px] uppercase tracking-[0.24em] text-white/75 sm:text-[9px]">
             <span>Modern Pakistani fashion</span>
             <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D4A07D]" /> Explore the NOORÉ edit</span>
           </div>
