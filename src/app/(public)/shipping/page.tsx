@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowLeft, MessageCircle, PackageCheck, Truck } from "lucide-react"
 import { SOCIAL_LINKS } from "@/config/social-links"
 import { getPageContent } from "@/lib/site-page-content"
+import { PageSections } from "@/components/content/page-sections"
 
 export const dynamic = "force-dynamic"
 export default async function ShippingPage() {
@@ -20,6 +21,6 @@ export default async function ShippingPage() {
         <article className="rounded-2xl border border-[#D8D5CA] bg-[#535F4C] p-6 sm:p-8"><h2 className="font-editorial text-2xl">Delivery charges</h2><p className="mt-3 text-sm leading-7 text-[#6F756A]">Any standard or express delivery fee applicable to your order is calculated and shown at checkout. Please review the final order summary before placing your order.</p></article>
         <div className="flex flex-col gap-3 rounded-2xl border border-[#D8D5CA] p-6 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-editorial text-xl">Need help with delivery?</h2><p className="mt-1 text-xs text-[#6F756A]">Contact our customer care team with your order number.</p></div><a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#535F4C] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#F7F6F2]"><MessageCircle className="h-4 w-4" /> WhatsApp support</a></div>
       </section>
-    </main>
+    </main><PageSections sections={p.sections}/>
   )
 }
