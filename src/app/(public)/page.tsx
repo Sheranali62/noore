@@ -188,8 +188,8 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* NOORÉ campaign hero */}
-      <section className="relative isolate min-h-[440px] overflow-hidden bg-[#29251f] text-white sm:min-h-[540px] lg:min-h-[620px]">
+      {/* Main seasonal campaign */}
+      <section className="relative isolate min-h-[440px] overflow-hidden bg-[#29251f] text-white sm:min-h-[540px] lg:min-h-[660px]">
         <img
           src="https://pnvsb3xclmprtvkz.public.blob.vercel-storage.com/noore/storefront/1797613895627-d5e3786e-0920-40c9-a463-d4903fd6b643-Burgundy-Couture-Among-Roses-CIOSd027cze7SFaUO0LkfzrvQMGx8R.webp"
           alt="NOORÉ seasonal fashion campaign"
@@ -197,7 +197,7 @@ export default async function HomePage() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
-        <div className="relative mx-auto flex min-h-[440px] max-w-[1600px] items-end px-5 pb-12 sm:min-h-[540px] sm:px-10 sm:pb-16 lg:min-h-[620px] lg:px-16">
+        <div className="relative mx-auto flex min-h-[440px] max-w-[1600px] items-end px-5 pb-12 sm:min-h-[540px] sm:px-10 sm:pb-16 lg:min-h-[660px] lg:px-16">
           <div className="max-w-xl">
             <p className="text-[9px] font-semibold uppercase tracking-[.28em] text-white/80">{homepageDesign?.heroKicker || "THE NEW SEASON · NOORÉ"}</p>
             <h1 className="mt-4 font-editorial text-5xl leading-[.95] sm:text-6xl md:text-7xl">{homepageDesign?.heroHeading || "A season of style."}</h1>
@@ -210,66 +210,63 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Main shopping categories */}
-      <section className="border-b border-[#E9E1D5] bg-white">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 sm:grid-cols-4">
+      {/* Sapphire-style category-led shopping navigation */}
+      <nav aria-label="Shop departments" className="border-b border-[#E9E1D5] bg-white">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-x-7 gap-y-0 overflow-x-auto px-5 py-5 text-center sm:gap-x-12 md:py-6">
           {[
+            { title: "New In", href: "/new-in" },
+            { title: "Accessories", href: "/products?category=Accessories" },
             { title: "Ready to Wear", href: "/products?category=Ready%20to%20Wear" },
             { title: "Unstitched", href: "/products?category=Unstitched" },
             { title: "West", href: "/products?category=Western%20Wear" },
-            { title: "Accessories", href: "/products?category=Accessories" },
+            { title: "Sale", href: "/sale" },
           ].map((item) => (
-            <Link key={item.title} href={item.href} className="border-r border-b border-[#E9E1D5] px-4 py-5 text-center text-[10px] font-semibold uppercase tracking-[.16em] transition hover:bg-[#F8F6F1] sm:py-6">
-              {item.title}<span className="ml-2 text-[#A88A5B]">↗</span>
-            </Link>
+            <Link key={item.title} href={item.href} className="shrink-0 text-[9px] font-semibold uppercase tracking-[.16em] text-[#35332f] transition hover:text-[#A88A5B]">{item.title}</Link>
           ))}
         </div>
-      </section>
+      </nav>
 
-      {/* Trending collection campaigns */}
-      <section className="bg-[#F8F6F1] px-4 py-10 sm:px-6 md:px-8 md:py-14">
+      {/* Four campaign tiles */}
+      <section className="bg-white px-4 py-8 sm:px-6 md:px-8 md:py-12">
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-5 flex items-end justify-between border-b border-[#E9E1D5] pb-4">
+          <div className="mb-5 flex items-end justify-between">
             <div>
-              <p className="text-[9px] uppercase tracking-[.24em] text-[#77736D]">Discover the collection</p>
-              <h2 className="mt-2 font-editorial text-3xl sm:text-4xl">The latest edits</h2>
+              <p className="text-[9px] uppercase tracking-[.24em] text-[#77736D]">The NOORÉ edit</p>
+              <h2 className="mt-2 font-editorial text-3xl sm:text-4xl">Discover the collections</h2>
             </div>
             <Link href="/collections" className="text-[9px] font-semibold uppercase tracking-[.16em] underline underline-offset-4">View all</Link>
           </div>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
             {[
-              { title: "Ready to Wear", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Ready%20to%20Wear" },
-              { title: "Unstitched", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Unstitched" },
-              { title: "Western Edit", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Western%20Wear" },
-              { title: "Accessories", image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Accessories" },
+              { title: "New Season", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100&q=85&auto=format&fit=crop", href: "/new-in" },
+              { title: "Unstitched Edit", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Unstitched" },
+              { title: "The Western Edit", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Western%20Wear" },
+              { title: "Finishing Touches", image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Accessories" },
             ].map((item) => (
               <Link key={item.title} href={item.href} className="group relative isolate overflow-hidden bg-[#E9E1D5] text-white">
-                <div className="aspect-[.82] bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${item.image}')` }} />
+                <div className="aspect-[.78] bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${item.image}')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                 <div className="absolute inset-x-3 bottom-4 sm:inset-x-5 sm:bottom-5">
-                  <h3 className="font-editorial text-2xl sm:text-3xl">{item.title}</h3>
+                  <h3 className="font-editorial text-xl sm:text-2xl">{item.title}</h3>
                   <span className="mt-2 inline-block border-b border-white/80 pb-1 text-[8px] font-semibold uppercase tracking-[.16em]">Shop now</span>
                 </div>
               </Link>
             ))}
           </div>
-          <p className="mt-3 text-[9px] text-[#77736D]">Temporary campaign photographs — replace with official NOORÉ imagery when ready.</p>
+          <p className="mt-3 text-[9px] text-[#77736D]">Campaign photography is illustrative and can be replaced with NOORÉ-owned imagery.</p>
         </div>
       </section>
 
-      {/* New arrivals */}
+      {/* New arrivals product rail */}
       {newProducts.length > 0 && (
-        <section className="bg-[#F8F6F1] py-12 sm:py-16 md:py-24">
+        <section className="bg-[#F8F6F1] py-12 sm:py-16 md:py-20">
           <div className="mx-auto max-w-[1440px] px-3 sm:px-5 md:px-8">
             <div className="flex items-end justify-between gap-6 border-b border-[#E9E1D5] pb-5">
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">{homepageDesign?.arrivalsEyebrow || "Just landed"}</p>
-                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.arrivalsHeading || "New In."}</h2>
-              </div>
-              <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
+              <div><p className="text-[9px] uppercase tracking-[0.32em] text-black/40">Just landed</p><h2 className="mt-2 font-editorial text-4xl leading-none md:text-5xl">New In.</h2></div>
+              <Link href="/new-in" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-x-2.5 gap-y-7 sm:mt-8 sm:gap-x-3 sm:gap-y-9 md:grid-cols-4 md:gap-x-5 md:gap-y-12">
-              {newProducts.slice(0, 6).map((product: any) => (
+            <div className="mt-6 grid grid-cols-2 gap-x-2.5 gap-y-7 sm:grid-cols-4 sm:gap-x-3 md:gap-x-5">
+              {newProducts.slice(0, 8).map((product: any) => (
                 <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />
               ))}
             </div>
@@ -277,94 +274,70 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Full-width story */}
-      <section className="relative min-h-[620px] overflow-hidden bg-[#242424] text-white md:min-h-[760px]">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=2200&auto=format&fit=crop')" }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent" />
-        <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] items-end px-5 pb-12 md:min-h-[760px] md:items-center md:px-8 md:pb-0">
-          <div className="max-w-2xl">
-            <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">{homepageDesign?.luxuryEyebrow || "The luxury edit"}</p>
-            <h2 className="mt-4 font-editorial text-6xl leading-[0.88] md:text-8xl">{homepageDesign?.luxuryHeading || "For evenings that deserve more."}</h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/65">{homepageDesign?.luxuryDescription || "Elevated pieces, occasion silhouettes and considered details designed to make an entrance without asking for attention."}</p>
-            <Link href={homepageDesign?.luxuryButtonUrl || "/products?category=Luxury"} className="mt-7 inline-block border-b border-white/70 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">{homepageDesign?.luxuryButtonText || "Explore the luxury edit"}</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Trending */}
-      {trendingProducts.length > 0 && (
-        <section className="bg-[#F8F6F1] py-16 text-[#242424] md:py-24">
-          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-            <div className="mb-8 flex items-end justify-between gap-5">
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">Loved by our customers</p>
-                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">Trending now.</h2>
-              </div>
-              <Link href="/products?sort=popular" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">Shop trending</Link>
-            </div>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-4 md:gap-x-5">
-              {trendingProducts.slice(0, 4).map((p) => (
-                <ProductCard key={p.id} id={p.id} name={p.name} slug={p.slug} price={p.price} salePrice={p.salePrice} image={p.images[0] || "/placeholder.jpg"} hoverImage={p.images[1]} category={p.category} stock={p.stock} gender={p.gender} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Category strip */}
-      <section className="bg-[#F8F6F1] py-12 text-[#242424] sm:py-16 md:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <div className="flex items-end justify-between gap-5">
-            <div>
-              <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">{homepageDesign?.categoriesEyebrow || "Browse the details"}</p>
-              <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.categoriesHeading || "Shop by category."}</h2>
-            </div>
-            <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
-          </div>
-          <div className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 md:grid-cols-5 md:gap-3">
-            {categories.map((item) => (
-              <Link key={item.name} href={item.href} className="group relative isolate overflow-hidden border border-[#D8C6A5]/35 bg-[#E9E1D5]">
-                <div className="aspect-[0.78] bg-cover bg-center transition duration-[900ms] group-hover:scale-[1.05]" style={{ backgroundImage: `url('${categoryImage(item)}')` }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 text-white md:inset-x-5 md:bottom-5">
-                  <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#A88A5B]">NOORÉ EDIT</p>
-                  <h3 className="font-editorial text-2xl md:text-3xl">{item.name}</h3>
-                  <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-white/70">{item.description}</p>
-                  <span className="mt-2 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#D8C6A5]">Shop →</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Story pair */}
-      <section className="mx-auto max-w-[1440px] px-3 py-12 sm:px-5 sm:py-16 md:px-8 md:py-24">
-        <div className="grid gap-3 md:grid-cols-2">
-          {stories.map((story, index) => (
-            <Link key={story.title} href={story.href} className={`group relative min-h-[560px] overflow-hidden bg-black text-white ${index === 1 ? "md:mt-16" : ""}`}>
-              <div className="absolute inset-0 bg-cover bg-center transition duration-[1000ms] group-hover:scale-[1.04]" style={{ backgroundImage: `url('${mediaImage(media, 'home:story:' + index, story.image)}')` }} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-              <div className="absolute inset-x-6 bottom-7 md:inset-x-8 md:bottom-9">
-                <p className="text-[9px] uppercase tracking-[0.3em] text-white/60">{story.eyebrow}</p>
-                <h2 className="mt-3 max-w-xl font-editorial text-5xl leading-[0.92] md:text-6xl">{story.title}</h2>
-                <p className="mt-4 max-w-md text-sm leading-6 text-white/65">{story.copy}</p>
-                <span className="mt-6 inline-block border-b border-white/70 pb-1 text-[9px] font-semibold uppercase tracking-[0.2em]">Explore story</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* World of inspiration — shoppable editorial looks */}
-      <section className="bg-white py-16 md:py-24">
+      {/* Category tabs and genuine best sellers */}
+      <section className="bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
           <div className="text-center">
-            <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">NOORÉ / STYLE JOURNAL</p>
-            <h2 className="mt-3 font-editorial text-4xl leading-none sm:text-5xl md:text-6xl">World of inspiration.</h2>
-            <p className="mt-4 text-xs uppercase tracking-[0.16em] text-[#77736D]">Click to shop the looks you love.</p>
+            <p className="text-[9px] uppercase tracking-[.28em] text-[#77736D]">The pieces everyone is viewing</p>
+            <h2 className="mt-2 font-editorial text-4xl md:text-5xl">Trending now</h2>
           </div>
-          <div className="mt-9 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-x-7 gap-y-3 border-b border-[#E9E1D5] pb-4 text-[9px] font-semibold uppercase tracking-[.15em]">
+            {[
+              ["Ready to Wear", "/products?category=Ready%20to%20Wear"],
+              ["Unstitched", "/products?category=Unstitched"],
+              ["West", "/products?category=Western%20Wear"],
+              ["Combo Picks", "/products?collection=Combo%20Picks"],
+            ].map(([label, href]) => <Link key={label} href={href} className="transition hover:text-[#A88A5B]">{label}</Link>)}
+          </div>
+          {trendingProducts.length > 0 ? (
+            <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-4 md:gap-x-5">
+              {trendingProducts.slice(0, 8).map((product: any) => (
+                <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />
+              ))}
+            </div>
+          ) : (
+            <p className="py-12 text-center text-sm text-[#77736D]">New collection pieces will appear here as soon as products are added to the NOORÉ catalogue.</p>
+          )}
+        </div>
+      </section>
+
+      {/* Category-led product discovery */}
+      <section className="bg-[#F8F6F1] py-12 md:py-16">
+        <div className="mx-auto max-w-[1440px] space-y-12 px-4 sm:px-6 md:px-8">
+          {[
+            { name: "Ready to Wear", href: "/products?category=Ready%20to%20Wear" },
+            { name: "Unstitched", href: "/products?category=Unstitched" },
+            { name: "West", href: "/products?category=Western%20Wear" },
+            { name: "Combo Picks", href: "/products?collection=Combo%20Picks" },
+          ].map((group) => {
+            const matching = newProducts.filter((product: any) => {
+              const category = String(product.category || "").toLowerCase()
+              return group.name === "West" ? category.includes("western") || category === "west" : group.name === "Combo Picks" ? String(product.collection || "").toLowerCase() === "combo picks" : category === group.name.toLowerCase()
+            }).slice(0, 4)
+            if (!matching.length) return null
+            return (
+              <div key={group.name}>
+                <div className="mb-5 flex items-end justify-between border-b border-[#E9E1D5] pb-4">
+                  <h2 className="font-editorial text-3xl md:text-4xl">{group.name}</h2>
+                  <Link href={group.href} className="text-[9px] font-semibold uppercase tracking-[.16em] underline underline-offset-4">Shop all</Link>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5">
+                  {matching.map((product: any) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />)}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Brand journal / inspiration */}
+      <section className="bg-white py-14 md:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
+          <div className="mb-8 text-center">
+            <p className="text-[9px] uppercase tracking-[.3em] text-[#77736D]">NOORÉ / STYLE JOURNAL</p>
+            <h2 className="mt-3 font-editorial text-4xl md:text-5xl">World of inspiration.</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
             {[
               { title: "The modern muse", tag: "Ready to wear", href: "/products?category=Ready%20to%20Wear", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000&auto=format&fit=crop" },
               { title: "A softer statement", tag: "Unstitched", href: "/products?category=Unstitched", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1000&auto=format&fit=crop" },
@@ -376,8 +349,8 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <div className="absolute inset-x-3 bottom-4 sm:inset-x-5 sm:bottom-6">
                   <p className="text-[8px] uppercase tracking-[0.2em] text-white/70">{look.tag}</p>
-                  <h3 className="mt-2 font-editorial text-xl leading-tight sm:text-2xl md:text-3xl">{look.title}</h3>
-                  <span className="mt-3 inline-block border-b border-white/70 pb-1 text-[8px] font-semibold uppercase tracking-[0.2em]">Shop this look</span>
+                  <h3 className="mt-2 font-editorial text-xl leading-tight sm:text-2xl">{look.title}</h3>
+                  <span className="mt-3 inline-block border-b border-white/70 pb-1 text-[8px] font-semibold uppercase tracking-[0.2em]">Explore</span>
                 </div>
               </Link>
             ))}
@@ -385,65 +358,35 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Limited + sale */}
-      {(limitedProducts.length > 0 || saleProducts.length > 0) && (
-        <section className="border-y border-black/5 bg-white py-16 md:py-24">
-          <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-            <div className="grid gap-14 lg:grid-cols-2">
-              {limitedProducts.length > 0 && (
-                <div>
-                  <div className="mb-7 flex items-end justify-between gap-4 border-b border-black/[0.08] pb-5">
-                    <div><p className="text-[9px] uppercase tracking-[0.3em] text-black/40">Limited quantities</p><h2 className="mt-2 font-editorial text-4xl md:text-5xl">Almost gone.</h2></div>
-                    <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">View all</Link>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 md:gap-5">
-                    {limitedProducts.map((product: any) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />)}
-                  </div>
-                </div>
-              )}
-
-              {saleProducts.length > 0 && (
-                <div>
-                  <div className="mb-7 flex items-end justify-between gap-4 border-b border-black/[0.08] pb-5">
-                    <div><p className="text-[9px] uppercase tracking-[0.3em] text-black/40">The price edit</p><h2 className="mt-2 font-editorial text-4xl md:text-5xl">Selected on sale.</h2></div>
-                    <Link href="/products?sale=1" className="text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">Shop sale</Link>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 md:gap-5">
-                    {saleProducts.map((product: any) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />)}
-                  </div>
-                </div>
-              )}
+      {/* Real sale products only */}
+      {saleProducts.length > 0 && (
+        <section className="bg-[#F8F6F1] py-12 md:py-16">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
+            <div className="mb-6 flex items-end justify-between border-b border-[#E9E1D5] pb-4">
+              <div><p className="text-[9px] uppercase tracking-[.25em] text-[#77736D]">Selected pieces</p><h2 className="mt-2 font-editorial text-4xl">Sale edit</h2></div>
+              <Link href="/sale" className="text-[9px] font-semibold uppercase tracking-[.16em] underline underline-offset-4">Shop sale</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5">
+              {saleProducts.slice(0, 4).map((product: any) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* Journal — latest published stories */}
       {journalPosts.length > 0 && (
-        <section className="bg-[#F8F6F1] py-16 md:py-24">
+        <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-[1440px] px-5 md:px-8">
             <div className="flex items-end justify-between gap-5">
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.32em] text-black/40">{homepageDesign?.journalEyebrow || "From the journal"}</p>
-                <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.journalHeading || "Notes on style."}</h2>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-black/55">Ideas, inspiration and thoughtful notes from the world of NOORÉ.</p>
-              </div>
-              <Link href="/blog" className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">Read all</Link>
+              <div><p className="text-[9px] uppercase tracking-[.28em] text-[#77736D]">From NOORÉ</p><h2 className="mt-2 font-editorial text-4xl md:text-5xl">Notes on style.</h2></div>
+              <Link href="/blog" className="text-[9px] font-semibold uppercase tracking-[.16em] underline underline-offset-4">Read all</Link>
             </div>
-            <div className="mt-9 grid gap-8 md:grid-cols-3">
+            <div className="mt-8 grid gap-7 md:grid-cols-3">
               {journalPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.slug}`} className="group block min-w-0">
-                  <div className="aspect-[1.15] overflow-hidden bg-[#ded5ca]">
-                    {post.image ? (
-                      <img src={post.image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition duration-[900ms] group-hover:scale-[1.04]" />
-                    ) : (
-                      <div className="grid h-full w-full place-items-center font-editorial text-3xl text-[#7D806A]">NOORÉ</div>
-                    )}
-                  </div>
-                  <p className="mt-5 text-[8px] font-semibold uppercase tracking-[0.22em] text-black/45">{post.category || "NOORÉ Journal"}{post.publishedAt ? ` · ${new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short", year: "numeric" }).format(post.publishedAt)}` : ""}</p>
-                  <h3 className="mt-2 font-editorial text-3xl leading-tight transition group-hover:text-[#A88A5B] md:text-4xl">{post.title}</h3>
-                  {post.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-6 text-black/55">{post.excerpt}</p>}
-                  <span className="mt-4 inline-block text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">Read story →</span>
+                  <div className="aspect-[1.15] overflow-hidden bg-[#ded5ca]">{post.image ? <img src={post.image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="grid h-full w-full place-items-center font-editorial text-3xl text-[#7D806A]">NOORÉ</div>}</div>
+                  <p className="mt-4 text-[8px] font-semibold uppercase tracking-[.2em] text-black/45">{post.category || "NOORÉ Journal"}</p>
+                  <h3 className="mt-2 font-editorial text-2xl">{post.title}</h3>
+                  {post.excerpt && <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#77736D]">{post.excerpt}</p>}
                 </Link>
               ))}
             </div>
@@ -451,15 +394,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Newsletter />
-
-      {/* Philosophy */}
-      <section className="bg-[#242424] px-5 py-24 text-white md:py-32">
-        <p className="text-[9px] uppercase tracking-[0.35em] text-white/45">{homepageDesign?.brandEyebrow || "The NOORÉ philosophy"}</p>
-        <h2 className="mx-auto mt-6 max-w-5xl font-editorial text-5xl leading-[0.92] md:text-7xl">{homepageDesign?.brandHeading || "Designed in Pakistan. Made for everywhere."}</h2>
-        <p className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-white/55">{homepageDesign?.brandDescription || "Heritage, modern silhouettes and thoughtful details — brought together for pieces that feel relevant today and beautiful for years to come."}</p>
-        <Link href={homepageDesign?.brandButtonUrl || "/products"} className="mt-8 inline-block border-b border-white/60 pb-1 text-[9px] font-semibold uppercase tracking-[0.22em]">{homepageDesign?.brandButtonText || "Discover NOORÉ"}</Link>
+      <section className="bg-[#242424] px-5 py-12 text-center text-white md:py-16">
+        <p className="text-[9px] uppercase tracking-[.3em] text-white/55">NOORÉ</p>
+        <h2 className="mt-3 font-editorial text-3xl md:text-4xl">Elegance in Every Detail.</h2>
+        <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-white/65">Thoughtful design, timeless style and pieces made to become part of your story.</p>
+        <Link href="/products" className="mt-6 inline-block border-b border-white/70 pb-1 text-[9px] font-semibold uppercase tracking-[.18em]">Explore the collection</Link>
       </section>
+      <div className="bg-white"><Newsletter /></div>
     </main>
   )
 }
