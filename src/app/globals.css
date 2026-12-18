@@ -1985,3 +1985,89 @@ html.dark .noore-sage-theme select {
     color: var(--noore-mobile-button-text) !important;
   }
 }
+
+
+/* NOORE Studio theme bridge: cover legacy arbitrary Tailwind color utilities
+   used by public storefront routes. Admin routes are outside this wrapper. */
+.noore-global-design #main-content [class*="bg-[#F7F6F2]"],
+.noore-global-design #main-content [class*="bg-[#f7f6f2]"],
+.noore-global-design #main-content [class*="bg-[#F5F0E7]"] {
+  background-color: var(--noore-site-bg) !important;
+}
+.noore-global-design #main-content [class*="bg-[#FFFFFF]"],
+.noore-global-design #main-content [class*="bg-[#ffffff]"],
+.noore-global-design #main-content [class*="bg-white"] {
+  background-color: var(--noore-site-surface) !important;
+}
+.noore-global-design #main-content [class*="bg-[#535F4C]"],
+.noore-global-design #main-content [class*="bg-[#465340]"],
+.noore-global-design #main-content [class*="bg-[#24251f]"],
+.noore-global-design #main-content [class*="bg-[#211b1d]"],
+.noore-global-design #main-content [class*="bg-[#171315]"] {
+  background-color: var(--noore-site-accent) !important;
+}
+.noore-global-design #main-content [class*="text-[#333A30]"],
+.noore-global-design #main-content [class*="text-[#343A30]"],
+.noore-global-design #main-content [class*="text-[#30352E]"],
+.noore-global-design #main-content [class*="text-charcoal"],
+.noore-global-design #main-content [class*="text-black"] {
+  color: var(--noore-site-text) !important;
+}
+.noore-global-design #main-content [class*="text-[#535F4C]"],
+.noore-global-design #main-content [class*="text-[#465340]"] {
+  color: var(--noore-site-accent) !important;
+}
+.noore-global-design #main-content [class*="border-[#D8D5CA]"],
+.noore-global-design #main-content [class*="border-[#D8D8CB]"],
+.noore-global-design #main-content [class*="border-[#D4A07D]"],
+.noore-global-design #main-content [class*="border-[#B8AA91]"] {
+  border-color: var(--noore-site-border) !important;
+}
+.noore-global-design #main-content [class*="bg-[#D4A07D]"],
+.noore-global-design #main-content [class*="bg-[#535F4C]"].noore-theme-button,
+.noore-global-design #main-content a[class*="bg-[#535F4C]"],
+.noore-global-design #main-content button[class*="bg-[#535F4C]"],
+.noore-global-design #main-content a[class*="bg-[#465340]"],
+.noore-global-design #main-content button[class*="bg-[#465340]"] {
+  background-color: var(--noore-site-button) !important;
+  border-color: var(--noore-site-button) !important;
+  color: var(--noore-site-button-text) !important;
+}
+/* Preserve readable foregrounds on the intentionally dark editorial hero panels. */
+.noore-global-design #main-content [class*="bg-[#535F4C]"] [class*="text-white"],
+.noore-global-design #main-content [class*="bg-[#535F4C]"] [class*="text-[#F7F6F2]"],
+.noore-global-design #main-content [class*="bg-[#465340]"] [class*="text-white"],
+.noore-global-design #main-content [class*="bg-[#465340]"] [class*="text-[#F7F6F2]"],
+.noore-global-design #main-content [class*="bg-[#211b1d]"] [class*="text-white"],
+.noore-global-design #main-content [class*="bg-[#211b1d]"] [class*="text-[#f5f0e7]"] {
+  color: var(--noore-site-button-text) !important;
+}
+@media (max-width: 767px) {
+  .noore-global-design #main-content [class*="bg-[#F7F6F2]"],
+  .noore-global-design #main-content [class*="bg-[#f7f6f2]"] {
+    background-color: var(--noore-mobile-bg) !important;
+  }
+  .noore-global-design #main-content [class*="bg-[#535F4C]"],
+  .noore-global-design #main-content [class*="bg-[#465340]"],
+  .noore-global-design #main-content [class*="bg-[#24251f]"],
+  .noore-global-design #main-content [class*="bg-[#211b1d]"],
+  .noore-global-design #main-content [class*="bg-[#171315]"] {
+    background-color: var(--noore-mobile-accent) !important;
+  }
+  .noore-global-design #main-content [class*="text-[#333A30]"],
+  .noore-global-design #main-content [class*="text-[#343A30]"],
+  .noore-global-design #main-content [class*="text-[#30352E]"],
+  .noore-global-design #main-content [class*="text-charcoal"],
+  .noore-global-design #main-content [class*="text-black"] {
+    color: var(--noore-mobile-text) !important;
+  }
+  .noore-global-design #main-content [class*="bg-[#D4A07D]"],
+  .noore-global-design #main-content a[class*="bg-[#535F4C]"],
+  .noore-global-design #main-content button[class*="bg-[#535F4C]"],
+  .noore-global-design #main-content a[class*="bg-[#465340]"],
+  .noore-global-design #main-content button[class*="bg-[#465340]"] {
+    background-color: var(--noore-mobile-button) !important;
+    border-color: var(--noore-mobile-button) !important;
+    color: var(--noore-mobile-button-text) !important;
+  }
+}
