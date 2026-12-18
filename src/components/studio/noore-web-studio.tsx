@@ -254,6 +254,7 @@ export default function NooreWebStudio() {
             <p className="mt-2 text-xs leading-5 text-white/50">Your existing storefront remains the source of truth. Studio edits the current homepage design settings.</p>
           </div>
           <Link href="/admin" className="mt-5 hidden items-center gap-2 px-3 text-xs text-white/40 hover:text-[#e8c98e] lg:flex">← Back to admin</Link>
+          <Link href="/admin/page-content" className="mt-3 hidden items-center gap-2 px-3 text-xs text-white/40 hover:text-[#e8c98e] lg:flex">Edit individual page content <ArrowUpRight className="h-3 w-3" /></Link>
         </aside>
 
         <section className="border-b border-white/10 bg-[#10100f] p-4 sm:p-6 lg:min-h-[calc(100vh-76px)] lg:border-b-0 lg:border-r lg:p-5">
