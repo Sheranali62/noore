@@ -78,12 +78,12 @@ export type HomepageDesign = {
   newsletterButtonUrl: string
 }
 export const DEFAULT_MOBILE_HOMEPAGE_DESIGN: MobileHomepageDesign = {
-  backgroundColor: "#242424",
+  backgroundColor: "#F8F6F1",
   textColor: "#242424",
   accentColor: "#D8C6A5",
-  buttonColor: "#D8C6A5",
-  buttonTextColor: "#242424",
-  headerColor: "#242424",
+  buttonColor: "#242424",
+  buttonTextColor: "#FFFFFF",
+  headerColor: "#F8F6F1",
   headerTextColor: "#242424",
   footerColor: "#242424",
   footerTextColor: "#F8F6F1",
@@ -98,7 +98,7 @@ export const DEFAULT_HOMEPAGE_DESIGN: HomepageDesign = {
   mobileDesign: DEFAULT_MOBILE_HOMEPAGE_DESIGN,
   backgroundColor: "#F8F6F1",
   textColor: "#242424",
-  accentColor: "#242424",
+  accentColor: "#D8C6A5",
   buttonColor: "#242424",
   buttonTextColor: "#FFFFFF",
   surfaceColor: "#FFFFFF",
