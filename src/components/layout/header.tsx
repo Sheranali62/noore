@@ -832,7 +832,7 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#E9E1D5]/30 bg-[#242424] text-[#242424]"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#E9E1D5]/30 bg-[#242424] text-white"
                 aria-label="Close navigation menu"
               >
                 <X
