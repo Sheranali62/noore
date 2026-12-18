@@ -8,6 +8,7 @@ const MAX_BYTES = 8 * 1024 * 1024
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"])
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Image uploads are disabled in preview deployments. Upload approved images from the production admin." }, { status: 409 })
   const auth = await requireAdmin(["SUPER_ADMIN", "ADMIN", "CONTENT_MANAGER"])
   if (!auth.session) return auth.response
 
