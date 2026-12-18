@@ -204,11 +204,11 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
         <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] flex-col justify-between px-5 py-8 sm:min-h-[720px] sm:px-8 sm:py-10 lg:min-h-[820px] lg:px-16 lg:py-14">
           <div className="flex items-center justify-between gap-4 text-[8px] font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-[9px]">
-            <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D4A07D]" /> NOORÉ / THE NEW SEASON</span>
+            <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D8C6A5]" /> NOORÉ / THE NEW SEASON</span>
             <span className="hidden sm:block">Designed in Pakistan</span>
           </div>
           <div className="max-w-3xl py-16 sm:py-20">
-            <p className="font-serif text-base italic text-[#F0D8C4] sm:text-xl">
+            <p className="font-serif text-base italic text-[#E8DCC5] sm:text-xl">
               {homepageDesign?.heroKicker || "Elegance in Every Detail"}
             </p>
             <h1 className="mt-5 max-w-4xl font-editorial text-[3.7rem] font-medium leading-[0.86] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[8.5rem]">
@@ -221,14 +221,14 @@ export default async function HomePage() {
               <Link href={homepageDesign?.primaryButtonUrl || "/products?sort=newest"} className="inline-flex min-h-12 items-center justify-center bg-[#242424] px-7 text-[9px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#112132]">
                 {homepageDesign?.primaryButtonText || "Discover NOORÉ"} <span className="ml-4 text-sm">↗</span>
               </Link>
-              <Link href={homepageDesign?.secondaryButtonUrl || "/products?category=Luxury"} className="inline-flex min-h-12 items-center justify-center border border-white/80 bg-black/10 px-7 text-[9px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-[#D4A07D] hover:text-[#F0D8C4]">
+              <Link href={homepageDesign?.secondaryButtonUrl || "/products?category=Luxury"} className="inline-flex min-h-12 items-center justify-center border border-white/80 bg-black/10 px-7 text-[9px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-[#D4A07D] hover:text-[#E8DCC5]">
                 {homepageDesign?.secondaryButtonText || "The Luxury Edit"}
               </Link>
             </div>
           </div>
           <div className="flex items-end justify-between border-t border-white/35 pt-5 text-[8px] uppercase tracking-[0.24em] text-white/75 sm:text-[9px]">
             <span>Modern Pakistani fashion</span>
-            <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D4A07D]" /> Explore the NOORÉ edit</span>
+            <span className="flex items-center gap-3"><span className="h-px w-8 bg-[#D8C6A5]" /> Explore the NOORÉ edit</span>
           </div>
         </div>
       </section>
@@ -289,7 +289,7 @@ export default async function HomePage() {
 
       {/* New arrivals */}
       {newProducts.length > 0 && (
-        <section className="bg-[#F7F6F2] py-12 sm:py-16 md:py-24">
+        <section className="bg-[#F8F6F1] py-12 sm:py-16 md:py-24">
           <div className="mx-auto max-w-[1440px] px-3 sm:px-5 md:px-8">
             <div className="flex items-end justify-between gap-6 border-b border-[#E9E1D5] pb-5">
               <div>
@@ -346,21 +346,21 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <div className="flex items-end justify-between gap-5">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.32em] text-white/40">{homepageDesign?.categoriesEyebrow || "Browse the details"}</p>
+              <p className="text-[9px] uppercase tracking-[0.32em] text-[#77736D]">{homepageDesign?.categoriesEyebrow || "Browse the details"}</p>
               <h2 className="mt-2 font-editorial text-5xl leading-none md:text-6xl">{homepageDesign?.categoriesHeading || "Shop by category."}</h2>
             </div>
             <Link href="/products" className="text-[9px] font-semibold uppercase tracking-[0.2em] underline underline-offset-4">View all</Link>
           </div>
           <div className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 md:grid-cols-5 md:gap-3">
             {categories.map((item) => (
-              <Link key={item.name} href={item.href} className="group relative isolate overflow-hidden border border-[#D4A07D]/15 bg-[#E9E1D5]">
+              <Link key={item.name} href={item.href} className="group relative isolate overflow-hidden border border-[#D8C6A5]/35 bg-[#E9E1D5]">
                 <div className="aspect-[0.78] bg-cover bg-center transition duration-[900ms] group-hover:scale-[1.05]" style={{ backgroundImage: `url('${categoryImage(item)}')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 text-white md:inset-x-5 md:bottom-5">
                   <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#A88A5B]">NOORÉ EDIT</p>
                   <h3 className="font-editorial text-2xl md:text-3xl">{item.name}</h3>
                   <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-white/70">{item.description}</p>
-                  <span className="mt-2 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#f0d8a8]">Shop →</span>
+                  <span className="mt-2 block text-[8px] font-semibold uppercase tracking-[0.18em] text-[#D8C6A5]">Shop →</span>
                 </div>
               </Link>
             ))}
@@ -421,7 +421,7 @@ export default async function HomePage() {
 
       {/* Journal — latest published stories */}
       {journalPosts.length > 0 && (
-        <section className="bg-[#F7F6F2] py-16 md:py-24">
+        <section className="bg-[#F8F6F1] py-16 md:py-24">
           <div className="mx-auto max-w-[1440px] px-5 md:px-8">
             <div className="flex items-end justify-between gap-5">
               <div>
@@ -442,7 +442,7 @@ export default async function HomePage() {
                     )}
                   </div>
                   <p className="mt-5 text-[8px] font-semibold uppercase tracking-[0.22em] text-black/45">{post.category || "NOORÉ Journal"}{post.publishedAt ? ` · ${new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short", year: "numeric" }).format(post.publishedAt)}` : ""}</p>
-                  <h3 className="mt-2 font-editorial text-3xl leading-tight transition group-hover:text-[#535F4C] md:text-4xl">{post.title}</h3>
+                  <h3 className="mt-2 font-editorial text-3xl leading-tight transition group-hover:text-[#A88A5B] md:text-4xl">{post.title}</h3>
                   {post.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-6 text-black/55">{post.excerpt}</p>}
                   <span className="mt-4 inline-block text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">Read story →</span>
                 </Link>
