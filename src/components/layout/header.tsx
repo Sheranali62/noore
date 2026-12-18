@@ -299,6 +299,15 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
     }
   }, [query, searchOpen])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [mobileOpen])
+
   const saveRecent = (term: string) => {
     const value = term.trim()
 
