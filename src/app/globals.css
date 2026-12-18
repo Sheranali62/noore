@@ -2071,3 +2071,83 @@ html.dark .noore-sage-theme select {
     color: var(--noore-mobile-button-text) !important;
   }
 }
+
+
+/* ================================================================
+   NOORE LUXURY STOREFRONT — editorial finish across every public route
+   Uses the saved Desktop / Mobile Studio tokens; commerce behaviour
+   and route-specific components remain untouched.
+================================================================ */
+.noore-global-design {
+  --noore-luxury-champagne: #D8C6A5;
+  --noore-luxury-ivory: #F8F6F1;
+  --noore-luxury-charcoal: #242424;
+  background: var(--noore-site-bg, var(--noore-luxury-ivory));
+  color: var(--noore-site-text, var(--noore-luxury-charcoal));
+}
+.noore-global-design header.sticky {
+  border-bottom: 1px solid var(--noore-site-border, #E9E1D5);
+  backdrop-filter: blur(16px);
+}
+.noore-global-design header.sticky .nav-link {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  letter-spacing: .16em;
+  transition: color .2s ease;
+}
+.noore-global-design header.sticky .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 3px;
+  height: 1px;
+  background: var(--noore-site-accent, #D8C6A5);
+  transition: right .25s ease;
+}
+.noore-global-design header.sticky .nav-link:hover::after,
+.noore-global-design header.sticky .nav-link:focus-visible::after {
+  right: 0;
+}
+.noore-global-design #main-content .product-card,
+.noore-global-design #main-content .noore-product-card {
+  background: var(--noore-site-surface, #FFFFFF);
+  border-color: var(--noore-site-border, #E9E1D5);
+}
+.noore-global-design #main-content .product-card img,
+.noore-global-design #main-content .noore-product-card img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.noore-global-design #main-content .product-card:hover img,
+.noore-global-design #main-content .noore-product-card:hover img {
+  transform: scale(1.035);
+}
+.noore-global-design #main-content button,
+.noore-global-design #main-content a {
+  -webkit-tap-highlight-color: transparent;
+}
+.noore-global-design #main-content input:focus,
+.noore-global-design #main-content textarea:focus,
+.noore-global-design #main-content select:focus {
+  outline: 1px solid var(--noore-site-accent, #D8C6A5);
+  outline-offset: 1px;
+}
+.noore-global-design #main-content section {
+  scroll-margin-top: 120px;
+}
+.noore-global-design #main-content .font-editorial,
+.noore-global-design #main-content h1,
+.noore-global-design #main-content h2,
+.noore-global-design #main-content h3 {
+  letter-spacing: -.025em;
+}
+@media (max-width: 767px) {
+  .noore-global-design header.sticky {
+    border-bottom-color: var(--noore-mobile-accent, #D8C6A5);
+  }
+  .noore-global-design #main-content section {
+    scroll-margin-top: 76px;
+  }
+}
