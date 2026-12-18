@@ -25,6 +25,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   const [showTop, setShowTop] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const { toggleCart } = useCart()
+  const isHomePage = pathname === "/"
 
   useEffect(() => {
     try {
@@ -116,9 +117,9 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   }, [pathname, router])
 
   return <div className="noore-sage-theme noore-global-design" style={{ "--noore-site-bg": siteDesign.backgroundColor || "#F7F6F2", "--noore-site-text": siteDesign.textColor || "#30352E", "--noore-site-accent": siteDesign.accentColor || "#535F4C", "--noore-site-surface": siteDesign.surfaceColor || "#FFFFFF", "--noore-site-muted": siteDesign.mutedTextColor || "#77786F", "--noore-site-border": siteDesign.borderColor || "#DEDCD3", "--noore-site-header": siteDesign.headerColor || "#F7F6F2", "--noore-site-header-text": siteDesign.headerTextColor || "#30352E", "--noore-site-footer": siteDesign.footerColor || "#535F4C", "--noore-site-footer-text": siteDesign.footerTextColor || "#F7F6F2", "--noore-site-announcement": siteDesign.announcementColor || "#535F4C", "--noore-site-announcement-text": siteDesign.announcementTextColor || "#FFFFFF", "--noore-site-body-font": siteDesign.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif", "--noore-site-heading-font": siteDesign.headingFont === "sans" ? "Arial, sans-serif" : "Georgia, serif", "--noore-mobile-bg": siteDesign.mobileDesign?.backgroundColor || "#535F4C", "--noore-mobile-text": siteDesign.mobileDesign?.textColor || "#F5F0E7", "--noore-mobile-accent": siteDesign.mobileDesign?.accentColor || "#D4A07D", "--noore-mobile-button": siteDesign.mobileDesign?.buttonColor || "#D4A07D", "--noore-mobile-button-text": siteDesign.mobileDesign?.buttonTextColor || "#535F4C", "--noore-mobile-header": siteDesign.mobileDesign?.headerColor || "#535F4C", "--noore-mobile-header-text": siteDesign.mobileDesign?.headerTextColor || "#F5F0E7", "--noore-mobile-footer": siteDesign.mobileDesign?.footerColor || "#535F4C", "--noore-mobile-footer-text": siteDesign.mobileDesign?.footerTextColor || "#F7F6F2", "--noore-mobile-body-font": siteDesign.mobileDesign?.bodyFont === "serif" ? "Georgia, serif" : "Arial, sans-serif", "--noore-mobile-heading-font": siteDesign.mobileDesign?.headingFont === "sans" ? "Arial, sans-serif" : "Georgia, serif", "--noore-mobile-heading-size": siteDesign.mobileDesign?.headingSize === "compact" ? "2rem" : siteDesign.mobileDesign?.headingSize === "large" ? "3rem" : "2.45rem", "--noore-mobile-text-align": siteDesign.mobileDesign?.textAlign === "center" ? "center" : "left", ...(siteDesign.mobileDesign?.heroImage ? { "--noore-mobile-hero-image": `url("${siteDesign.mobileDesign.heroImage}")` } : {})} as React.CSSProperties}>
-    <Header scrolled={scrolled} />
-    <StudioNavigationBar />
-    {announcementVisible && (
+    {!isHomePage && <Header scrolled={scrolled} />}
+    {!isHomePage && <StudioNavigationBar />}
+    {!isHomePage && announcementVisible && (
       <div className="noore-global-announcement relative z-40 border-b border-[#D4A07D]/20 bg-[#535F4C] text-[#f8eee5]">
         <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-center gap-3 px-10 py-2 text-center">
           <Truck className="h-3.5 w-3.5 shrink-0 text-[#D4A07D]" />
@@ -135,12 +136,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         </div>
       </div>
     )}
-    <div className="fixed left-0 right-0 top-[68px] z-[55] h-px bg-black/5">
+    {!isHomePage && <div className="fixed left-0 right-0 top-[68px] z-[55] h-px bg-black/5">
       <div className="h-full origin-left bg-[#D4A07D] transition-[width] duration-100" style={{ width: `${scrollProgress}%` }} />
-    </div>
+    </div>}
     <InterestTracker />
     <main id="main-content">{children}</main>
-    <footer className="noore-global-footer border-t border-[#D4A07D]/20 bg-[#535F4C] text-[#e9e1d8]">
+    {!isHomePage && <footer className="noore-global-footer border-t border-[#D4A07D]/20 bg-[#535F4C] text-[#e9e1d8]">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr_1.15fr] lg:gap-10">
         <div>
           <Link href="/" aria-label={`${siteName} home`} className="inline-flex items-center gap-2 font-editorial text-3xl font-semibold tracking-[.08em] text-[#F7F6F2]">
@@ -194,11 +195,11 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span>Designed with intention</span><span className="text-[#D4A07D]">✦</span><span>Cash on Delivery · Pakistan</span></span>
         </div>
       </div>
-    </footer>
-    <CartDrawer />
-    <WhatsAppButton />
+    </footer>}
+    {!isHomePage && <CartDrawer />}
+    {!isHomePage && <WhatsAppButton />}
 
-    {showTop && (
+    {!isHomePage && showTop && (
       <button
         type="button"
         onClick={scrollToTop}
@@ -209,7 +210,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </button>
     )}
 
-    {!announcementVisible && (
+    {!isHomePage && !announcementVisible && (
       <button type="button" onClick={restoreAnnouncement} className="fixed bottom-6 left-4 z-[75] hidden items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3 py-2 text-[8px] font-bold uppercase tracking-[.16em] text-charcoal shadow-lg backdrop-blur-xl sm:flex">
         <Sparkles className="h-3 w-3" /> Offers
       </button>
