@@ -189,22 +189,17 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* NOORÉ — Elegance in Every Thread campaign hero */}
-      <section className="relative w-full overflow-hidden bg-[#9A6C50]">
+      {/* NOORÉ campaign artwork — all headline and CTA typography are baked into the image.
+          Keep this as a single image to prevent the overlapping campaign copy seen previously. */}
+      <section className="w-full overflow-hidden bg-[#9A6C50]">
         <img
-          src="https://raw.githubusercontent.com/Sheranali62/noore/main/public/Noor%C3%A9_%20Elegance%20in%20Every%20Thread.png"
+          src="/Nooré_%20Elegance%20in%20Every%20Thread.png"
           alt="NOORÉ — Elegance in Every Thread. Premium Pakistani fashion campaign featuring an embroidered burgundy outfit."
           fetchPriority="high"
           decoding="async"
           className="block h-auto w-full"
+          style={{ objectFit: "contain" }}
         />
-        <Link
-          href="/products?sort=newest"
-          aria-label="Shop the NOORÉ collection"
-          className="absolute bottom-[10%] left-[5.5%] z-10 inline-flex min-h-11 items-center justify-center rounded-full border border-white/90 bg-[#8A5D43]/15 px-6 text-sm font-medium text-white shadow-sm backdrop-blur-[2px] transition hover:bg-white hover:text-[#704832] sm:px-8 sm:text-base"
-        >
-          Shop The Collection <span className="ml-3 text-lg" aria-hidden="true">→</span>
-        </Link>
       </section>
 
       <section className="grid grid-cols-2 border-b border-[#D4A07D]/25 bg-[#535F4C] text-[#F7F6F2] sm:grid-cols-4">
