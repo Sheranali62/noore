@@ -177,7 +177,6 @@ export default async function HomePage() {
 
   return (
     <main className="overflow-hidden bg-[#535F4C] text-[#f5f0e7]">
-}
 
       {/* Full-screen NOORÉ campaign artwork. The transparent link hotspot makes the
           printed "Shop The Collection" CTA clickable without adding duplicate text. */}
