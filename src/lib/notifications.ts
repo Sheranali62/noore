@@ -23,7 +23,7 @@ function emailConfig() {
   return {
     key: process.env.RESEND_API_KEY,
     from: process.env.EMAIL_FROM,
-    site: (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://noore-nine.vercel.app").replace(/\/$/, ""),
+    site: (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://noore-garmentsloop-source.vercel.app").replace(/\/$/, ""),
   }
 }
 
