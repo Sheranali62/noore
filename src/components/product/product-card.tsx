@@ -105,7 +105,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
           <div className="min-w-0">
             <p className="text-[8px] uppercase tracking-[0.16em] text-secondary sm:text-[9px] sm:tracking-[0.2em]">{category}</p>
             <button type="button" onClick={() => setQuickViewOpen(true)} className="mt-1 block text-left">
-              <h3 className="line-clamp-2 text-xs font-medium leading-5 tracking-wide text-charcoal transition sm:text-sm group-hover:text-[#9B8056] group-hover:underline group-hover:underline-offset-4">{name}</h3>
+              <h3 className="noore-product-name line-clamp-2 text-sm font-semibold leading-snug tracking-normal text-[#242424] sm:text-sm">{name}</h3>
             </button>
           </div>
           <button type="button" onClick={() => setQuickViewOpen(true)} aria-label={`Quick view ${name}`} className="mt-1 shrink-0 opacity-40 transition group-hover:opacity-100">
