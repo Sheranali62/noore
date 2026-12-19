@@ -12,16 +12,7 @@ type Variant = {
   images: string[]
 }
 
-const MAX_IMAGE_SIZE = 3 * 1024 * 1024
-
-function fileToDataUrl(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Unable to read image"))
-    reader.onerror = () => reject(new Error(`Unable to read ${file.name}`))
-    reader.readAsDataURL(file)
-  })
-}
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024
 
 export default function ProductVariantsForm({ value, onChange }: { value: Variant[]; onChange: (value: Variant[]) => void }) {
   const [uploading, setUploading] = useState<Record<number, boolean>>({})
@@ -46,13 +37,22 @@ export default function ProductVariantsForm({ value, onChange }: { value: Varian
           return false
         }
         if (file.size > MAX_IMAGE_SIZE) {
-          alert(`${file.name} is larger than 3 MB.`)
+          alert(`${file.name} is larger than 8 MB.`)
           return false
         }
         return true
       })
 
-      const urls = await Promise.all(valid.map(fileToDataUrl))
+      const urls: string[] = []
+      for (const file of valid) {
+        const body = new FormData()
+        body.set("file", file)
+        const response = await fetch("/api/admin/images/upload", { method: "POST", body, credentials: "include" })
+        const data = await response.json().catch(() => null)
+        if (!response.ok) throw new Error(data?.error || "Variant image upload failed.")
+        if (!data?.url) throw new Error("Image upload returned no URL.")
+        urls.push(data.url)
+      }
       update(index, { images: [...value[index].images, ...urls] })
     } catch (error) {
       alert(error instanceof Error ? error.message : "Unable to upload variant images")
