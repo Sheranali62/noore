@@ -34,8 +34,8 @@ export function EditorialLanding({
   secondaryTitle?: string
 }) {
   return (
-    <main className="bg-cream text-charcoal">
-      <section className="relative min-h-[58vh] overflow-hidden bg-charcoal text-white md:min-h-[68vh]">
+    <main className="noore-editorial-landing bg-cream text-charcoal">
+      <section className="noore-editorial-hero relative min-h-[58vh] overflow-hidden bg-charcoal text-white md:min-h-[68vh]">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${image}')` }} />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
         <div className="relative mx-auto flex min-h-[58vh] max-w-7xl items-end px-5 py-16 md:min-h-[68vh] md:px-8 md:py-20">
@@ -48,7 +48,7 @@ export function EditorialLanding({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
+      <section className="noore-editorial-products mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
         <div className="mb-8 flex items-end justify-between gap-5">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-secondary">NOORÉ / Curated</p>
