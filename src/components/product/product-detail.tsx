@@ -42,7 +42,8 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
   const [loadedGalleryImage, setLoadedGalleryImage] = useState("")
   const [quantity, setQuantity] = useState(1)
-  const initialVariant = product.variants.find(v => v.stock > 0) || product.variants[0]
+  const variantColorNames = new Set(product.variants.map(v => v.color.trim().toLowerCase()))
+  const initialVariant = product.variants.find(v => v.stock > 0 && !variantColorNames.has(v.size.trim().toLowerCase())) || product.variants.find(v => v.stock > 0) || product.variants[0]
   const [selectedColor, setSelectedColor] = useState(initialVariant?.color || "")
   const [selectedSize, setSelectedSize] = useState(initialVariant?.size || "")
   const [zoomOpen, setZoomOpen] = useState(false)
@@ -54,12 +55,12 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   const [recentlyViewed, setRecentlyViewed] = useState<any[]>([])
 
   const colors = useMemo(() => Array.from(new Set(product.variants.map(v => v.color))), [product.variants])
-  const sizes = useMemo(() => Array.from(new Set(product.variants.map(v => v.size))), [product.variants])
+  const sizes = useMemo(() => Array.from(new Set(product.variants.map(v => v.size).filter(size => !product.variants.some(v => v.color.trim().toLowerCase() === size.trim().toLowerCase())))), [product.variants])
   const selectedVariant = product.variants.length
     ? product.variants.find(v => v.color === selectedColor && v.size === selectedSize) || null
     : null
   const availableColors = new Set(product.variants.filter(v => v.stock > 0).map(v => v.color))
-  const availableSizes = new Set(product.variants.filter(v => v.color === selectedColor && v.stock > 0).map(v => v.size))
+  const availableSizes = new Set(product.variants.filter(v => v.color === selectedColor && v.stock > 0 && sizes.includes(v.size)).map(v => v.size))
   const currentPrice = selectedVariant?.price ?? product.salePrice ?? product.price
   const originalPrice = selectedVariant?.price && selectedVariant.price < product.price ? product.price : product.price
   const isOnSale = (selectedVariant?.price != null && selectedVariant.price < product.price) || (!selectedVariant?.price && !!product.salePrice && product.salePrice < product.price)
@@ -112,8 +113,8 @@ export function ProductDetail({ product, relatedProducts }: Props) {
 
   const chooseColor = (color: string) => {
     if (!availableColors.has(color)) return
-    const matchingSize = product.variants.find(v => v.color === color && v.size === selectedSize && v.stock > 0)
-    const firstAvailable = product.variants.find(v => v.color === color && v.stock > 0)
+    const matchingSize = product.variants.find(v => v.color === color && v.size === selectedSize && v.stock > 0 && sizes.includes(v.size))
+    const firstAvailable = product.variants.find(v => v.color === color && v.stock > 0 && sizes.includes(v.size))
     setSelectedColor(color)
     setSelectedImage(0)
     if (!matchingSize && firstAvailable) setSelectedSize(firstAvailable.size)
