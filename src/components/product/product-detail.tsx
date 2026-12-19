@@ -43,9 +43,10 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   const [loadedGalleryImage, setLoadedGalleryImage] = useState("")
   const [quantity, setQuantity] = useState(1)
   const variantColorNames = new Set(product.variants.map(v => v.color.trim().toLowerCase()))
-  const initialVariant = product.variants.find(v => v.stock > 0 && !variantColorNames.has(v.size.trim().toLowerCase())) || product.variants.find(v => v.stock > 0) || product.variants[0]
+  const validSizeVariants = product.variants.filter(v => !variantColorNames.has(v.size.trim().toLowerCase()))
+  const initialVariant = validSizeVariants.find(v => v.stock > 0) || validSizeVariants[0] || product.variants.find(v => v.stock > 0) || product.variants[0]
   const [selectedColor, setSelectedColor] = useState(initialVariant?.color || "")
-  const [selectedSize, setSelectedSize] = useState(initialVariant?.size || "")
+  const [selectedSize, setSelectedSize] = useState(initialVariant && !variantColorNames.has(initialVariant.size.trim().toLowerCase()) ? initialVariant.size : "")
   const [zoomOpen, setZoomOpen] = useState(false)
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false)
   const [wishlist, setWishlist] = useState(false)
@@ -193,10 +194,10 @@ export function ProductDetail({ product, relatedProducts }: Props) {
         <span className="shrink-0">Home</span><span>/</span><span className="shrink-0">{product.category}</span><span>/</span><span className="truncate text-charcoal">{product.name}</span>
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(370px,0.82fr)] lg:gap-16 xl:gap-20">
+      <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-12 xl:gap-16">
         <section aria-label="Product images">
-          <div className="grid gap-3 sm:grid-cols-[76px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)]">
-            <div className="order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:overflow-visible sm:pb-0">
+          <div className={`grid gap-3 ${displayImages.length > 1 ? "sm:grid-cols-[76px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)]" : "grid-cols-1"}`}>
+            <div className={`order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:overflow-visible sm:pb-0 ${displayImages.length > 1 ? "" : "hidden"}`}>
               {displayImages.map((img, i) => (
                 <button
                   key={`${img}-${i}`}
@@ -211,7 +212,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
               ))}
             </div>
 
-            <div className="group relative overflow-hidden border border-[#eee9e0] bg-[#f1eee8]">
+            <div className="group relative min-w-0 overflow-hidden border border-[#e7e0d5] bg-[#f8f6f1] shadow-[0_12px_36px_rgba(35,29,22,0.06)]">
               <div className="relative aspect-[4/5] w-full touch-pan-y bg-[#f1eee8] sm:aspect-[4/5]" onTouchStart={event => setTouchStartX(event.touches[0].clientX)} onTouchEnd={handleGalleryTouchEnd} onTouchCancel={() => setTouchStartX(null)}>
                 <img
                   key={activeImageKey}
@@ -221,7 +222,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
                   decoding="async"
                   onLoad={() => setLoadedGalleryImage(activeImageKey)}
                   onError={() => markImageFailed(displayImages[selectedImage])}
-                  className={`h-full w-full object-contain p-2 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:p-4 ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
+                  className="absolute inset-0 h-full w-full object-contain p-0 sm:p-1"
                 />
                 {isOnSale && <span className="absolute left-4 top-4 bg-[#242424] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Sale · {discount}%</span>}
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
@@ -237,11 +238,11 @@ export function ProductDetail({ product, relatedProducts }: Props) {
           </div>
         </section>
 
-        <section className="lg:sticky lg:top-28 lg:self-start">
+        <section className="noore-product-summary min-w-0 lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="mb-2 text-[10px] uppercase tracking-[0.24em] text-secondary">{product.collection || product.category}</p>
-              <h1 className="font-editorial text-[2rem] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">{product.name}</h1>
+              <h1 className="font-editorial text-[2rem] leading-[1.08] text-[#242424] sm:text-4xl lg:text-[2.65rem]">{product.name}</h1>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.12em] text-secondary">
                 <span>SKU {selectedVariant?.sku || product.sku}</span>
                 <a href="#reviews" className="inline-flex items-center gap-1 text-charcoal underline decoration-[#D8C6A5] underline-offset-4 transition hover:text-[#242424]" aria-label="Read customer reviews">{reviewCount > 0 ? <>★ {averageRating.toFixed(1)} <span className="text-secondary">({reviewCount} reviews)</span></> : "Be the first to review"}</a>
@@ -253,10 +254,18 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             </div>
           </div>
 
-          {product.description ? <div className="mt-5 max-w-xl border-t border-[#e8e1d6] pt-4"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-secondary">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-sm leading-7 text-secondary">{product.description}</p></div> : <div className="mt-5 border-y border-border py-4"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">Product details</p><p className="mt-2 text-sm leading-7 text-[#242424]">Explore the product specifications below for available details about this piece.</p></div>}
-
-
           <div className="mt-5 border-y border-[#e8e1d6] py-4">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-2xl font-semibold tracking-tight text-[#242424]">{money(currentPrice)}</span>
+              {isOnSale && <span className="text-sm text-[#71695f] line-through">{money(originalPrice)}</span>}
+              {isOnSale && <span className="bg-[#242424] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F8F6F1]">Save {discount}%</span>}
+            </div>
+            <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-[#71695f]">Prices include applicable taxes</p>
+          </div>
+
+          {product.description ? <div className="mt-4 max-w-xl"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#71695f]">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-[14px] leading-7 text-[#403b35]">{product.description}</p></div> : <div className="mt-4 max-w-xl"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#71695f]">Product details</p><p className="mt-2 text-sm leading-7 text-[#403b35]">Explore the product specifications below for available details about this piece.</p></div>}
+
+
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-medium tracking-tight">{money(currentPrice)}</span>
               {isOnSale && <span className="text-sm text-secondary line-through">{money(originalPrice)}</span>}
