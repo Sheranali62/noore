@@ -686,31 +686,40 @@ export async function POST(request: NextRequest) {
       }
     )
 
-    void sendOrderStatusEmail({
-      to: email,
-      customerName: name,
-      orderNumber:
-        order.orderNumber,
-      status: "PENDING",
-    }).catch((err) =>
-      console.error(
-        "Order confirmation email failed",
-        err
-      )
-    )
-
-    void sendNewOrderAdminEmail({
-      customerName: name,
-      customerEmail: email,
-      customerPhone: phone,
-      orderNumber: order.orderNumber,
-      total: order.total,
-      address: addressLine,
-      city,
-      province,
-    }).catch((err) =>
-      console.error("New order store notification failed", err)
-    )
+    // Await notification attempts before returning from the serverless
+    // request so the runtime does not terminate before emails are sent.
+    // Email failures are logged but never roll back a successfully placed order.
+    const notificationResults = await Promise.allSettled([
+      sendOrderStatusEmail({
+        to: email,
+        customerName: name,
+        orderNumber: order.orderNumber,
+        status: "PENDING",
+      }),
+      sendNewOrderAdminEmail({
+        customerName: name,
+        customerEmail: email,
+        customerPhone: phone,
+        orderNumber: order.orderNumber,
+        total: order.total,
+        address: addressLine,
+        city,
+        province,
+      }),
+    ])
+    notificationResults.forEach((result, index) => {
+      if (result.status === "rejected") {
+        console.error(
+          index === 0 ? "Order confirmation email failed" : "New order store notification failed",
+          result.reason
+        )
+      } else if (result.value.skipped) {
+        console.warn(
+          index === 0 ? "Order confirmation email skipped" : "New order store notification skipped",
+          result.value.reason
+        )
+      }
+    })
 
     return NextResponse.json(
       order,
