@@ -2867,3 +2867,129 @@ button, a, [role="button"] {
   .noore-editorial-hero h1 { font-size: clamp(2.8rem, 12vw, 4.25rem) !important; }
   .noore-editorial-products { padding-left: 14px !important; padding-right: 14px !important; }
 }
+
+
+
+/* NOORÉ New In, Sale and Collections — cohesive editorial system */
+.noore-editorial-landing .noore-editorial-hero {
+  min-height: min(720px, 76vh) !important;
+  background: #211d19;
+}
+.noore-editorial-landing .noore-editorial-hero > div:last-child {
+  min-height: min(720px, 76vh) !important;
+  align-items: flex-end;
+  padding-bottom: clamp(4rem, 8vw, 7rem) !important;
+}
+.noore-editorial-landing .noore-editorial-hero h1 {
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem) !important;
+  line-height: .93 !important;
+  letter-spacing: -.035em;
+}
+.noore-editorial-landing .noore-editorial-hero p { max-width: 580px; }
+.noore-editorial-landing .noore-editorial-products {
+  max-width: 1500px;
+}
+.noore-editorial-landing .noore-editorial-products h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem) !important;
+  letter-spacing: -.025em;
+}
+.noore-editorial-landing .noore-editorial-products > div:first-child a {
+  color: #6d5940;
+  text-decoration-color: #c7ad86;
+}
+.noore-new-in .noore-editorial-hero > div:first-child {
+  background-position: center 42%;
+}
+.noore-new-in .noore-editorial-hero a { background: #f8f6f1; color: #242424; }
+.noore-sale .noore-editorial-hero a {
+  background: #d8c6a5;
+  color: #242424;
+  border-color: #d8c6a5;
+}
+.noore-sale .noore-editorial-hero a:hover { background: #f8f6f1; border-color: #f8f6f1; }
+.noore-collections-page { overflow: clip; }
+.noore-collections-intro {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(216,198,165,.22), transparent 42%),
+    linear-gradient(135deg, #fbf9f5 0%, #f2eee7 100%);
+}
+.noore-collections-intro > div { padding-top: clamp(4rem, 8vw, 8rem) !important; padding-bottom: clamp(4rem, 8vw, 8rem) !important; }
+.noore-collections-intro h1 {
+  max-width: 1000px;
+  font-size: clamp(3.2rem, 8.4vw, 8rem) !important;
+  line-height: .91 !important;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.noore-collections-intro > div > p:nth-of-type(2) {
+  max-width: 620px;
+  font-size: clamp(.95rem, 1.25vw, 1.08rem);
+  line-height: 1.9;
+}
+.noore-collections-intro a {
+  border-color: #c8b18d !important;
+  background: rgba(255,255,255,.38);
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.noore-collections-intro a:hover {
+  background: #242424 !important;
+  border-color: #242424 !important;
+  color: white !important;
+  transform: translateY(-2px);
+}
+.noore-collections-grid-section { padding-top: clamp(3.5rem, 7vw, 6rem) !important; padding-bottom: clamp(3.5rem, 7vw, 6rem) !important; }
+.noore-collections-grid-section > div:first-child {
+  border-bottom: 1px solid #ded5c8;
+  padding-bottom: 1.5rem;
+}
+.noore-collections-grid-section h2 { letter-spacing: -.025em; }
+.noore-collection-tile {
+  min-height: 440px !important;
+  isolation: isolate;
+  border: 1px solid rgba(216,198,165,.18);
+  box-shadow: 0 8px 26px rgba(36,30,24,.07);
+}
+.noore-collection-tile img {
+  filter: saturate(.88);
+  transition: transform 900ms cubic-bezier(.2,.65,.25,1), filter 700ms ease !important;
+}
+.noore-collection-tile:hover img { transform: scale(1.055); filter: saturate(1.06); }
+.noore-collection-tile > div:last-child { padding: clamp(1.25rem, 3vw, 2.25rem) !important; }
+.noore-collection-tile h3 {
+  font-size: clamp(2.2rem, 3.2vw, 3.6rem) !important;
+  line-height: .98;
+  text-wrap: balance;
+}
+.noore-collection-tile span { text-decoration-color: #d8c6a5; text-underline-offset: 5px; }
+.noore-collections-departments > div { padding-top: clamp(3.5rem, 7vw, 6rem) !important; padding-bottom: clamp(3.5rem, 7vw, 6rem) !important; }
+.noore-collections-departments a { border-color: #d7cbbc !important; transition: transform .25s ease, border-color .25s ease; }
+.noore-collections-departments a:hover { transform: translateY(-3px); border-color: #b79b70 !important; }
+.noore-collections-departments h2 { letter-spacing: -.025em; }
+@media (min-width: 640px) {
+  .noore-collection-tile:first-child, .noore-collection-tile:nth-child(4) { min-height: 650px !important; }
+}
+@media (max-width: 639px) {
+  .noore-editorial-landing .noore-editorial-hero,
+  .noore-editorial-landing .noore-editorial-hero > div:last-child { min-height: 64vh !important; }
+  .noore-editorial-landing .noore-editorial-hero > div:last-child { padding: 3rem 1.1rem 3.2rem !important; }
+  .noore-editorial-landing .noore-editorial-hero h1 { font-size: clamp(3rem, 13vw, 4.6rem) !important; }
+  .noore-editorial-landing .noore-editorial-hero p { font-size: 13px; line-height: 1.75; }
+  .noore-editorial-landing .noore-editorial-products { padding-top: 3rem !important; padding-bottom: 3.5rem !important; }
+  .noore-editorial-landing .noore-editorial-products > div:first-child { align-items: flex-end; }
+  .noore-collections-intro > div { padding: 3.5rem 1.1rem !important; }
+  .noore-collections-intro h1 { font-size: clamp(3rem, 13vw, 4.8rem) !important; }
+  .noore-collections-intro > div > p:nth-of-type(2) { font-size: 13px; line-height: 1.8; }
+  .noore-collections-intro > div > div { gap: 8px; }
+  .noore-collections-intro a { padding: 10px 14px !important; font-size: 8px !important; }
+  .noore-collections-grid-section { padding: 3rem 14px !important; }
+  .noore-collections-grid-section > div:first-child { margin-bottom: 1.4rem !important; }
+  .noore-collections-grid-section h2 { font-size: 2.3rem !important; }
+  .noore-collections-grid-section > div:last-child { gap: 10px !important; }
+  .noore-collection-tile { min-height: 420px !important; }
+  .noore-collection-tile:first-child, .noore-collection-tile:nth-child(4) { min-height: 500px !important; }
+  .noore-collection-tile h3 { font-size: clamp(2.1rem, 9vw, 3rem) !important; }
+  .noore-collections-departments > div { padding: 3.2rem 1.1rem !important; gap: 2rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noore-collection-tile img, .noore-collections-intro a, .noore-collections-departments a { transition: none !important; }
+}
