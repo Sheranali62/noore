@@ -138,7 +138,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
             {colors.length > 0 && <div className="mt-5"><p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Available colours</p><div className="flex flex-wrap gap-2">{colors.map(color => <span key={color} title={color} className="border border-[#D8C6A5] px-3 py-1.5 text-[10px] text-[#242424]">{color}</span>)}</div></div>}
             <p className="mt-5 text-xs leading-6 text-secondary">Explore this NOORÉ piece and its available options, details and styling information.</p>
             <div className="mt-7 grid gap-2">
-              <Link href={`/product/${slug}`} className="flex h-12 items-center justify-center gap-2 bg-[#242424] px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#4A443B]"><Eye className="h-4 w-4" /> View Details</Link>
+              <a href={`/product/${encodeURIComponent(slug)}`} onClick={() => setQuickViewOpen(false)} className="relative z-20 flex h-12 items-center justify-center gap-2 bg-[#242424] px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#4A443B]"><Eye className="h-4 w-4" /> View Details</a>
               <button type="button" onClick={handleAddToCart} disabled={stock === 0} className="flex h-12 items-center justify-center gap-2 border border-[#B9A27E] bg-[#D8C6A5] px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#242424] disabled:opacity-40"><ShoppingBag className="h-4 w-4" /> {added ? "Added to Bag" : "Quick Add to Bag"}</button>
             </div>
           </div>
