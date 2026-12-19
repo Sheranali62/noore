@@ -2709,3 +2709,74 @@ button, a, [role="button"] {
     font-size: 9px;
   }
 }
+
+
+/* NOORÉ collection / Shop All — editorial product discovery experience. */
+.noore-shop-page { min-height: 60vh; }
+.noore-shop-hero { min-height: 300px; }
+.noore-shop-hero::after {
+  content:""; position:absolute; inset:14px; z-index:0; pointer-events:none;
+  border:1px solid rgba(231,216,192,.2);
+}
+.noore-shop-hero > div:last-child { position:relative; z-index:1; }
+.noore-shop-toolbar {
+  background:rgba(255,255,255,.56);
+  border-color:#e5ddd1 !important;
+}
+.noore-shop-layout aside { color:#38322b; }
+.noore-shop-layout aside h2 { letter-spacing:-.025em; }
+.noore-shop-layout aside button,
+.noore-shop-layout aside a,
+.noore-shop-toolbar button,
+.noore-shop-toolbar select { transition:all .2s ease; }
+.noore-shop-grid { align-items:start; }
+.noore-shop-grid > article {
+  min-width:0;
+  background:#fff;
+  padding:0 0 13px;
+  box-shadow:0 2px 16px rgba(43,34,26,.035);
+  transition:box-shadow .3s ease, transform .3s ease;
+}
+.noore-shop-grid > article > div:first-child {
+  border-radius:0;
+  background:#f0ece5;
+}
+.noore-shop-grid > article > div:nth-child(2) { padding-left:12px; padding-right:12px; }
+.noore-shop-grid > article .noore-product-name { color:#242424 !important; }
+.noore-shop-grid > article button:focus-visible,
+.noore-shop-pagination a:focus-visible {
+  outline:2px solid #9b8056;
+  outline-offset:3px;
+}
+.noore-shop-pagination a { min-width:40px; min-height:40px; }
+@media (hover:hover) and (min-width:768px) {
+  .noore-shop-grid > article:hover {
+    transform:translateY(-3px);
+    box-shadow:0 14px 34px rgba(43,34,26,.09);
+  }
+}
+@media(max-width:767px) {
+  .noore-shop-hero { min-height:270px; }
+  .noore-shop-hero::after { inset:9px; }
+  .noore-shop-toolbar {
+    position:relative;
+    gap:10px;
+    padding-top:13px;
+    padding-bottom:13px;
+    margin-bottom:20px;
+  }
+  .noore-shop-toolbar > div:first-child { gap:9px; }
+  .noore-shop-toolbar > div:first-child > div:last-child p:first-child { font-size:19px; }
+  .noore-shop-toolbar > div:first-child > div:last-child p:last-child { font-size:8px; letter-spacing:.1em; }
+  .noore-shop-grid { gap:24px 10px; }
+  .noore-shop-grid > article { padding-bottom:9px; }
+  .noore-shop-grid > article > div:nth-child(2) { padding-left:9px; padding-right:9px; }
+  .noore-shop-grid > article .noore-product-name { font-size:13px !important; }
+  .noore-shop-pagination { margin-top:38px; gap:6px; }
+  .noore-shop-pagination a { width:36px; height:36px; min-width:36px; min-height:36px; }
+}
+@media(max-width:380px) {
+  .noore-shop-grid { gap:20px 8px; }
+  .noore-shop-grid > article > div:nth-child(2) { padding-left:7px; padding-right:7px; }
+  .noore-shop-grid > article .noore-product-name { font-size:12px !important; }
+}
