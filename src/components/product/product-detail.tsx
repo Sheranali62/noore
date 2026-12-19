@@ -188,13 +188,13 @@ export function ProductDetail({ product, relatedProducts }: Props) {
         </div>
       )}
 
-      <div className="mb-6 flex items-center gap-2 overflow-hidden text-[10px] uppercase tracking-[0.2em] text-secondary sm:mb-8">
+      <div className="mb-8 flex items-center gap-2 overflow-hidden border-b border-[#e8e1d6] pb-4 text-[9px] uppercase tracking-[0.2em] text-secondary sm:mb-10">
         <span className="shrink-0">Home</span><span>/</span><span className="shrink-0">{product.category}</span><span>/</span><span className="truncate text-charcoal">{product.name}</span>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-14">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(370px,0.82fr)] lg:gap-16 xl:gap-20">
         <section aria-label="Product images">
-          <div className="grid gap-3 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[92px_minmax(0,1fr)]">
+          <div className="grid gap-3 sm:grid-cols-[76px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)]">
             <div className="order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:overflow-visible sm:pb-0">
               {displayImages.map((img, i) => (
                 <button
@@ -210,8 +210,8 @@ export function ProductDetail({ product, relatedProducts }: Props) {
               ))}
             </div>
 
-            <div className="group relative overflow-hidden bg-[#F8F6F1]">
-              <div className="relative aspect-[4/5] w-full touch-pan-y sm:aspect-[3/4]" onTouchStart={event => setTouchStartX(event.touches[0].clientX)} onTouchEnd={handleGalleryTouchEnd} onTouchCancel={() => setTouchStartX(null)}>
+            <div className="group relative overflow-hidden border border-[#eee9e0] bg-[#f1eee8]">
+              <div className="relative aspect-[4/5] w-full touch-pan-y bg-[#f1eee8] sm:aspect-[4/5]" onTouchStart={event => setTouchStartX(event.touches[0].clientX)} onTouchEnd={handleGalleryTouchEnd} onTouchCancel={() => setTouchStartX(null)}>
                 <img
                   key={activeImageKey}
                   src={imageSource(displayImages[selectedImage])}
@@ -220,7 +220,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
                   decoding="async"
                   onLoad={() => setLoadedGalleryImage(activeImageKey)}
                   onError={() => markImageFailed(displayImages[selectedImage])}
-                  className={`h-full w-full object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
+                  className={`h-full w-full object-contain p-2 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:p-4 ${loadedGalleryImage === activeImageKey ? "opacity-100" : "opacity-0"}`}
                 />
                 {isOnSale && <span className="absolute left-4 top-4 bg-[#242424] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Sale · {discount}%</span>}
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
@@ -236,11 +236,11 @@ export function ProductDetail({ product, relatedProducts }: Props) {
           </div>
         </section>
 
-        <section className="lg:sticky lg:top-24 lg:self-start">
+        <section className="lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="mb-2 text-[10px] uppercase tracking-[0.24em] text-secondary">{product.collection || product.category}</p>
-              <h1 className="font-editorial text-3xl leading-[1.05] sm:text-4xl lg:text-[2.8rem]">{product.name}</h1>
+              <h1 className="font-editorial text-[2rem] leading-[1.08] sm:text-4xl lg:text-[2.65rem]">{product.name}</h1>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.12em] text-secondary">
                 <span>SKU {selectedVariant?.sku || product.sku}</span>
                 <a href="#reviews" className="inline-flex items-center gap-1 text-charcoal underline decoration-[#D8C6A5] underline-offset-4 transition hover:text-[#242424]" aria-label="Read customer reviews">{reviewCount > 0 ? <>★ {averageRating.toFixed(1)} <span className="text-secondary">({reviewCount} reviews)</span></> : "Be the first to review"}</a>
@@ -252,10 +252,10 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             </div>
           </div>
 
-          {product.description ? <div className="mt-5 max-w-xl border-y border-border py-4"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-secondary">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-sm leading-7 text-secondary">{product.description}</p></div> : <div className="mt-5 border-y border-border py-4"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">Product details</p><p className="mt-2 text-sm leading-7 text-[#242424]">Explore the product specifications below for available details about this piece.</p></div>}
+          {product.description ? <div className="mt-5 max-w-xl border-t border-[#e8e1d6] pt-4"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-secondary">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-sm leading-7 text-secondary">{product.description}</p></div> : <div className="mt-5 border-y border-border py-4"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">Product details</p><p className="mt-2 text-sm leading-7 text-[#242424]">Explore the product specifications below for available details about this piece.</p></div>}
 
 
-          <div className="mt-6 border-y border-border py-5">
+          <div className="mt-5 border-y border-[#e8e1d6] py-4">
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-medium tracking-tight">{money(currentPrice)}</span>
               {isOnSale && <span className="text-sm text-secondary line-through">{money(originalPrice)}</span>}
@@ -264,7 +264,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-secondary">Prices include applicable taxes</p>
           </div>
 
-          {product.variants.length > 0 && <div className="mt-7 space-y-7">
+          {product.variants.length > 0 && <div className="mt-6 space-y-6">
             <div>
               <div className="mb-3 flex items-center justify-between"><label className="text-xs font-semibold uppercase tracking-[0.16em]">Color <span className="font-normal normal-case tracking-normal text-secondary">— {selectedColor}</span></label></div>
               <div className="flex flex-wrap gap-2">{colors.map(color => { const unavailable = !availableColors.has(color); return <button key={color} type="button" disabled={unavailable} aria-label={`Select ${color} color`} title={color} aria-pressed={selectedColor === color} onClick={() => chooseColor(color)} className={`inline-flex min-h-11 items-center gap-2.5 border px-3 py-2 text-xs transition ${selectedColor === color ? "border-[#D8C6A5] bg-[#D8C6A5]/10 ring-1 ring-[#D8C6A5]" : "border-border hover:border-[#242424] hover:bg-[#F1EDE5]"} ${unavailable ? "cursor-not-allowed opacity-35 line-through" : ""}`}><span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-full border border-black/15 shadow-inner" style={{ backgroundColor: getColorSwatch(color) }} />{color}</button> })}</div>
@@ -275,29 +275,29 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             </div>
           </div>}
 
-          <div className="mt-7 flex items-center justify-between border-y border-border py-4 text-xs">
+          <div className="mt-6 flex items-center justify-between border-y border-[#e8e1d6] py-4 text-xs">
             <span className={`flex items-center gap-2 ${inStock ? "text-green-700" : "text-red-600"}`}><span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-green-600" : "bg-red-500"}`} />{inStock ? (availableStock <= (product.lowStock ?? 5) ? `Only ${availableStock} left — order soon` : "In stock and ready to ship") : "Currently out of stock"}</span>
             {inStock && <span className="text-secondary">{availableStock} available</span>}
           </div>
 
-          <div className="mt-6 grid grid-cols-[auto_1fr] gap-3">
+          <div className="mt-5 grid grid-cols-[auto_1fr] gap-3">
             <div className="flex h-12 items-center border border-[#E9E1D5] bg-[#F8F6F1]"><button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="grid h-full w-11 place-items-center hover:bg-[#F1EDE5]" aria-label="Decrease quantity"><Minus className="h-4 w-4" /></button><span className="min-w-10 text-center text-sm" aria-live="polite">{quantity}</span><button type="button" onClick={() => setQuantity(Math.min(Math.max(1, availableStock), quantity + 1))} className="grid h-full w-11 place-items-center hover:bg-[#F1EDE5]" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button></div>
             <button type="button" disabled={!inStock} onClick={handleAddToCart} className="flex h-12 items-center justify-center gap-2 bg-[#D8C6A5] px-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#F8F6F1] transition hover:bg-[#C8B38E] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"><ShoppingBag className="h-4 w-4" /> {inStock ? "Add to Bag" : "Out of Stock"}</button>
           </div>
 
-          <div className="mt-4 space-y-3 border border-[#D8C6A5]/35 bg-[#EEE8DC] px-4 py-4 text-[10px] uppercase tracking-[0.12em] text-[#242424]">
+          <div className="mt-4 space-y-3 border border-[#e8e1d6] bg-[#f3f0e9] px-4 py-4 text-[10px] uppercase tracking-[0.12em] text-[#242424]">
             <p className="flex items-center gap-2"><Sparkles className="h-4 w-4 shrink-0 text-[#D8C6A5]" /> Free standard delivery on orders above PKR 5,000</p>
             <p className="flex items-center gap-2"><Truck className="h-4 w-4 shrink-0 text-[#D8C6A5]" /> Cash on delivery available across Pakistan</p>
             <a href="/shipping" className="ml-6 inline-block text-[9px] font-semibold tracking-[0.16em] text-[#242424] underline underline-offset-4 hover:text-[#242424]">VIEW DELIVERY DETAILS</a>
           </div>
 
-          <div className="mt-7 grid grid-cols-3 divide-x divide-border border-y border-border py-5 text-center text-[10px] uppercase tracking-[0.1em] text-secondary">
+          <div className="mt-6 grid grid-cols-3 divide-x divide-[#e8e1d6] border-y border-[#e8e1d6] py-4 text-center text-[9px] uppercase tracking-[0.1em] text-secondary">
             <div className="px-2"><Truck className="mx-auto mb-2 h-5 w-5 text-charcoal" />Nationwide COD</div>
             <a href="/returns" className="px-2 transition hover:text-[#242424]"><RotateCcw className="mx-auto mb-2 h-5 w-5 text-charcoal" />7-Day Exchange</a>
             <div className="px-2"><ShieldCheck className="mx-auto mb-2 h-5 w-5 text-charcoal" />Secure Checkout</div>
           </div>
 
-          <div className="mt-7 divide-y divide-border border-y border-border">
+          <div className="mt-6 divide-y divide-[#e8e1d6] border-y border-[#e8e1d6]">
             {[
               ["details", "Product Details", <div key="details" className="space-y-3 pb-5 text-sm leading-6 text-secondary">{product.fabric && <p><span className="text-charcoal">Fabric:</span> {product.fabric}</p>}{product.type && <p><span className="text-charcoal">Type:</span> {product.type}</p>}{product.pieces && <p><span className="text-charcoal">Pieces:</span> {product.pieces}</p>}{product.gender && <p><span className="text-charcoal">For:</span> {product.gender}</p>}{product.tags.length > 0 && <p><span className="text-charcoal">Tags:</span> {product.tags.join(", ")}</p>}</div>],
               ["shipping", "Shipping & Returns", <div key="shipping" className="pb-5 text-sm leading-6 text-secondary">Free standard shipping on orders above PKR 5,000. COD available. Items can be returned according to NOORÉ&apos;s return policy.</div>],
