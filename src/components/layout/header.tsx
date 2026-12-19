@@ -21,7 +21,8 @@ const nav = [
   { label: "Unstitched", href: "/products?category=Unstitched" },
   { label: "Formals", href: "/products?category=Formals" },
   { label: "Western Wear", href: "/products?category=Western%20Wear" },
-  { label: "Accessories", href: "/products?category=Accessories" },
+  { label: "Accessories", href: "/accessories" },
+  { label: "Fragrances", href: "/fragrances" },
   { label: "Sale", href: "/sale" },
 ]
 
@@ -395,8 +396,8 @@ export function Header({ scrolled = false }: { scrolled?: boolean }) {
               ["READY TO WEAR", "/products?category=Ready%20to%20Wear", "all"],
               ["UNSTITCHED", "/products?category=Unstitched", "all"],
               ["WEST", "/products?category=Western%20Wear", "all"],
-              ["ACCESSORIES", "/products?category=Accessories", "all"],
-              ["FRAGRANCES", "/products?category=Fragrances", "all"],
+              ["ACCESSORIES", "/accessories", "all"],
+              ["FRAGRANCES", "/fragrances", "all"],
               ["MAN", "/products?gender=men", "men"],
               ["KIDS", "/products?gender=kids", "kids"],
             ].map(([label, href, tab]) => (
