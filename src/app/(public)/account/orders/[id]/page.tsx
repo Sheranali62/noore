@@ -35,7 +35,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
   const isException = order.status === "CANCELLED" || order.status === "REFUNDED"
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] py-8 md:py-12">
+    <div className="noore-order-detail-page min-h-screen bg-[#F7F6F2] py-8 md:py-12">
       <div className="max-w-6xl mx-auto px-4">
         <Link href="/account/orders" className="text-sm text-[#777967] hover:text-[#343A30]">← Back to orders</Link>
 
