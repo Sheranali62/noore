@@ -23,6 +23,7 @@ export function EditorialLanding({
   href = "/products",
   products,
   secondaryTitle,
+  pageClass = "",
 }: {
   eyebrow: string
   title: string
@@ -34,7 +35,7 @@ export function EditorialLanding({
   secondaryTitle?: string
 }) {
   return (
-    <main className="noore-editorial-landing bg-cream text-charcoal">
+    <main className={`noore-editorial-landing ${pageClass} bg-cream text-charcoal`}>
       <section className="noore-editorial-hero relative min-h-[58vh] overflow-hidden bg-charcoal text-white md:min-h-[68vh]">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${image}')` }} />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
