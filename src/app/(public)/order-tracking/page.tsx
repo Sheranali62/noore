@@ -120,7 +120,7 @@ export default function OrderTrackingPage() {
 
               {order.trackingNumber && (
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#535F4C]/25 bg-[#535F4C]/10 p-4">
-                  <div><p className="text-[10px] uppercase tracking-[0.16em] text-[#b9aa98]">Courier tracking number</p><p className="mt-1 break-all font-semibold tracking-wide text-[#242424]">{order.trackingNumber}</p>{order.courier && <p className="mt-1 text-xs text-[#b9aa98]">{order.courier}</p>}</div>
+                  <div><p className="text-[10px] uppercase tracking-[0.16em] text-[#77736D]">Courier tracking number</p><p className="mt-1 break-all font-semibold tracking-wide text-[#242424]">{order.trackingNumber}</p>{order.courier && <p className="mt-1 text-xs text-[#77736D]">{order.courier}</p>}</div>
                   <Truck className="h-5 w-5 text-[#535F4C]" />
                 </div>
               )}
@@ -157,7 +157,7 @@ export default function OrderTrackingPage() {
               )}
             </section>
 
-            <section className="rounded-3xl border border-[#D8D8CB] bg-[#171315] p-5 sm:p-8">
+            <section className="rounded-3xl border border-[#D8D8CB] bg-white p-5 sm:p-8">
               <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[0.2em] text-[#535F4C]">Your purchase</p><h3 className="mt-1 font-editorial text-2xl">Order items</h3></div><span className="text-xs text-[#777967]">{order.items.length} item{order.items.length === 1 ? "" : "s"}</span></div>
               <div className="mt-5 divide-y divide-[#51423a]">
                 {order.items.map(item => (
