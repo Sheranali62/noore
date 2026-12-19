@@ -3212,3 +3212,187 @@ button, a, [role="button"] {
     border-radius: 1.4rem;
   }
 }
+
+
+/* NOORÉ homepage — mobile balance pass (scoped to the homepage only) */
+@media (max-width: 767px) {
+  .noore-home {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .noore-home .noore-home-hero {
+    min-height: clamp(490px, calc(100svh - 72px), 650px) !important;
+  }
+  .noore-home .noore-home-hero > img,
+  .noore-home .noore-home-hero > video {
+    object-position: 60% center;
+  }
+  .noore-home .noore-home-hero > div.relative {
+    min-height: inherit !important;
+    align-items: flex-end;
+    padding: 0 18px max(42px, env(safe-area-inset-bottom)) !important;
+  }
+  .noore-home .noore-hero-copy {
+    width: 100%;
+    max-width: 34rem;
+    padding: 12px 2px 4px !important;
+  }
+  .noore-home .noore-hero-copy > p:first-child {
+    font-size: 8px;
+    letter-spacing: .22em;
+    line-height: 1.5;
+  }
+  .noore-home .noore-hero-copy h1 {
+    max-width: 11ch !important;
+    margin-top: 13px !important;
+    font-size: clamp(2.85rem, 12.5vw, 4.15rem) !important;
+    line-height: .94 !important;
+    letter-spacing: -.045em !important;
+    overflow-wrap: normal;
+  }
+  .noore-home .noore-hero-copy > p:not(:first-child) {
+    max-width: 29rem;
+    margin-top: 16px !important;
+    padding-left: 13px;
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+  }
+  .noore-home .noore-hero-copy > div {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 9px !important;
+    margin-top: 20px !important;
+  }
+  .noore-home .noore-hero-copy > div a {
+    min-width: 0;
+    min-height: 46px;
+    flex: 1 1 0;
+    padding: 0 10px !important;
+    white-space: nowrap;
+    font-size: 8px !important;
+    letter-spacing: .12em !important;
+  }
+
+  .noore-home nav[aria-label="Shop departments"] > div {
+    justify-content: flex-start !important;
+    gap: 25px !important;
+    padding: 15px 18px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .noore-home nav[aria-label="Shop departments"] > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .noore-home .noore-collections {
+    padding: 38px 15px 42px !important;
+  }
+  .noore-home .noore-collections > div > div:first-child {
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px !important;
+    padding-bottom: 14px !important;
+  }
+  .noore-home .noore-collections h2 {
+    max-width: 12ch;
+    font-size: clamp(1.7rem, 7.5vw, 2.15rem) !important;
+    line-height: 1.02 !important;
+  }
+  .noore-home .noore-collections > div > div:first-child > a {
+    flex: 0 0 auto;
+    padding-bottom: 3px;
+    font-size: 8px;
+  }
+  .noore-home .noore-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px !important;
+  }
+  .noore-home .noore-collection-tile,
+  .noore-home .noore-collection-tile:first-child,
+  .noore-home .noore-collection-tile:nth-child(4) {
+    min-height: 0 !important;
+    height: auto !important;
+    border-radius: 2px;
+  }
+  .noore-home .noore-collection-tile > div:first-child {
+    aspect-ratio: .76 !important;
+  }
+  .noore-home .noore-collection-tile > div:last-of-type {
+    pointer-events: none;
+  }
+  .noore-home .noore-collection-tile h3 {
+    font-size: clamp(1.05rem, 4.8vw, 1.35rem) !important;
+    line-height: 1.05 !important;
+    text-wrap: balance;
+  }
+  .noore-home .noore-collection-tile span {
+    margin-top: 7px !important;
+    font-size: 7px !important;
+  }
+  .noore-home .noore-collections > div > p {
+    margin-top: 10px !important;
+    font-size: 8px !important;
+    line-height: 1.5;
+  }
+
+  .noore-home .noore-home-products,
+  .noore-home .noore-trending {
+    padding-top: 42px !important;
+    padding-bottom: 46px !important;
+  }
+  .noore-home .noore-home-products > div,
+  .noore-home .noore-trending > div {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .noore-home .noore-home-products h2,
+  .noore-home .noore-trending h2 {
+    font-size: clamp(1.9rem, 8vw, 2.4rem) !important;
+    line-height: 1 !important;
+  }
+  .noore-home .noore-home-products .grid,
+  .noore-home .noore-trending .grid {
+    column-gap: 10px !important;
+    row-gap: 24px !important;
+  }
+  .noore-home .noore-trending > div > div:nth-child(2) {
+    gap: 14px 18px !important;
+    justify-content: flex-start;
+  }
+
+  .noore-home .noore-journal {
+    padding-top: 44px !important;
+    padding-bottom: 46px !important;
+  }
+  .noore-home .noore-journal > div {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .noore-home .noore-journal h2 {
+    font-size: clamp(1.9rem, 8vw, 2.35rem) !important;
+    line-height: 1.05 !important;
+  }
+  .noore-home .noore-journal .grid > a {
+    min-width: 0;
+  }
+  .noore-home .noore-journal .grid > a h3 {
+    font-size: clamp(1rem, 4.6vw, 1.25rem) !important;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 380px) {
+  .noore-home .noore-hero-copy h1 {
+    font-size: 2.75rem !important;
+  }
+  .noore-home .noore-hero-copy > div a {
+    font-size: 7px !important;
+    letter-spacing: .08em !important;
+  }
+  .noore-home .noore-collection-grid {
+    gap: 8px !important;
+  }
+}
