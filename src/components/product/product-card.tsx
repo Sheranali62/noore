@@ -109,7 +109,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
           </div>
           <button type="button" onClick={() => setQuickViewOpen(true)} aria-label={`Quick view ${name}`} className="mt-1 shrink-0 opacity-40 transition group-hover:opacity-100">
             <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          </button>
         </div>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 sm:mt-2">
