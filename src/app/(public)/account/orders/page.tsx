@@ -22,7 +22,7 @@ export default async function OrdersPage() {
   })
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] py-8 md:py-12">
+    <div className="noore-orders-page min-h-screen bg-[#F8F6F1] py-8 md:py-12">
       <div className="max-w-5xl mx-auto px-4">
         <Link href="/account" className="text-sm text-[#77736D] hover:text-[#242424]">← Back to account</Link>
 
