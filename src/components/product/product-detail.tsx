@@ -192,7 +192,7 @@ export function ProductDetail({ product, relatedProducts }: Props) {
         <span className="shrink-0">Home</span><span>/</span><span className="shrink-0">{product.category}</span><span>/</span><span className="truncate text-charcoal">{product.name}</span>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(350px,0.8fr)] lg:gap-16">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-14">
         <section aria-label="Product images">
           <div className="grid gap-3 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[92px_minmax(0,1fr)]">
             <div className="order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:overflow-visible sm:pb-0">
@@ -252,6 +252,9 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             </div>
           </div>
 
+          {product.description ? <div className="mt-5 max-w-xl border-y border-border py-4"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-secondary">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-sm leading-7 text-secondary">{product.description}</p></div> : <div className="mt-5 border-y border-border py-4"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">Product details</p><p className="mt-2 text-sm leading-7 text-[#242424]">Explore the product specifications below for available details about this piece.</p></div>}
+
+
           <div className="mt-6 border-y border-border py-5">
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-medium tracking-tight">{money(currentPrice)}</span>
@@ -260,8 +263,6 @@ export function ProductDetail({ product, relatedProducts }: Props) {
             </div>
             <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-secondary">Prices include applicable taxes</p>
           </div>
-
-          {product.description ? <div className="mt-6 border-l-2 border-[#D8C6A5] bg-[#F1EDE5] px-5 py-4"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-sm leading-7 text-[#242424]">{product.description}</p></div> : <div className="mt-6 border-l-2 border-[#D8C6A5]/60 bg-[#F1EDE5] px-5 py-4"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#242424]">Product details</p><p className="mt-2 text-sm leading-7 text-[#242424]">Explore the product specifications below for available details about this piece.</p></div>}
 
           {product.variants.length > 0 && <div className="mt-7 space-y-7">
             <div>
