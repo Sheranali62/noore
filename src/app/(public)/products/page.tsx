@@ -59,7 +59,7 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
       : "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500&auto=format&fit=crop"
 
   return <main className="noore-shop-page min-h-screen bg-[#F8F6F1] text-[#28231F]">
-    <section className="relative isolate overflow-hidden bg-[#28231F] text-[#F8F6F1]">
+    <section className="noore-shop-hero relative isolate overflow-hidden bg-[#28231F] text-[#F8F6F1]">
       <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-35" style={{ backgroundImage: `url("${editorialImage}")` }} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211C1A] via-[#211C1A]/90 to-[#211C1A]/25" />
       <div className="mx-auto grid min-h-[300px] max-w-[1440px] items-end gap-8 px-5 pb-9 pt-12 sm:px-8 sm:pb-12 md:min-h-[390px] md:grid-cols-[1.15fr_.85fr] md:items-center md:px-12 lg:px-16">
@@ -83,7 +83,7 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
     </section>
 
     <div className="mx-auto max-w-[1440px] px-4 py-7 pb-24 sm:px-7 md:px-10 md:py-10">
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-y border-[#DED5C8] py-4">
+      <div className="noore-shop-toolbar mb-7 flex flex-wrap items-center justify-between gap-4 border-y border-[#DED5C8] py-4">
         <div className="flex items-center gap-4">
           <div className="md:hidden">
             <ProductFilters categories={categoryRows.map((x) => x.category)} genders={genderRows.flatMap((x) => x.gender ? [x.gender] : [])} collections={collectionRows.flatMap((x) => x.collection ? [x.collection] : [])} />
@@ -99,7 +99,7 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
         </div>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-[205px_minmax(0,1fr)] lg:grid-cols-[235px_minmax(0,1fr)]">
+      <div className="noore-shop-layout grid gap-8 md:grid-cols-[205px_minmax(0,1fr)] lg:grid-cols-[235px_minmax(0,1fr)]">
         <aside className="hidden md:block">
           <div className="sticky top-32 border-r border-[#DED5C8] pr-7">
             <div className="mb-6">
@@ -114,13 +114,13 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
           </div>
         </aside>
         <div className="min-w-0">
-          {products.length === 0 ? <div className="border border-[#DED5C8] bg-white/50 px-5 py-24 text-center"><p className="text-[9px] uppercase tracking-[0.28em] text-[#A18458]">A little pause</p><h2 className="mt-4 font-editorial text-3xl">Nothing here just yet.</h2><p className="mt-2 text-sm text-[#81796F]">Explore another edit to find your next favourite.</p><Link href="/products" className="mt-7 inline-flex border border-[#28231F] px-8 py-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#28231F] transition hover:bg-[#28231F] hover:text-white">Discover all pieces</Link></div> : <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+          {products.length === 0 ? <div className="border border-[#DED5C8] bg-white/50 px-5 py-24 text-center"><p className="text-[9px] uppercase tracking-[0.28em] text-[#A18458]">A little pause</p><h2 className="mt-4 font-editorial text-3xl">Nothing here just yet.</h2><p className="mt-2 text-sm text-[#81796F]">Explore another edit to find your next favourite.</p><Link href="/products" className="mt-7 inline-flex border border-[#28231F] px-8 py-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#28231F] transition hover:bg-[#28231F] hover:text-white">Discover all pieces</Link></div> : <div className="noore-shop-grid grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
             {products.map((product) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} colors={product.variants.map((variant) => variant.color)} />)}
           </div>}
         </div>
       </div>
 
-      {totalPages > 1 && <nav className="mt-16 flex items-center justify-center gap-2" aria-label="Pagination">{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => <Link key={p} href={makePageUrl(p)} className={`grid h-10 w-10 place-items-center text-[10px] transition ${p === page ? "bg-[#28231F] text-white" : "border border-[#DED5C8] bg-white/40 text-[#62594E] hover:border-[#28231F]"}`}>{p}</Link>)}</nav>}
+      {totalPages > 1 && <nav className="noore-shop-pagination mt-16 flex items-center justify-center gap-2" aria-label="Pagination">{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => <Link key={p} href={makePageUrl(p)} className={`grid h-10 w-10 place-items-center text-[10px] transition ${p === page ? "bg-[#28231F] text-white" : "border border-[#DED5C8] bg-white/40 text-[#62594E] hover:border-[#28231F]"}`}>{p}</Link>)}</nav>}
     </div>
   </main>
 }
