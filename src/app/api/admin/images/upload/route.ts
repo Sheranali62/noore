@@ -8,7 +8,7 @@ const MAX_BYTES = 8 * 1024 * 1024
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"])
 
 export async function POST(request: Request) {
-  const auth = await requireAdmin(["SUPER_ADMIN", "ADMIN", "CONTENT_MANAGER"])
+  const auth = await requireAdmin(["SUPER_ADMIN", "ADMIN", "PRODUCT_MANAGER", "CONTENT_MANAGER"])
   if (!auth.session) return auth.response
 
   const token = process.env.BLOB_READ_WRITE_TOKEN
