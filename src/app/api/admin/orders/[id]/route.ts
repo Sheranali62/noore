@@ -97,6 +97,7 @@ export async function PATCH(
       selectedCourierName = courierCompany.name
     }
 
+    let previousStatus: string | null = null
     const order = await prisma.$transaction(async (tx) => {
       const current = await tx.order.findUnique({
         where: { id: params.id },
@@ -109,6 +110,7 @@ export async function PATCH(
         throw new Error("NOT_FOUND")
       }
 
+      previousStatus = current.status
       const nextStatus = status ?? current.status
 
       const wasCancelled =
@@ -337,24 +339,30 @@ export async function PATCH(
       })
     })
 
+    // Notify only for a real status transition. Await the attempt so
+    // serverless execution cannot be cut off; notification failure must not
+    // undo the order update.
     if (
       status &&
+      status !== previousStatus &&
       status !== "PENDING" &&
       order.user?.email
     ) {
-      void sendOrderStatusEmail({
-        to: order.user.email,
-        customerName: order.user.name,
-        orderNumber: order.orderNumber,
-        status: status as any,
-        trackingNumber: order.trackingNumber,
-        courier: order.courier,
-      }).catch((err) =>
-        console.error(
-          "Order status email failed",
-          err
-        )
-      )
+      try {
+        const notification = await sendOrderStatusEmail({
+          to: order.user.email,
+          customerName: order.user.name,
+          orderNumber: order.orderNumber,
+          status,
+          trackingNumber: order.trackingNumber,
+          courier: order.courier,
+        })
+        if (notification.skipped) {
+          console.warn("Order status email skipped", notification.reason)
+        }
+      } catch (err) {
+        console.error("Order status email failed", err)
+      }
     }
 
     return NextResponse.json({
