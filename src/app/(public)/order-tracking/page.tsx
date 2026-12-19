@@ -72,7 +72,7 @@ export default function OrderTrackingPage() {
   const isException = order?.status === "CANCELLED" || order?.status === "REFUNDED" || order?.status === "RETURNED"
 
   return (
-    <main className="min-h-screen bg-[#EEEDE6] py-10 text-[#343A30] md:py-16">
+    <main className="noore-tracking-page min-h-screen bg-[#F8F6F1] py-10 text-[#242424] md:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <header className="mx-auto max-w-2xl text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[#535F4C]/30 bg-[#C2C5B0]/35 text-[#535F4C]">
@@ -83,15 +83,15 @@ export default function OrderTrackingPage() {
           <p className="mt-4 text-sm leading-7 text-[#777967]">Your order journey, all in one place. Enter the order number and email address used at checkout to view the latest status.</p>
         </header>
 
-        <section className="mx-auto mt-9 max-w-3xl rounded-3xl border border-[#D8D8CB] bg-[#171315] p-5 shadow-2xl sm:p-7" aria-label="Order lookup">
+        <section className="mx-auto mt-9 max-w-3xl rounded-3xl border border-[#D8D8CB] bg-white p-5 shadow-sm sm:p-7" aria-label="Order lookup">
           <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
             <label className="block text-xs font-semibold uppercase tracking-[0.13em] text-[#535F4C]">
               Order number
-              <input value={orderNumber} onChange={e => setOrderNumber(e.target.value)} required autoComplete="off" spellCheck={false} className="mt-2.5 w-full rounded-xl border border-[#D8D8CB] bg-[#EEEDE6] px-4 py-3.5 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-[#81756d] focus:border-[#535F4C] focus:ring-2 focus:ring-[#535F4C]/20" placeholder="e.g. NOO-1234567890-123" />
+              <input value={orderNumber} onChange={e => setOrderNumber(e.target.value)} required autoComplete="off" spellCheck={false} className="mt-2.5 w-full rounded-xl border border-[#D8D8CB] bg-[#EEEDE6] px-4 py-3.5 text-sm font-normal normal-case tracking-normal text-[#242424] outline-none placeholder:text-[#77736D] focus:border-[#535F4C] focus:ring-2 focus:ring-[#535F4C]/20" placeholder="e.g. NOO-1234567890-123" />
             </label>
             <label className="block text-xs font-semibold uppercase tracking-[0.13em] text-[#535F4C]">
               Email address
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" className="mt-2.5 w-full rounded-xl border border-[#D8D8CB] bg-[#EEEDE6] px-4 py-3.5 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-[#81756d] focus:border-[#535F4C] focus:ring-2 focus:ring-[#535F4C]/20" placeholder="you@example.com" />
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" className="mt-2.5 w-full rounded-xl border border-[#D8D8CB] bg-[#EEEDE6] px-4 py-3.5 text-sm font-normal normal-case tracking-normal text-[#242424] outline-none placeholder:text-[#77736D] focus:border-[#535F4C] focus:ring-2 focus:ring-[#535F4C]/20" placeholder="you@example.com" />
             </label>
             <button type="submit" disabled={loading || !orderNumber.trim() || !email.trim()} className="inline-flex h-[50px] items-center justify-center gap-2 rounded-xl bg-[#535F4C] px-6 text-xs font-bold uppercase tracking-[0.14em] text-[#171315] transition hover:bg-[#d8b978] disabled:cursor-wait disabled:opacity-50">
               <Search className="h-4 w-4" />{loading ? "Checking…" : "Track order"}
@@ -104,10 +104,10 @@ export default function OrderTrackingPage() {
 
         {order && (
           <div className="mx-auto mt-7 max-w-3xl space-y-6" aria-live="polite">
-            <section className="rounded-3xl border border-[#D8D8CB] bg-[#171315] p-5 sm:p-8">
+            <section className="rounded-3xl border border-[#D8D8CB] bg-white p-5 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-5">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#535F4C]">Order confirmed in our system</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#535F4C]">Order details</p>
                   <h2 className="mt-2 break-all font-editorial text-3xl sm:text-4xl">#{order.orderNumber}</h2>
                   <p className="mt-2 text-xs text-[#777967]">Placed {new Date(order.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</p>
                 </div>
@@ -120,7 +120,7 @@ export default function OrderTrackingPage() {
 
               {order.trackingNumber && (
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#535F4C]/25 bg-[#535F4C]/10 p-4">
-                  <div><p className="text-[10px] uppercase tracking-[0.16em] text-[#b9aa98]">Courier tracking number</p><p className="mt-1 break-all font-semibold tracking-wide text-[#343A30]">{order.trackingNumber}</p>{order.courier && <p className="mt-1 text-xs text-[#b9aa98]">{order.courier}</p>}</div>
+                  <div><p className="text-[10px] uppercase tracking-[0.16em] text-[#b9aa98]">Courier tracking number</p><p className="mt-1 break-all font-semibold tracking-wide text-[#242424]">{order.trackingNumber}</p>{order.courier && <p className="mt-1 text-xs text-[#b9aa98]">{order.courier}</p>}</div>
                   <Truck className="h-5 w-5 text-[#535F4C]" />
                 </div>
               )}
@@ -163,8 +163,8 @@ export default function OrderTrackingPage() {
                 {order.items.map(item => (
                   <div key={item.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
                     <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-[#EEEDE6] sm:h-24 sm:w-20"><img src={item.product.images[0] || "/placeholder.jpg"} alt={item.product.name} className="h-full w-full object-cover" /></div>
-                    <div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#343A30]">{item.product.name}</p>{item.variant && <p className="mt-1 text-xs text-[#777967]">{item.variant.color} / {item.variant.size}</p>}<p className="mt-2 text-xs text-[#777967]">Qty {item.quantity} × PKR {item.price.toLocaleString()}</p></div>
-                    <p className="shrink-0 text-sm font-semibold tabular-nums text-[#343A30]">PKR {item.total.toLocaleString()}</p>
+                    <div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#242424]">{item.product.name}</p>{item.variant && <p className="mt-1 text-xs text-[#777967]">{item.variant.color} / {item.variant.size}</p>}<p className="mt-2 text-xs text-[#777967]">Qty {item.quantity} × PKR {item.price.toLocaleString()}</p></div>
+                    <p className="shrink-0 text-sm font-semibold tabular-nums text-[#242424]">PKR {item.total.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
