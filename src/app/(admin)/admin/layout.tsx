@@ -16,8 +16,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const initials = displayName.slice(0, 2).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-[#0c0c0b] text-white">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-[#d6ae72]/25 bg-[#090909] px-5 py-6 lg:flex lg:flex-col">
+    <div className="min-h-screen bg-[#0c0c0b]">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-[#d6ae72]/25 bg-[#090909] px-5 py-6 text-white lg:flex lg:flex-col">
         <Link href="/admin" className="border-b border-white/10 px-2 pb-6">
           <div className="font-editorial text-[38px] leading-none tracking-wide text-[#e8c98e]">NOORÉ</div>
           <div className="mt-2 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#d6ae72]/70">Fashion · Style · You</div>
@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 border-b border-[#d6ae72]/20 bg-[#0c0c0b]/95 px-4 shadow-[0_8px_30px_rgba(0,0,0,.2)] backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-[#d6ae72]/20 bg-[#0c0c0b]/95 px-4 text-white shadow-[0_8px_30px_rgba(0,0,0,.2)] backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex min-h-[72px] items-center justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3 lg:max-w-[520px]">
               <div className="lg:hidden"><MobileAdminNav email={email} /></div>
@@ -44,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </div>
           </div>
         </header>
-        <main className="min-h-[calc(100vh-72px)] bg-[radial-gradient(ellipse_at_top_left,rgba(214,174,114,.055),transparent_35%),#0c0c0b] p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="min-h-[calc(100vh-72px)] bg-[radial-gradient(ellipse_at_top_left,rgba(214,174,114,.055),transparent_35%),#0c0c0b] p-4 text-[#171717] sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   )
