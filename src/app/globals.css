@@ -2151,3 +2151,61 @@ html.dark .noore-sage-theme select {
     scroll-margin-top: 76px;
   }
 }
+
+/* NOORÉ admin workspace: keep every admin tab and form readable in the
+   black-and-gold studio, independent of the storefront day/night theme. */
+.admin-workspace {
+  color: #f5f1e9;
+  color-scheme: dark;
+}
+.admin-workspace h1,
+.admin-workspace h2,
+.admin-workspace h3,
+.admin-workspace h4,
+.admin-workspace label,
+.admin-workspace legend {
+  color: #f5f1e9;
+}
+.admin-workspace p,
+.admin-workspace .text-secondary {
+  color: #b9b1a5;
+}
+.admin-workspace input:not([type="checkbox"]):not([type="radio"]),
+.admin-workspace textarea,
+.admin-workspace select {
+  background-color: #1b1a18 !important;
+  color: #f5f1e9 !important;
+  border: 1px solid #51483b !important;
+}
+.admin-workspace input::placeholder,
+.admin-workspace textarea::placeholder {
+  color: #b9b1a5 !important;
+  opacity: 1;
+}
+.admin-workspace select option {
+  background: #1b1a18;
+  color: #f5f1e9;
+}
+.admin-workspace input:focus,
+.admin-workspace textarea:focus,
+.admin-workspace select:focus {
+  border-color: #d6ae72 !important;
+  outline: 2px solid rgba(214,174,114,.22);
+  outline-offset: 1px;
+}
+.admin-workspace input:disabled,
+.admin-workspace textarea:disabled,
+.admin-workspace select:disabled {
+  color: #aaa196 !important;
+  opacity: 1;
+}
+.admin-workspace .bg-white {
+  background-color: #191816 !important;
+}
+.admin-workspace .border-cream {
+  border-color: #51483b !important;
+}
+.admin-workspace button:focus-visible,
+.admin-workspace a:focus-visible {
+  outline-color: #d6ae72;
+}
