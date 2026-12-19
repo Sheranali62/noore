@@ -33,6 +33,7 @@ export function EditorialLanding({
   href?: string
   products: LandingProduct[]
   secondaryTitle?: string
+  pageClass?: string
 }) {
   return (
     <main className={`noore-editorial-landing ${pageClass} bg-cream text-charcoal`}>
