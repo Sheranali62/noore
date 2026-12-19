@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import { createPortal } from "react-dom"
 import { Heart, ShoppingBag, ArrowUpRight, X, Eye } from "lucide-react"
 import { useCart } from "@/components/cart/cart-context"
 
@@ -125,7 +126,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
         )}
       </div>
 
-      {quickViewOpen && <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#171316]/70 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={name + " quick view"} onClick={() => setQuickViewOpen(false)}>
+      {quickViewOpen && typeof document !== "undefined" && createPortal(<div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#171316]/70 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={name + " quick view"} onClick={() => setQuickViewOpen(false)}>
         <div className="relative grid max-h-[92vh] w-full max-w-3xl overflow-y-auto bg-[#F8F6F1] shadow-2xl sm:grid-cols-2" onClick={event => event.stopPropagation()}>
           <button type="button" onClick={() => setQuickViewOpen(false)} aria-label="Close quick view" className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[#242424] shadow"><X className="h-4 w-4" /></button>
           <div className="relative aspect-[4/5] bg-[#EEE8DC] sm:aspect-auto sm:min-h-[440px]"><img src={imageFailed ? "/placeholder.jpg" : image || "/placeholder.jpg"} alt={name} className="h-full w-full object-cover" /></div>
@@ -142,7 +143,7 @@ export function ProductCard({ id, name, slug, price, salePrice, image, hoverImag
             </div>
           </div>
         </div>
-      </div>}
+      </div>, document.body)}
     </article>
   )
 }
