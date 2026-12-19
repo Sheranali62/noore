@@ -2366,3 +2366,48 @@ html.dark .noore-sage-theme select {
     overflow-x: clip;
   }
 }
+
+
+/* Migrate older public templates that still carry the former sage palette. */
+.noore-global-design #main-content [class*="bg-[#535F4C]"],
+.noore-global-design #main-content [class*="bg-[#465340]"],
+.noore-global-design #main-content [class*="bg-[#3F4B39]"],
+.noore-global-design #main-content [class*="bg-[#333A30]"] {
+  background-color: #242424 !important;
+  color: #F8F6F1 !important;
+}
+.noore-global-design #main-content [class*="text-[#333A30]"],
+.noore-global-design #main-content [class*="text-[#3F4B39]"],
+.noore-global-design #main-content [class*="text-[#62685D]"],
+.noore-global-design #main-content [class*="text-[#535F4C]"] {
+  color: #242424 !important;
+}
+.noore-global-design #main-content [class*="bg-[#F7F6F2]"],
+.noore-global-design #main-content [class*="bg-[#F5F6F0]"] {
+  background-color: #F8F6F1 !important;
+}
+.noore-global-design #main-content [class*="border-[#D8D5CA]"],
+.noore-global-design #main-content [class*="border-[#535F4C]"] {
+  border-color: #E9E1D5 !important;
+}
+.noore-global-design #main-content [class*="text-[#777967]"],
+.noore-global-design #main-content [class*="text-[#77736D]"] {
+  color: #77736D !important;
+}
+.noore-global-design #main-content [class*="bg-[#535F4C]"] a,
+.noore-global-design #main-content [class*="bg-[#535F4C]"] p,
+.noore-global-design #main-content [class*="bg-[#535F4C]"] h1,
+.noore-global-design #main-content [class*="bg-[#535F4C]"] h2,
+.noore-global-design #main-content [class*="bg-[#535F4C]"] h3 {
+  color: #F8F6F1 !important;
+}
+.noore-global-design .noore-checkout-page {
+  background: #F8F6F1 !important;
+  color: #242424 !important;
+}
+.noore-global-design .noore-checkout-page section,
+.noore-global-design .noore-checkout-page form,
+.noore-global-design .noore-checkout-page aside > section,
+.noore-global-design .noore-checkout-page > div > div > div > div {
+  border-color: #E9E1D5;
+}
