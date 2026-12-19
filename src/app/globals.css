@@ -2209,3 +2209,37 @@ html.dark .noore-sage-theme select {
 .admin-workspace a:focus-visible {
   outline-color: #d6ae72;
 }
+
+
+/* Product detail clarity: keep the gallery fully visible and summary text
+   readable even when Studio theme tokens override legacy storefront colors. */
+.noore-product-detail .noore-product-summary {
+  color: #242424 !important;
+}
+.noore-product-detail .noore-product-summary p,
+.noore-product-detail .noore-product-summary label,
+.noore-product-detail .noore-product-summary span,
+.noore-product-detail .noore-product-summary a {
+  text-shadow: none;
+}
+.noore-product-detail [aria-label="Product images"] img {
+  image-rendering: auto;
+}
+.noore-product-detail [aria-label="Product images"] > div > div:last-child {
+  min-width: 0;
+}
+.noore-product-detail [aria-label="Product images"] button:focus-visible,
+.noore-product-detail .noore-product-summary button:focus-visible {
+  outline: 2px solid #9b8056;
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .noore-product-detail [aria-label="Product images"] > div > div:last-child > div {
+    min-height: min(76vh, 860px);
+  }
+}
+@media (max-width: 767px) {
+  .noore-product-detail [aria-label="Product images"] > div > div:last-child > div {
+    min-height: 0;
+  }
+}
