@@ -263,15 +263,6 @@ export function ProductDetail({ product, relatedProducts }: Props) {
 
           {product.description ? <div className="mt-4 max-w-xl"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#71695f]">The NOORÉ edit</p><p className="max-w-xl whitespace-pre-line text-[14px] leading-7 text-[#403b35]">{product.description}</p></div> : <div className="mt-4 max-w-xl"><p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#71695f]">Product details</p><p className="mt-2 text-sm leading-7 text-[#403b35]">Explore the product specifications below for available details about this piece.</p></div>}
 
-
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl font-medium tracking-tight">{money(currentPrice)}</span>
-              {isOnSale && <span className="text-sm text-secondary line-through">{money(originalPrice)}</span>}
-              {isOnSale && <span className="bg-[#242424] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F8F6F1]">Save {discount}%</span>}
-            </div>
-            <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-secondary">Prices include applicable taxes</p>
-          </div>
-
           {product.variants.length > 0 && <div className="mt-6 space-y-6">
             <div>
               <div className="mb-3 flex items-center justify-between"><label className="text-xs font-semibold uppercase tracking-[0.16em]">Color <span className="font-normal normal-case tracking-normal text-secondary">— {selectedColor}</span></label></div>
