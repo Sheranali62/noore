@@ -142,6 +142,17 @@ export default async function HomePage() {
     prisma.heroBanner.findFirst({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
   ])
 
+  let campaignVideo: { desktop?: string; mobile?: string; poster?: string } = {}
+  try {
+    if (heroCampaign?.video) {
+      const parsed = JSON.parse(heroCampaign.video)
+      if (parsed && typeof parsed === "object") campaignVideo = parsed
+      else campaignVideo = { desktop: heroCampaign.video }
+    }
+  } catch {
+    if (heroCampaign?.video) campaignVideo = { desktop: heroCampaign.video }
+  }
+
   let homepageDesign: ReturnType<typeof normalizeHomepageDesign> | null = null
   try { if (designRow?.value) homepageDesign = normalizeHomepageDesign(JSON.parse(designRow.value)) } catch {}
 
@@ -191,11 +202,13 @@ export default async function HomePage() {
       {/* Main seasonal campaign */}
       <section className="relative isolate min-h-[440px] overflow-hidden bg-[#29251f] text-white sm:min-h-[540px] lg:min-h-[660px]">
         <img
-          src="https://pnvsb3xclmprtvkz.public.blob.vercel-storage.com/noore/storefront/1797613895627-d5e3786e-0920-40c9-a463-d4903fd6b643-Burgundy-Couture-Among-Roses-CIOSd027cze7SFaUO0LkfzrvQMGx8R.webp"
+          src={heroCampaign?.mobileImage || "https://pnvsb3xclmprtvkz.public.blob.vercel-storage.com/noore/storefront/1797613895627-d5e3786e-0920-40c9-a463-d4903fd6b643-Burgundy-Couture-Among-Roses-CIOSd027cze7SFaUO0LkfzrvQMGx8R.webp"}
           alt="NOORÉ seasonal fashion campaign"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className={`absolute inset-0 h-full w-full object-cover object-center ${campaignVideo.mobile ? "hidden" : ""}`}
           fetchPriority="high"
         />
+        {campaignVideo.desktop && <video key={campaignVideo.desktop} src={campaignVideo.desktop} poster={campaignVideo.poster || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="NOORÉ desktop fashion campaign" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" />}
+        {campaignVideo.mobile && <video key={campaignVideo.mobile} src={campaignVideo.mobile} poster={campaignVideo.poster || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="NOORÉ mobile fashion campaign" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />}
         <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="relative mx-auto flex min-h-[440px] max-w-[1600px] items-end px-5 pb-12 sm:min-h-[540px] sm:px-10 sm:pb-16 lg:min-h-[660px] lg:px-16">
           <div className="max-w-xl">
