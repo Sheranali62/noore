@@ -85,7 +85,7 @@ export default function CartPage() {
                 const variantLabel = (item as any).variantLabel as string | undefined
                 const itemKey = item.id || item.productId
                 return (
-                  <article key={itemKey} className="p-3 sm:p-5 flex gap-3 sm:gap-4 md:gap-6">
+                  <article key={itemKey} className="noore-cart-item p-3 sm:p-5 flex gap-3 sm:gap-4 md:gap-6">
                     <Link href={`/product/${item.slug}`} className="shrink-0">
                       <img src={item.image} alt={item.name} className="h-28 w-20 sm:h-40 sm:w-32 object-cover bg-[#E9E1D5]" />
                     </Link>
@@ -129,7 +129,7 @@ export default function CartPage() {
           </section>
 
           <aside className="lg:sticky lg:top-24 space-y-4">
-            <div className="bg-[#F8F6F1] border border-[#D8C6A5] p-5 md:p-6">
+            <div className="noore-cart-summary bg-[#F8F6F1] border border-[#D8C6A5] p-5 md:p-6">
               <div className="mb-5">
                 <div className="flex justify-between text-xs mb-2">
                   <span>{remainingForFreeShipping > 0 ? `Add PKR ${remainingForFreeShipping.toLocaleString()} for free shipping` : "You unlocked free shipping"}</span>
