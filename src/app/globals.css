@@ -2243,3 +2243,126 @@ html.dark .noore-sage-theme select {
     min-height: 0;
   }
 }
+
+
+/* NOORE luxury storefront system — final shared rules for every public route. */
+.noore-global-design {
+  background: #F8F6F1 !important;
+  color: #242424 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+.noore-global-design #main-content,
+.noore-global-design main {
+  background: #F8F6F1 !important;
+  color: #242424 !important;
+}
+.noore-global-design #main-content h1,
+.noore-global-design #main-content h2,
+.noore-global-design #main-content h3,
+.noore-global-design #main-content .font-editorial {
+  color: #242424;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400;
+}
+.noore-global-design #main-content p,
+.noore-global-design #main-content label,
+.noore-global-design #main-content li {
+  line-height: 1.7;
+}
+.noore-global-design header.sticky {
+  background: #FFFFFF !important;
+  color: #242424 !important;
+  border-color: #E9E1D5 !important;
+  box-shadow: 0 2px 18px rgba(36,36,36,.035);
+}
+.noore-global-design header.sticky a,
+.noore-global-design header.sticky button {
+  color: #242424 !important;
+}
+.noore-global-design .noore-global-announcement {
+  background: #242424 !important;
+  color: #FFFFFF !important;
+  border-color: #242424 !important;
+}
+.noore-global-design .noore-global-footer {
+  background: #242424 !important;
+  color: #F8F6F1 !important;
+  border-color: #4A4640 !important;
+}
+.noore-global-design .noore-global-footer p,
+.noore-global-design .noore-global-footer a {
+  color: #F8F6F1 !important;
+}
+.noore-global-design .noore-global-footer a:hover {
+  color: #D8C6A5 !important;
+}
+.noore-global-design #main-content button,
+.noore-global-design #main-content a[class*="rounded"][class*="border"] {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.noore-global-design #main-content input,
+.noore-global-design #main-content textarea,
+.noore-global-design #main-content select {
+  border-color: #D8D0C4;
+  background-color: #FFFFFF;
+  color: #242424;
+  border-radius: 2px;
+}
+.noore-global-design #main-content input:focus,
+.noore-global-design #main-content textarea:focus,
+.noore-global-design #main-content select:focus {
+  border-color: #9B8665;
+  outline: 2px solid rgba(216,198,165,.25);
+  outline-offset: 1px;
+}
+.noore-global-design #main-content [class*="border-"] {
+  border-color: #E9E1D5;
+}
+.noore-global-design #main-content .noore-product-detail {
+  color: #242424 !important;
+}
+.noore-global-design #main-content .noore-product-detail h1 {
+  color: #242424 !important;
+}
+.noore-global-design #main-content .noore-product-detail button[aria-pressed="true"] {
+  border-color: #242424 !important;
+  background: #F1ECE3 !important;
+  color: #242424 !important;
+}
+.noore-global-design #main-content .noore-product-detail .bg-charcoal,
+.noore-global-design #main-content .noore-product-detail .btn-primary {
+  background: #242424 !important;
+  color: #FFFFFF !important;
+}
+.noore-global-design #main-content .noore-product-detail .bg-charcoal:hover,
+.noore-global-design #main-content .noore-product-detail .btn-primary:hover {
+  background: #4A4640 !important;
+}
+.noore-global-design #main-content .noore-product-detail section[aria-label="Product images"] > div > div:last-child {
+  background: #F1ECE3 !important;
+}
+.noore-global-design #main-content .noore-product-detail section[aria-label="Product images"] button[aria-current="true"] {
+  outline-color: #9B8665 !important;
+}
+@media (max-width: 767px) {
+  .noore-global-design {
+    background: #F8F6F1 !important;
+    color: #242424 !important;
+    text-align: left;
+  }
+  .noore-global-design header.sticky {
+    background: #FFFFFF !important;
+    color: #242424 !important;
+  }
+  .noore-global-design .noore-global-announcement {
+    background: #242424 !important;
+    color: #FFFFFF !important;
+  }
+  .noore-global-design .noore-global-footer {
+    background: #242424 !important;
+    color: #F8F6F1 !important;
+  }
+  .noore-global-design #main-content {
+    overflow-x: clip;
+  }
+}
