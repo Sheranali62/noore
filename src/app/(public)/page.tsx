@@ -187,7 +187,7 @@ export default async function HomePage() {
           : null
 
   return (
-    <main className="overflow-hidden bg-[#F8F6F1] text-[#242424]">
+    <main className="noore-home overflow-hidden bg-[#F8F6F1] text-[#242424]">
       {interestLabel && (
         <div className="border-b border-[#E9E1D5] bg-[#242424] text-white">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3 md:px-8">
@@ -200,7 +200,7 @@ export default async function HomePage() {
       )}
 
       {/* Main seasonal campaign */}
-      <section className="relative isolate min-h-[520px] overflow-hidden bg-[#29251f] text-white sm:min-h-[620px] lg:min-h-[760px]">
+      <section className="noore-home-hero relative isolate min-h-[560px] overflow-hidden bg-[#29251f] text-white sm:min-h-[680px] lg:min-h-[790px]">
         <img
           src={heroCampaign?.mobileImage || "https://pnvsb3xclmprtvkz.public.blob.vercel-storage.com/noore/storefront/1797613895627-d5e3786e-0920-40c9-a463-d4903fd6b643-Burgundy-Couture-Among-Roses-CIOSd027cze7SFaUO0LkfzrvQMGx8R.webp"}
           alt="NOORÉ seasonal fashion campaign"
@@ -209,17 +209,17 @@ export default async function HomePage() {
         />
         {campaignVideo.desktop && <video key={campaignVideo.desktop} src={campaignVideo.desktop} poster={campaignVideo.poster || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="NOORÉ desktop fashion campaign" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" />}
         {campaignVideo.mobile && <video key={campaignVideo.mobile} src={campaignVideo.mobile} poster={campaignVideo.poster || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="NOORÉ mobile fashion campaign" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#17130f]/75 via-[#17130f]/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#17130f]/80 via-[#17130f]/38 to-[#17130f]/5" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
         <div className="absolute right-6 top-8 hidden border border-white/35 px-5 py-4 text-center backdrop-blur-sm md:block"><span className="block text-[8px] uppercase tracking-[.3em] text-white/75">The NOORÉ</span><span className="mt-1 block font-editorial text-xl italic">New Season</span></div>
-        <div className="relative mx-auto flex min-h-[440px] max-w-[1600px] items-end px-5 pb-16 sm:min-h-[620px] sm:px-10 sm:pb-20 lg:min-h-[760px] lg:px-16">
-          <div className="max-w-xl">
-            <p className="text-[9px] font-semibold uppercase tracking-[.28em] text-white/80">{homepageDesign?.heroKicker || "THE NEW SEASON · NOORÉ"}</p>
-            <h1 className="mt-4 font-editorial text-6xl leading-[.9] tracking-[-.035em] sm:text-7xl md:text-8xl">{homepageDesign?.heroHeading || "A season of style."}</h1>
-            <p className="mt-6 max-w-md border-l border-[#D8C6A5] pl-4 text-sm leading-7 text-white/85">{homepageDesign?.heroDescription || "Discover considered pieces for every moment."}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/new-in" className="inline-flex min-h-11 items-center bg-[#D8C6A5] px-8 text-[9px] font-semibold uppercase tracking-[.2em] text-[#242424] transition duration-300 hover:bg-white">Shop new in</Link>
-              <Link href="/products" className="inline-flex min-h-11 items-center border border-white/75 px-8 text-[9px] font-semibold uppercase tracking-[.2em] text-white transition duration-300 hover:bg-white hover:text-[#242424]">Shop all</Link>
+        <div className="relative mx-auto flex min-h-[500px] max-w-[1600px] items-end px-5 pb-16 sm:min-h-[680px] sm:px-10 sm:pb-24 lg:min-h-[790px] lg:px-16">
+          <div className="noore-hero-copy max-w-2xl">
+            <p className="inline-flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[.32em] text-[#E7D3B4]"><span className="h-px w-8 bg-[#D8C6A5]" />{homepageDesign?.heroKicker || "THE NEW SEASON · NOORÉ"}</p>
+            <h1 className="mt-5 max-w-[780px] font-editorial text-6xl leading-[.88] tracking-[-.045em] sm:text-7xl md:text-[104px]">{homepageDesign?.heroHeading || "A season of style."}</h1>
+            <p className="mt-7 max-w-lg border-l border-[#D8C6A5] pl-5 text-sm leading-7 text-white/90 sm:text-base sm:leading-8">{homepageDesign?.heroDescription || "Discover considered pieces for every moment."}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/new-in" className="noore-hero-primary inline-flex min-h-12 items-center justify-center bg-[#E5D1B0] px-9 text-[9px] font-semibold uppercase tracking-[.22em] text-[#242424] transition duration-300 hover:bg-white">Shop new in</Link>
+              <Link href="/products" className="inline-flex min-h-12 items-center justify-center border border-white/75 bg-black/10 px-9 text-[9px] font-semibold uppercase tracking-[.22em] text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-[#242424]">Shop all</Link>
             </div>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default async function HomePage() {
       </nav>
 
       {/* Four campaign tiles */}
-      <section className="bg-white px-4 py-12 sm:px-6 md:px-8 md:py-16">
+      <section className="noore-collections bg-white px-4 py-14 sm:px-6 md:px-8 md:py-20">
         <div className="mx-auto max-w-[1440px]">
           <div className="mb-7 flex items-end justify-between border-b border-[#E9E1D5] pb-5">
             <div>
@@ -251,14 +251,14 @@ export default async function HomePage() {
             </div>
             <Link href="/collections" className="text-[9px] font-semibold uppercase tracking-[.16em] underline underline-offset-4">View all</Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <div className="noore-collection-grid grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {[
               { title: "New Season", image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100&q=85&auto=format&fit=crop", href: "/new-in" },
               { title: "Unstitched Edit", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Unstitched" },
               { title: "The Western Edit", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Western%20Wear" },
               { title: "Finishing Touches", image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1100&q=85&auto=format&fit=crop", href: "/products?category=Accessories" },
             ].map((item) => (
-              <Link key={item.title} href={item.href} className="group relative isolate overflow-hidden bg-[#E9E1D5] text-white">
+              <Link key={item.title} href={item.href} className="noore-collection-tile group relative isolate overflow-hidden bg-[#E9E1D5] text-white">
                 <div className="aspect-[.78] bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url('${item.image}')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                 <div className="absolute inset-x-3 bottom-4 sm:inset-x-5 sm:bottom-5">
@@ -274,7 +274,7 @@ export default async function HomePage() {
 
       {/* New arrivals product rail */}
       {newProducts.length > 0 && (
-        <section className="bg-[#F8F6F1] py-16 sm:py-20 md:py-24">
+        <section className="noore-home-products bg-[#F8F6F1] py-16 sm:py-20 md:py-24">
           <div className="mx-auto max-w-[1440px] px-3 sm:px-5 md:px-8">
             <div className="flex items-end justify-between gap-6 border-b border-[#E9E1D5] pb-5">
               <div><p className="text-[9px] uppercase tracking-[0.32em] text-black/40">Just landed</p><h2 className="mt-2 font-editorial text-4xl leading-none md:text-5xl">New In.</h2></div>
@@ -290,7 +290,7 @@ export default async function HomePage() {
       )}
 
       {/* Category tabs and genuine best sellers */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="noore-trending bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
           <div className="text-center">
             <p className="text-[9px] uppercase tracking-[.28em] text-[#77736D]">The pieces everyone is viewing</p>
@@ -346,7 +346,7 @@ export default async function HomePage() {
       </section>
 
       {/* Brand journal / inspiration */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="noore-journal bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8">
           <div className="mb-8 text-center">
             <p className="text-[9px] uppercase tracking-[.3em] text-[#77736D]">NOORÉ / STYLE JOURNAL</p>
