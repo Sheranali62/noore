@@ -40,7 +40,6 @@ export function ProductDetail({ product, relatedProducts }: Props) {
   const [selectedImage, setSelectedImage] = useState(0)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
-  const [loadedGalleryImage, setLoadedGalleryImage] = useState("")
   const [quantity, setQuantity] = useState(1)
   const variantColorNames = new Set(product.variants.map(v => v.color.trim().toLowerCase()))
   const validSizeVariants = product.variants.filter(v => !variantColorNames.has(v.size.trim().toLowerCase()))
@@ -220,7 +219,6 @@ export function ProductDetail({ product, relatedProducts }: Props) {
                   alt={`${product.name} — product view ${selectedImage + 1}`}
                   fetchPriority="high"
                   decoding="async"
-                  onLoad={() => setLoadedGalleryImage(activeImageKey)}
                   onError={() => markImageFailed(displayImages[selectedImage])}
                   className="absolute inset-0 h-full w-full object-contain p-0 sm:p-1"
                 />
