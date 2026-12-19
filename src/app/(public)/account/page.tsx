@@ -53,7 +53,7 @@ export default async function AccountPage() {
   if (!user) redirect("/login")
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] py-8 md:py-12">
+    <div className="noore-account-page min-h-screen bg-[#F8F6F1] py-8 md:py-12">
       <div className="max-w-6xl mx-auto px-4">
         <section className="relative overflow-hidden rounded-[2rem] bg-[#242424] text-[#F8F6F1] p-7 md:p-10">
           <div className="relative z-10 max-w-2xl">
