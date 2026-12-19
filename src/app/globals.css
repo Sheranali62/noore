@@ -3116,3 +3116,99 @@ button, a, [role="button"] {
   .noore-checkout-form input,
   .noore-checkout-form select { transition:none; }
 }
+
+
+/* NOORÉ customer account, order history and tracking refinement */
+.noore-account-page,
+.noore-orders-page,
+.noore-order-detail-page,
+.noore-tracking-page {
+  color: #242424;
+}
+.noore-account-page section,
+.noore-orders-page article,
+.noore-order-detail-page section {
+  border-color: #e9e1d5;
+}
+.noore-account-page a,
+.noore-orders-page a,
+.noore-order-detail-page a {
+  text-underline-offset: 4px;
+}
+.noore-account-page section:first-child {
+  box-shadow: 0 18px 55px rgba(36, 36, 36, .10);
+}
+.noore-account-page section:first-child p {
+  color: rgba(248,246,241,.72);
+}
+.noore-account-page section:nth-of-type(2) > div {
+  box-shadow: 0 8px 24px rgba(36,36,36,.035);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.noore-account-page section:nth-of-type(2) > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(36,36,36,.08);
+}
+.noore-account-page section:last-child {
+  box-shadow: 0 10px 35px rgba(36,36,36,.04);
+}
+.noore-orders-page article,
+.noore-order-detail-page section {
+  box-shadow: 0 10px 32px rgba(36,36,36,.035);
+}
+.noore-orders-page article:hover {
+  border-color: #d8c6a5;
+}
+.noore-tracking-page input {
+  color: #242424 !important;
+  background: #fff !important;
+  border-color: #e9e1d5 !important;
+}
+.noore-tracking-page input:focus {
+  border-color: #b99c6b !important;
+  box-shadow: 0 0 0 3px rgba(185,156,107,.14) !important;
+}
+.noore-tracking-page section[aria-label="Order lookup"] {
+  border-color: #e9e1d5;
+  box-shadow: 0 14px 38px rgba(36,36,36,.06);
+}
+.noore-tracking-page section[aria-label="Order lookup"] label {
+  color: #6f6a62;
+}
+.noore-tracking-page section[aria-label="Order lookup"] p {
+  color: #77736d;
+}
+.noore-tracking-page section[aria-label="Order lookup"] button {
+  background: #242424;
+  color: #fff;
+}
+.noore-tracking-page section[aria-label="Order lookup"] button:hover {
+  background: #4a473f;
+}
+.noore-tracking-page > div > section:not([aria-label="Order lookup"]) {
+  border-color: #e9e1d5;
+  box-shadow: 0 12px 36px rgba(36,36,36,.045);
+}
+.noore-tracking-page .text-\[\#777967\] {
+  color: #77736d;
+}
+@media (max-width: 640px) {
+  .noore-account-page,
+  .noore-orders-page,
+  .noore-order-detail-page,
+  .noore-tracking-page {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .noore-account-page section:first-child {
+    border-radius: 1.4rem;
+    padding: 1.5rem;
+  }
+  .noore-orders-page article {
+    border-radius: 1.35rem;
+    padding: 1rem;
+  }
+  .noore-tracking-page section[aria-label="Order lookup"] {
+    border-radius: 1.4rem;
+  }
+}
