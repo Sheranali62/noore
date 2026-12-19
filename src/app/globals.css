@@ -2578,3 +2578,134 @@ button, a, [role="button"] {
     font-size: 13px !important;
   }
 }
+
+
+/* NOORÉ product page — premium detail layout and mobile shopping ergonomics */
+.noore-product-detail {
+  --noore-detail-ink: #242424;
+  --noore-detail-muted: #77736d;
+  --noore-detail-line: #e9e1d5;
+  color: var(--noore-detail-ink);
+}
+.noore-product-detail .noore-product-summary {
+  padding: 2px 0;
+}
+.noore-product-detail .noore-product-summary h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.noore-product-detail .noore-product-summary > div:nth-child(2) {
+  border-color: var(--noore-detail-line);
+}
+.noore-product-detail .noore-add-to-bag,
+.noore-product-detail .noore-mobile-buy-button {
+  background: #242424 !important;
+  color: #fff !important;
+  border: 1px solid #242424;
+}
+.noore-product-detail .noore-add-to-bag:hover,
+.noore-product-detail .noore-mobile-buy-button:hover {
+  background: #49443d !important;
+  border-color: #49443d !important;
+}
+.noore-product-detail .noore-product-summary button:not(.noore-add-to-bag):focus-visible,
+.noore-product-detail .noore-product-summary a:focus-visible {
+  outline: 2px solid #9b8056;
+  outline-offset: 3px;
+}
+.noore-product-detail .noore-product-summary [aria-pressed="true"] {
+  box-shadow: 0 0 0 1px rgba(155,128,86,.2);
+}
+.noore-product-detail .noore-product-summary > div:has(> .noore-add-to-bag) {
+  align-items: stretch;
+}
+.noore-product-detail .noore-mobile-buybar {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.noore-product-detail .noore-mobile-buybar p:first-child {
+  color: #242424;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.noore-product-detail .noore-mobile-buybar p:nth-child(2) {
+  color: #6f685e;
+  font-size: 11px;
+  margin-top: 3px;
+}
+@media (max-width: 767px) {
+  .noore-product-detail {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+  .noore-product-detail .mb-8.flex.items-center {
+    margin-bottom: 14px;
+    padding-bottom: 11px;
+    font-size: 9px;
+  }
+  .noore-product-detail > .grid {
+    gap: 22px;
+  }
+  .noore-product-detail [aria-label="Product images"] > div {
+    gap: 9px;
+  }
+  .noore-product-detail [aria-label="Product images"] > div > div:last-child {
+    border-color: #e9e1d5;
+    box-shadow: 0 8px 24px rgba(36,36,36,.055);
+  }
+  .noore-product-detail .noore-product-summary {
+    padding: 4px 1px 0;
+  }
+  .noore-product-detail .noore-product-summary h1 {
+    max-width: 20ch;
+    font-size: clamp(1.9rem, 8vw, 2.45rem);
+    line-height: 1.08;
+  }
+  .noore-product-detail .noore-product-summary > div:nth-child(2) {
+    margin-top: 16px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  .noore-product-detail .noore-product-summary > div:nth-child(2) span:first-child {
+    font-size: 23px;
+  }
+  .noore-product-detail .noore-product-summary button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .noore-product-detail .noore-product-summary [aria-pressed] {
+    min-height: 44px;
+  }
+  .noore-product-detail .noore-product-summary > div:has(> .noore-add-to-bag) {
+    gap: 9px;
+  }
+  .noore-product-detail .noore-add-to-bag {
+    min-height: 50px;
+    letter-spacing: .14em;
+  }
+  .noore-product-detail .noore-mobile-buybar {
+    gap: 10px;
+    border-top: 1px solid rgba(216,198,165,.7);
+  }
+  .noore-product-detail .noore-mobile-buy-button {
+    min-width: 126px;
+    min-height: 46px;
+    justify-content: center;
+  }
+  .noore-product-detail .noore-product-summary > div:has(> .noore-add-to-bag) + div {
+    border-color: #e9e1d5;
+    border-radius: 3px;
+  }
+}
+@media (max-width: 380px) {
+  .noore-product-detail .noore-mobile-buybar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .noore-product-detail .noore-mobile-buy-button {
+    min-width: 112px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 9px;
+  }
+}
