@@ -25,7 +25,7 @@ export default async function CollectionsPage() {
   const p = (await getPageContent()).collections
   return (
     <main className="noore-collections-page bg-[#F8F6F1] text-[#242424]">
-      <section className="relative overflow-hidden border-b border-[#E9E1D5]">
+      <section className="noore-collections-intro relative overflow-hidden border-b border-[#E9E1D5]">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
           <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#77736D]">{p.eyebrow}</p>
           <h1 className="mt-4 max-w-4xl font-editorial text-5xl leading-[.95] md:text-8xl">{p.title}</h1>
@@ -36,14 +36,14 @@ export default async function CollectionsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
+      <section className="noore-collections-grid-section mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
         <div className="mb-9 flex items-end justify-between gap-5">
           <div><p className="text-[9px] uppercase tracking-[0.28em] text-[#77736D]">The NOORÉ edit</p><h2 className="mt-2 font-editorial text-4xl md:text-5xl">{p.secondaryTitle}</h2></div>
           <Link href={p.buttonUrl} className="hidden text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4 md:block">{p.buttonText}</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {collections.map(([name, copy, image, href], i) => (
-            <Link href={href} key={name} className={`group relative overflow-hidden bg-[#242424] text-white ${i === 0 || i === 3 ? "sm:row-span-2 min-h-[620px]" : "min-h-[430px]"}`}>
+            <Link href={href} key={name} className={`noore-collection-tile group relative overflow-hidden bg-[#242424] text-white ${i === 0 || i === 3 ? "sm:row-span-2 min-h-[620px]" : "min-h-[430px]"}`}>
               <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading={i < 3 ? "eager" : "lazy"} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
@@ -57,7 +57,7 @@ export default async function CollectionsPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#E9E1D5] bg-[#F1EDE5]">
+      <section className="noore-collections-departments border-y border-[#E9E1D5] bg-[#F1EDE5]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8 md:py-20">
           {departments.map(([name, copy, href]) => <Link href={href} key={name} className="group border-t border-[#E9E1D5] pt-5"><p className="text-[9px] uppercase tracking-[0.28em] text-[#77736D]">Shop</p><h2 className="mt-2 font-editorial text-4xl">{name}</h2><p className="mt-3 text-sm leading-6 text-[#77736D]">{copy}</p><span className="mt-5 inline-block text-[9px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4 group-hover:no-underline">View department</span></Link>)}
         </div>
