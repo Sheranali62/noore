@@ -52,41 +52,75 @@ export default async function ProductsPage({ searchParams }: { searchParams?: Re
     return `/products?${params.toString()}`
   }
 
-  return <main className="noore-shop-page min-h-screen bg-cream">
-    <section className="relative overflow-hidden border-b border-[#E9E1D5] bg-[#242424] px-4 py-10 text-[#F8F6F1] sm:py-12 md:py-20">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#D8C6A5]">NOORÉ / COLLECTION</p>
-        <div className="mt-3 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div><h1 className="font-editorial text-4xl tracking-[-0.025em] text-[#F8F6F1] md:text-6xl">{title}</h1><p className="mt-3 max-w-lg text-sm text-[#D5CEC2]">{subtitle}</p></div>
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#D8C6A5]">{totalCount} {totalCount === 1 ? "piece" : "pieces"}</p>
+  const editorialImage = gender?.toLowerCase().includes("kid")
+    ? "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=1500&auto=format&fit=crop"
+    : gender?.toLowerCase().includes("men")
+      ? "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1500&auto=format&fit=crop"
+      : "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500&auto=format&fit=crop"
+
+  return <main className="noore-shop-page min-h-screen bg-[#F8F6F1] text-[#28231F]">
+    <section className="relative isolate overflow-hidden bg-[#28231F] text-[#F8F6F1]">
+      <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-35" style={{ backgroundImage: `url("${editorialImage}")` }} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211C1A] via-[#211C1A]/90 to-[#211C1A]/25" />
+      <div className="mx-auto grid min-h-[300px] max-w-[1440px] items-end gap-8 px-5 pb-9 pt-12 sm:px-8 sm:pb-12 md:min-h-[390px] md:grid-cols-[1.15fr_.85fr] md:items-center md:px-12 lg:px-16">
+        <div className="max-w-2xl">
+          <div className="mb-6 flex items-center gap-3 text-[9px] uppercase tracking-[0.28em] text-[#D7C3A0]">
+            <Link href="/" className="transition hover:text-white">NOORÉ</Link><span className="text-white/40">/</span><span>THE COLLECTION</span>
+          </div>
+          <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D7C3A0]">CURATED WITH INTENTION</p>
+          <h1 className="font-editorial text-5xl leading-[.98] tracking-[-0.04em] text-[#FFFDF8] sm:text-6xl md:text-7xl">{title}</h1>
+          <p className="mt-5 max-w-md text-sm leading-7 text-[#E6DED2] sm:text-base">{subtitle}</p>
+          <div className="mt-7 flex items-center gap-4">
+            <span className="h-px w-10 bg-[#C7A879]" />
+            <span className="text-[9px] uppercase tracking-[0.24em] text-[#E1D0B4]">The NOORÉ edit · {totalCount} {totalCount === 1 ? "piece" : "pieces"}</span>
+          </div>
+        </div>
+        <div className="hidden self-end justify-self-end pb-2 text-right md:block">
+          <p className="font-editorial text-2xl italic text-[#F4EBDD]">Elegance in every detail.</p>
+          <p className="mt-2 text-[8px] uppercase tracking-[0.3em] text-white/65">Discover · Define · Dress</p>
         </div>
       </div>
     </section>
 
-    <div className="mx-auto max-w-7xl px-3 py-5 pb-24 sm:px-4 sm:py-7 md:py-10">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E1D5] pb-4 sm:mb-7 sm:pb-5">
-        <div className="md:hidden">
-          <ProductFilters categories={categoryRows.map((x) => x.category)} genders={genderRows.flatMap((x) => x.gender ? [x.gender] : [])} collections={collectionRows.flatMap((x) => x.collection ? [x.collection] : [])} />
+    <div className="mx-auto max-w-[1440px] px-4 py-7 pb-24 sm:px-7 md:px-10 md:py-10">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-y border-[#DED5C8] py-4">
+        <div className="flex items-center gap-4">
+          <div className="md:hidden">
+            <ProductFilters categories={categoryRows.map((x) => x.category)} genders={genderRows.flatMap((x) => x.gender ? [x.gender] : [])} collections={collectionRows.flatMap((x) => x.collection ? [x.collection] : [])} />
+          </div>
+          <div>
+            <p className="font-editorial text-xl leading-none">{title} <span className="font-sans text-[10px] text-[#91877A]">({totalCount})</span></p>
+            <p className="mt-1.5 text-[9px] uppercase tracking-[0.16em] text-[#938879]">Showing {products.length} of {totalCount} pieces</p>
+          </div>
         </div>
-        <p className="text-[10px] uppercase tracking-[0.14em] text-secondary">Showing {products.length} of {totalCount}</p>
-        <ProductSort currentSort={sort} />
+        <div className="flex items-center gap-3">
+          <span className="hidden text-[9px] uppercase tracking-[0.18em] text-[#938879] sm:inline">Arrange by</span>
+          <ProductSort currentSort={sort} />
+        </div>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="grid gap-8 md:grid-cols-[205px_minmax(0,1fr)] lg:grid-cols-[235px_minmax(0,1fr)]">
         <aside className="hidden md:block">
-          <div className="sticky top-32 border-r border-[#E9E1D5] pr-6">
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#9B8056]">Refine your edit</p>
+          <div className="sticky top-32 border-r border-[#DED5C8] pr-7">
+            <div className="mb-6">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#A18458]">A considered selection</p>
+              <h2 className="mt-2 font-editorial text-2xl">Refine your edit</h2>
+            </div>
             <ProductFilters categories={categoryRows.map((x) => x.category)} genders={genderRows.flatMap((x) => x.gender ? [x.gender] : [])} collections={collectionRows.flatMap((x) => x.collection ? [x.collection] : [])} />
+            <div className="mt-10 border-t border-[#DED5C8] pt-5">
+              <p className="font-editorial text-lg italic text-[#786B5C]">Made to be treasured.</p>
+              <p className="mt-2 text-[9px] uppercase leading-5 tracking-[0.15em] text-[#A0978B]">Thoughtful style. Timeless feeling.</p>
+            </div>
           </div>
         </aside>
         <div className="min-w-0">
-          {products.length === 0 ? <div className="py-24 text-center"><h2 className="font-editorial text-3xl">Nothing here yet.</h2><p className="mt-2 text-sm text-secondary">Try another category or clear your filters.</p><Link href="/products" className="mt-7 inline-block bg-charcoal px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">Shop all</Link></div> : <div className="grid grid-cols-2 gap-x-2.5 gap-y-7 sm:gap-x-4 sm:gap-y-10 md:grid-cols-2 md:gap-x-5 md:gap-y-12 xl:grid-cols-3 2xl:grid-cols-4">
+          {products.length === 0 ? <div className="border border-[#DED5C8] bg-white/50 px-5 py-24 text-center"><p className="text-[9px] uppercase tracking-[0.28em] text-[#A18458]">A little pause</p><h2 className="mt-4 font-editorial text-3xl">Nothing here just yet.</h2><p className="mt-2 text-sm text-[#81796F]">Explore another edit to find your next favourite.</p><Link href="/products" className="mt-7 inline-flex border border-[#28231F] px-8 py-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#28231F] transition hover:bg-[#28231F] hover:text-white">Discover all pieces</Link></div> : <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
             {products.map((product) => <ProductCard key={product.id} id={product.id} name={product.name} slug={product.slug} price={product.price} salePrice={product.salePrice} image={product.images[0] || "/placeholder.jpg"} hoverImage={product.images[1]} category={product.category} stock={product.stock} gender={product.gender} colors={product.variants.map((variant) => variant.color)} />)}
           </div>}
         </div>
       </div>
 
-      {totalPages > 1 && <nav className="mt-14 flex items-center justify-center gap-2" aria-label="Pagination">{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => <Link key={p} href={makePageUrl(p)} className={`grid h-9 w-9 place-items-center text-xs ${p === page ? "bg-charcoal text-white" : "border border-border hover:border-charcoal"}`}>{p}</Link>)}</nav>}
+      {totalPages > 1 && <nav className="mt-16 flex items-center justify-center gap-2" aria-label="Pagination">{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => <Link key={p} href={makePageUrl(p)} className={`grid h-10 w-10 place-items-center text-[10px] transition ${p === page ? "bg-[#28231F] text-white" : "border border-[#DED5C8] bg-white/40 text-[#62594E] hover:border-[#28231F]"}`}>{p}</Link>)}</nav>}
     </div>
   </main>
 }
