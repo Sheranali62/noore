@@ -44,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </div>
           </div>
         </header>
-        <main className="min-h-[calc(100vh-72px)] bg-[radial-gradient(ellipse_at_top_left,rgba(214,174,114,.055),transparent_35%),#0c0c0b] p-4 text-[#171717] sm:p-6 lg:p-8">{children}</main>
+        <main className="min-h-[calc(100vh-72px)] bg-[radial-gradient(ellipse_at_top_left,rgba(214,174,114,.055),transparent_35%),#0c0c0b] admin-workspace p-4 text-white sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   )
