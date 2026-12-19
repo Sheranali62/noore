@@ -679,6 +679,10 @@ export async function POST(request: NextRequest) {
         }
 
         return createdOrder
+      },
+      {
+        maxWait: 10000,
+        timeout: 30000,
       }
     )
 
