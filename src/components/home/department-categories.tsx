@@ -20,7 +20,7 @@ export function DepartmentCategories({
   categories: Category[]
 }) {
   return (
-    <section className="bg-[#171513] text-[#f5f0e7]">
+    <section className="noore-department-page bg-[#171513] text-[#f5f0e7]">
       <div className="noore-department-container mx-auto max-w-[1600px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="mb-8 max-w-3xl border-b border-[#c9a66b]/25 pb-7 sm:mb-10 sm:pb-9">
           <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#d6b77c]">{eyebrow}</p>
@@ -33,7 +33,7 @@ export function DepartmentCategories({
             <Link
               key={category.name}
               href={category.href}
-              className="group relative isolate overflow-hidden border border-[#d6ae72]/15 bg-[#211c1b] text-white transition duration-300 hover:-translate-y-1 hover:border-[#d6ae72]/55"
+              className="noore-category-card group relative isolate overflow-hidden border border-[#d6ae72]/15 bg-[#211c1b] text-white transition duration-300 hover:-translate-y-1 hover:border-[#d6ae72]/55"
             >
               <div className="relative aspect-[.78] overflow-hidden bg-[#28211e]">
                 <Image
