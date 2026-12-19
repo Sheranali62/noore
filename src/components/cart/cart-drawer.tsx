@@ -34,7 +34,7 @@ export function CartDrawer() {
   return (
     <>
       <button aria-label="Close cart" className="fixed inset-0 bg-black/40 z-50 cursor-default" onClick={closeCart} />
-      <aside role="dialog" aria-modal="true" aria-label="Shopping bag" className="fixed right-0 top-0 h-full w-full max-w-[440px] bg-white z-[51] shadow-2xl flex flex-col">
+      <aside role="dialog" aria-modal="true" aria-label="Shopping bag" className="noore-cart-drawer fixed right-0 top-0 h-full w-full max-w-[440px] bg-white z-[51] shadow-2xl flex flex-col">
         <div className="px-5 py-5 border-b border-black/5 flex items-center justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-secondary">NOORÉ</p>
