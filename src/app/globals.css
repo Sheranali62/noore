@@ -2545,3 +2545,36 @@ button, a, [role="button"] {
 @media(prefers-reduced-motion:reduce) {
  .noore-home-hero > img,.noore-home-hero > video { animation:none; }
 }
+
+
+/* Mobile product names must be readable at a glance, without tapping or hover. */
+@media (max-width: 767px) {
+  .noore-global-design #main-content .noore-product-card .noore-product-name,
+  .noore-product-card .noore-product-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: #242424 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-decoration: none !important;
+    overflow-wrap: anywhere;
+  }
+  .noore-product-card > div:nth-child(2) {
+    padding-top: 11px !important;
+  }
+  .noore-product-card > div:nth-child(2) > div:first-child {
+    gap: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .noore-global-design #main-content .noore-product-card .noore-product-name,
+  .noore-product-card .noore-product-name {
+    font-size: 13px !important;
+  }
+}
