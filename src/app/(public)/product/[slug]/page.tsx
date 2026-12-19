@@ -150,12 +150,17 @@ export default async function ProductPage({
         }}
       />
 
-      <div data-noore-page-gender={product.gender || ""} className="mx-auto max-w-7xl bg-[#F8F6F1] px-4 py-6 text-[#242424] sm:px-6 lg:px-8">
-        <ProductDetail
-          product={productForDetail}
-          relatedProducts={relatedProducts}
-        />
-      </div>
+      <main
+        data-noore-page-gender={product.gender || ""}
+        className="min-h-screen bg-[#FBFAF7] text-[#242424]"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-5 sm:px-6 sm:pt-7 lg:px-10 xl:px-14">
+          <ProductDetail
+            product={productForDetail}
+            relatedProducts={relatedProducts}
+          />
+        </div>
+      </main>
     </>
   )
 }
