@@ -81,8 +81,6 @@ type Props = {
   initialVariants?: Variant[]
 }
 
-const MAX_IMAGE_SIZE = 3 * 1024 * 1024
-const MAX_VIDEO_SIZE = 25 * 1024 * 1024
 
 const DEFAULT_DEPARTMENTS = [
   "Women",
@@ -329,26 +327,20 @@ export default function ProductForm({
     if (!files.length) return
 
     setUploadingImages(true)
-
     try {
-      const valid = files.filter(file => {
-        if (!file.type.startsWith("image/")) {
-          alert(`${file.name} is not an image file.`)
-          return false
-        }
-        if (file.size > MAX_IMAGE_SIZE) {
-          alert(`${file.name} is larger than 3 MB.`)
-          return false
-        }
-        return true
-      })
-
-      const urls = await Promise.all(valid.map(fileToDataUrl))
-
-      setFormData(current => ({
-        ...current,
-        images: [...current.images, ...urls],
-      }))
+      const urls: string[] = []
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) throw new Error(`${file.name} is not an image file.`)
+        if (file.size > 8 * 1024 * 1024) throw new Error(`${file.name} is larger than 8 MB.`)
+        const body = new FormData()
+        body.set("file", file)
+        const response = await fetch("/api/admin/images/upload", { method: "POST", body, credentials: "include" })
+        const data = await response.json().catch(() => null)
+        if (!response.ok) throw new Error(data?.error || `Image upload failed (${response.status}).`)
+        if (!data?.url) throw new Error("Image upload returned no URL.")
+        urls.push(data.url)
+      }
+      setFormData(current => ({ ...current, images: [...current.images, ...urls] }))
     } catch (error) {
       alert(error instanceof Error ? error.message : "Unable to upload images")
     } finally {
@@ -361,21 +353,24 @@ export default function ProductForm({
     const file = event.target.files?.[0]
     if (!file) return
 
-    if (!file.type.startsWith("video/")) {
-      alert("Please select a video file.")
+    if (!["video/mp4", "video/webm"].includes(file.type)) {
+      alert("Please select an MP4 or WebM video.")
       return
     }
-
-    if (file.size > MAX_VIDEO_SIZE) {
-      alert("Video must be 25 MB or smaller.")
+    if (file.size > 30 * 1024 * 1024) {
+      alert("Video must be 30 MB or smaller.")
       return
     }
 
     setUploadingVideo(true)
-
     try {
-      const url = await fileToDataUrl(file)
-      setFormData(current => ({ ...current, video: url }))
+      const body = new FormData()
+      body.set("file", file)
+      const response = await fetch("/api/admin/videos/upload", { method: "POST", body, credentials: "include" })
+      const data = await response.json().catch(() => null)
+      if (!response.ok) throw new Error(data?.error || `Video upload failed (${response.status}).`)
+      if (!data?.url) throw new Error("Video upload returned no URL.")
+      setFormData(current => ({ ...current, video: data.url }))
     } catch (error) {
       alert(error instanceof Error ? error.message : "Unable to upload video")
     } finally {
@@ -538,7 +533,7 @@ export default function ProductForm({
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold">Product Images</h3>
-            <p className="mt-1 text-xs text-secondary">Upload multiple images. Maximum 3 MB per image.</p>
+            <p className="mt-1 text-xs text-secondary">Upload multiple images. Maximum 8 MB per image; stored separately for reliable saving.</p>
           </div>
           <div>
             <input ref={imageInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} className="hidden" />
@@ -568,7 +563,7 @@ export default function ProductForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold">Product Video</h3>
-              <p className="mt-1 text-xs text-secondary">Upload one video. Maximum 25 MB.</p>
+              <p className="mt-1 text-xs text-secondary">Upload one MP4 or WebM video. Maximum 30 MB; stored separately for reliable saving.</p>
             </div>
             <div>
               <input ref={videoInputRef} type="file" accept="video/*" onChange={handleVideoUpload} className="hidden" />
