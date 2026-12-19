@@ -2993,3 +2993,20 @@ button, a, [role="button"] {
 @media (prefers-reduced-motion: reduce) {
   .noore-collection-tile img, .noore-collections-intro a, .noore-collections-departments a { transition: none !important; }
 }
+
+
+/* NOORÉ Accessories and Fragrances editorial landing pages */
+.noore-accessories .noore-editorial-hero > div:first-child { background-position: center 48%; }
+.noore-fragrances .noore-editorial-hero > div:first-child { background-position: center 52%; }
+.noore-accessories .noore-editorial-hero a,
+.noore-fragrances .noore-editorial-hero a { background:#d8c6a5; color:#242424; border-color:#d8c6a5; }
+.noore-accessories .noore-editorial-hero a:hover,
+.noore-fragrances .noore-editorial-hero a:hover { background:#f8f6f1; border-color:#f8f6f1; }
+.noore-accessories .noore-editorial-products,
+.noore-fragrances .noore-editorial-products { background:linear-gradient(180deg,#f8f6f1 0%,#f2eee7 100%); }
+.noore-accessories .noore-editorial-products > div:first-child,
+.noore-fragrances .noore-editorial-products > div:first-child { border-bottom:1px solid #ded5c8; padding-bottom:1.4rem; }
+@media (max-width:767px) {
+  .noore-accessories .noore-editorial-hero,
+  .noore-fragrances .noore-editorial-hero { min-height:64vh !important; }
+}
