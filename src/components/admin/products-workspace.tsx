@@ -133,6 +133,7 @@ export default function ProductsWorkspace({ products }: { products: AdminProduct
             <button type="button" onClick={exportProducts} className="inline-flex items-center gap-2 rounded-full border border-[#d6ae72]/40 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e8c98e] transition hover:bg-[#d6ae72]/10">
               <ArrowDownToLine className="h-4 w-4" /> Export CSV
             </button>
+            <Link href="/admin/products/import" className="inline-flex items-center gap-2 rounded-full border border-[#d6ae72]/35 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e8c98e] transition hover:bg-[#d6ae72]/10">Import CSV</Link>
             <Link href="/admin/products/add" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e6c47f] to-[#c2944e] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#17110a] shadow-lg shadow-[#d6ae72]/10 transition hover:brightness-110">
               <Plus className="h-4 w-4" /> Add Product
             </Link>
